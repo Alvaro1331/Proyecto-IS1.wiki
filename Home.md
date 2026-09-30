@@ -9,7 +9,7 @@ En esta wiki se documentara el proceso de desarrollo, así como el funcionamient
 #### Sprint Planning:
 Para la primera semana nuestros objetivos son: fijar una idea clara sobre el proyecto; producir las historias de usuario asociadas a este proyecto; entender, aprender y empezar a funcionar con github; e idilicamente empezar a desarrollar el codigo del proyecto.
 
-###Sprint:
+### Sprint:
 Nuestra idea de proyecto (y de como lo habiamos planteado) no satisfacía los requisitos que nos exigia el cliente (profesor) acerca del funcionamiento en red. No obstante previamente habiamos desarrollado ya la mayoria de las historias de usuario.
 
 Hemos modificado la idea del proyecto dandole otro enfoque a la premisa "Simulador de taller" y hemos desarrollado las historias de usuario basicas.
