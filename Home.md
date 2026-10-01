@@ -24,7 +24,7 @@ Esta parte se ira actualizando a medida que se desarrolle el software. Pero en u
 ### Descripcion General:
 Nuestro software tiene como objetivo facilitar la interaccion entre cliente y mecanico, para ello queremos que la aplicacion funcione distinto segun el rol que seas, las distintas vistas son:
 
-**1. Vista como cliente:** Se podra llevar un seguimiento del proceso de reparacioó, recibir notificaciones y todo de manera privada.
+**1. Vista como cliente:** Se podra llevar un seguimiento del proceso de reparación, recibir notificaciones y todo de manera privada.
 
 **2. Vista como recepcionista:** El recepcionista del taller (el que te atiende) podra subir los datos de los coches (y la respectiva persona) asi como lo que le ocurre al coche. 
 
