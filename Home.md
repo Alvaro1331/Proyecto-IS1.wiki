@@ -15,8 +15,19 @@ Nuestra idea de proyecto (y de como lo habiamos planteado) no satisfacía los re
 Hemos modificado la idea del proyecto dandole otro enfoque a la premisa "Simulador de taller" y hemos desarrollado las historias de usuario basicas.
 Al mismo tiempo hemos empezado a funcionar con GitHub, creacion de cuentas, repositorios y proyectos, y traspaso de informacion de las historias de usuario.
 
+#### Sprint review:
+Como este primer sprint ha sido sobre la conceptualizacion del proyecto no ha habido desarrollo. No obstante si hemos logrado el cometido de ir adaptandonos a las nuevas tecnologias como gitHub. Por otro lado también hemos conseguido una idea de proyecto necesaria y suficiente respecto los requisitos del proyecto.
 
 
+### Sprint 2:
+
+#### Sprint Planning:
+Con el objetivo de emepezar el desarrollo del software y al final del sprint enseñar nuestro progreso al cliente, hemos dividido el proyecto principalmente en dos: backend y frontend. El fronted cubre esa parte grafica que visualiza el usuario y que a su vez se puede enseñar al cliente, y el backend es la parte que permite unir los distintos elementos del fronted y almacenar y gestionar toda la informacion que se puede producir.
+
+En este sprint nos vamos a centrar en la creacion de los entornos de trabajo y bases de datos, las primeras interfaces graficas, las funcionalidades logicas que permitan el registro y administracion de los datos del taller respecto a los coches. Para el desarrollo de estos hitos se van a poner en marcha las siguientes historias de usuario: 
+
+
+(LISTA DE HISTORIAS DE USUARIO QUE HAY QUE TRASLADAR DEL PROYECTO DE LAS HISTORIAS DE USUARIO DEL REPOSITORIO)
 
 
 ## Funcionamiento del Software
