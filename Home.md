@@ -1,33 +1,42 @@
-# Bienvenido a la wiki de nuestro software de gestion de un taller!
+# Bienvenido a la wiki de nuestro software de gestión de un taller!
 
-En esta wiki se documentara el proceso de desarrollo, así como el funcionamiento del software.
+En esta wiki se documentará el proceso de desarrollo, así como el funcionamiento del software.
 
 ## Proceso de Desarrollo
 
 ### Semana 1:
 
 #### Sprint Planning:
-Para la primera semana nuestros objetivos son: fijar una idea clara sobre el proyecto; producir las historias de usuario asociadas a este proyecto; entender, aprender y empezar a funcionar con github; e idilicamente empezar a desarrollar el codigo del proyecto.
+Para la primera semana nuestros objetivos son: fijar una idea clara sobre el proyecto; producir las historias de usuario asociadas a este proyecto; entender, aprender y empezar a funcionar con github; e idílicamente empezar a desarrollar el código del proyecto.
 
 #### Sprint:
-Nuestra idea de proyecto (y de como lo habiamos planteado) no satisfacía los requisitos que nos exigia el cliente (profesor) acerca del funcionamiento en red. No obstante previamente habiamos desarrollado ya la mayoria de las historias de usuario.
+Nuestra idea de proyecto (y como lo habíamos planteado) no satisfacía los requisitos que nos exigía el cliente (profesor) acerca del funcionamiento en red. No obstante, previamente habíamos desarrollado la mayoría de las historias de usuario.
 
-Hemos modificado la idea del proyecto dandole otro enfoque a la premisa "Simulador de taller" y hemos desarrollado las historias de usuario basicas.
-Al mismo tiempo hemos empezado a funcionar con GitHub, creacion de cuentas, repositorios y proyectos, y traspaso de informacion de las historias de usuario.
+Hemos modificado la idea del proyecto dándole otro enfoque a la premisa "Simulador de taller" y hemos desarrollado las historias de usuario básicas.
+Al mismo tiempo, hemos empezado a funcionar con GitHub, creación de cuentas, repositorios y proyectos, y traspaso de información de las historias de usuario.
 
 #### Sprint review:
-Como este primer sprint ha sido sobre la conceptualizacion del proyecto no ha habido desarrollo. No obstante si hemos logrado el cometido de ir adaptandonos a las nuevas tecnologias como gitHub. Por otro lado también hemos conseguido una idea de proyecto necesaria y suficiente respecto los requisitos del proyecto.
+Como este primer sprint ha sido sobre la conceptualización del proyecto, no ha habido desarrollo. No obstante si hemos logrado el cometido de ir adaptandonos a las nuevas tecnologias como gitHub. Por otro lado, también hemos conseguido una idea de proyecto necesaria y suficiente respecto a los requisitos del proyecto.
 
 
 ### Sprint 2:
 
 #### Sprint Planning:
-Con el objetivo de emepezar el desarrollo del software y al final del sprint enseñar nuestro progreso al cliente, hemos dividido el proyecto principalmente en dos: backend y frontend. El fronted cubre esa parte grafica que visualiza el usuario y que a su vez se puede enseñar al cliente, y el backend es la parte que permite unir los distintos elementos del fronted y almacenar y gestionar toda la informacion que se puede producir.
+Con el objetivo de empezar el desarrollo del software y, al final del sprint, enseñar nuestro progreso al cliente, hemos dividido el proyecto principalmente en dos: backend y frontend. El frontend cubre esa parte gráfica que visualiza el usuario y que a su vez se puede enseñar al cliente, y el backend es la parte que permite unir los distintos elementos del frontend y almacenar y gestionar toda la información que se puede producir.
 
-En este sprint nos vamos a centrar en la creacion de los entornos de trabajo y bases de datos, las primeras interfaces graficas, las funcionalidades logicas que permitan el registro y administracion de los datos del taller respecto a los coches. Para el desarrollo de estos hitos se van a poner en marcha las siguientes historias de usuario: 
+En este sprint nos vamos a centrar en la creación de los entornos de trabajo y bases de datos, las primeras interfaces gráficas, las funcionalidades lógicas que permitan el registro y administración de los datos del taller respecto a los coches. Para el desarrollo de estos hitos se van a poner en marcha las siguientes historias de usuario: 
 
 
 (LISTA DE HISTORIAS DE USUARIO QUE HAY QUE TRASLADAR DEL PROYECTO DE LAS HISTORIAS DE USUARIO DEL REPOSITORIO)
+
+####Sprint:
+Hemos comenzado con la escritura de código, tanto del backend, creando una simulación de una base de datos con datos falsos para poder tener algo sobre el que crear el frontend; como del frontend, creando un primer esquema visual simple de la aplicación para ver el funcionamiento de la misma.
+
+También hemos organizado las historias de usuario según el tiempo que requieren, su importancia en el proyecto y según el estado en el que se encuentran.
+
+Además, hemos empezado con la gestión de riesgos, ya que hemos valorado distintos posibles riesgos, y luego los hemos clasificado según su probabilidad y repercusión, para finalmente realizar una priorización para poder enfocarnos en los más importantes.
+
+####Sprint review:
 
 
 ## Funcionamiento del Software
