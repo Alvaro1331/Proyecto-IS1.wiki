@@ -26,17 +26,25 @@ Con el objetivo de empezar el desarrollo del software y, al final del sprint, en
 
 En este sprint nos vamos a centrar en la creación de los entornos de trabajo y bases de datos, las primeras interfaces gráficas, las funcionalidades lógicas que permitan el registro y administración de los datos del taller respecto a los coches. Para el desarrollo de estos hitos se van a poner en marcha las siguientes historias de usuario: 
 
+(LISTA DE HISTORIAS DE USUARIO QUE HAY QUE TRASLADAR DEL PROYECTO DE LAS HISTORIAS DE USUARIO DEL REPOSITORIO)
+
+#### Sprint:
+Hemos comenzado con la escritura de código, tanto del backend, creando una simulación de una base de datos con datos falsos para poder tener algo sobre el que crear el frontend; como del frontend, creando un primer esquema visual simple de la aplicación para ver el funcionamiento de la misma.
+Para ello, hemos implementado las siguientes historias de usuario:
 
 (LISTA DE HISTORIAS DE USUARIO QUE HAY QUE TRASLADAR DEL PROYECTO DE LAS HISTORIAS DE USUARIO DEL REPOSITORIO)
 
-####Sprint:
-Hemos comenzado con la escritura de código, tanto del backend, creando una simulación de una base de datos con datos falsos para poder tener algo sobre el que crear el frontend; como del frontend, creando un primer esquema visual simple de la aplicación para ver el funcionamiento de la misma.
-
 También hemos organizado las historias de usuario según el tiempo que requieren, su importancia en el proyecto y según el estado en el que se encuentran.
+Para ello, hemos implementado las siguientes historias de usuario:
+
+(LISTA DE HISTORIAS DE USUARIO QUE HAY QUE TRASLADAR DEL PROYECTO DE LAS HISTORIAS DE USUARIO DEL REPOSITORIO)
 
 Además, hemos empezado con la gestión de riesgos, ya que hemos valorado distintos posibles riesgos, y luego los hemos clasificado según su probabilidad y repercusión, para finalmente realizar una priorización para poder enfocarnos en los más importantes.
+Para ello, hemos implementado las siguientes historias de usuario:
 
-####Sprint review:
+(LISTA DE HISTORIAS DE USUARIO QUE HAY QUE TRASLADAR DEL PROYECTO DE LAS HISTORIAS DE USUARIO DEL REPOSITORIO)
+
+#### Sprint review:
 
 
 ## Funcionamiento del Software
