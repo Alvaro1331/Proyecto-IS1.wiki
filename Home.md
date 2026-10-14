@@ -34,28 +34,22 @@ Para ello, hemos implementado las siguientes historias de usuario:
 
 (LISTA DE HISTORIAS DE USUARIO QUE HAY QUE TRASLADAR DEL PROYECTO DE LAS HISTORIAS DE USUARIO DEL REPOSITORIO)
 
-También hemos organizado las historias de usuario según el tiempo que requieren, su importancia en el proyecto y según el estado en el que se encuentran.
-Para ello, hemos implementado las siguientes historias de usuario:
+También hemos organizado las historias de usuario en gitHub según el tiempo que requieren, su importancia en el proyecto y según el estado en el que se encuentran. Así, los desarrolladores tendrán una forma muy visual y organizada a la hora de trabajar, para poder priorizar y decidir lo próximo de lo que se encargarán. Por otro lado, los que quieran ver el progreso del proyecto también podrán hacerlo de una forma más sencilla, organizada y visual.
 
-(LISTA DE HISTORIAS DE USUARIO QUE HAY QUE TRASLADAR DEL PROYECTO DE LAS HISTORIAS DE USUARIO DEL REPOSITORIO)
-
-Además, hemos empezado con la gestión de riesgos, ya que hemos valorado distintos posibles riesgos, y luego los hemos clasificado según su probabilidad y repercusión, para finalmente realizar una priorización para poder enfocarnos en los más importantes.
-Para ello, hemos implementado las siguientes historias de usuario:
-
-(LISTA DE HISTORIAS DE USUARIO QUE HAY QUE TRASLADAR DEL PROYECTO DE LAS HISTORIAS DE USUARIO DEL REPOSITORIO)
+Además, hemos empezado con la gestión de riesgos. Primero, hemos valorado distintos posibles riesgos. Luego los hemos clasificado según su probabilidad y repercusión. Tras eso, los hemos organizado según su prioridad considerando estos dos aspectos ya evaluados. Así, podremos aplicar en este proyecto una gestión de riesgos proactiva, donde nos anticipamos y, por tanto, evitamos en la medida de lo posible, la mayoría de los riesgos más importantes que pueden afectar a nuestro proyecto.
 
 #### Sprint review:
 
 
 ## Funcionamiento del Software
-Esta parte se ira actualizando a medida que se desarrolle el software. Pero en una primera instancia buscamos el siguiente funcionamiento:
-### Descripcion General:
-Nuestro software tiene como objetivo facilitar la interaccion entre cliente y mecanico, para ello queremos que la aplicacion funcione distinto segun el rol que seas, las distintas vistas son:
+Esta parte se irá actualizando a medida que se desarrolle el software. Pero en una primera instancia buscamos el siguiente funcionamiento:
+### Descripción General:
+Nuestro software tiene como objetivo facilitar la interacción entre cliente y mecánico, para ello queremos que la aplicación funcione distinto según el rol que seas, las distintas vistas son:
 
-**1. Vista como cliente:** Se podra llevar un seguimiento del proceso de reparación, recibir notificaciones y todo de manera privada.
+**1. Vista como cliente:** Se podrá llevar un seguimiento del proceso de reparación, recibir notificaciones y todo de manera privada.
 
-**2. Vista como recepcionista:** El recepcionista del taller (el que te atiende) podra subir los datos de los coches (y la respectiva persona) asi como lo que le ocurre al coche. 
+**2. Vista como recepcionista:** El recepcionista del taller (el que te atiende) podrá subir los datos de los coches (y la respectiva persona) así como lo que le ocurre al coche. 
 
-**3. Vista como mecánico jefe (administrador/encargado):** El mecanico jefe podra administrar los distintos problemas de cada coche estableciendo un orden de prioridad de reparación, designando a sus mecánicos a los coches averiados, y siendo notificado del uso de piezas y otros consumibles que afectan al stock de la tienda.
+**3. Vista como mecánico jefe (administrador/encargado):** El mecánico jefe podrá administrar los distintos problemas de cada coche estableciendo un orden de prioridad de reparación, designando a sus mecánicos a los coches averiados, siendo notificado del uso de piezas y otros consumibles que afectan al stock de la tienda.
 
-**4. Vista como mecánico:** El mecánico será informado a través del software del coche a reparar, y además podrá ir reportando el estado del coche en función de la reparación y las piezas consumidas.
+**4. Vista como mecánico:** El mecánico será informado a través del software del coche a reparar y, además, podrá ir reportando el estado del coche en función de la reparación y las piezas consumidas.
