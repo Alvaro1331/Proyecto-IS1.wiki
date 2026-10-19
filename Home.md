@@ -41,6 +41,7 @@ En este sprint nos vamos a centrar en la creación de los entornos de trabajo y 
 <br>
 <br>**Relativo al funcionamiento de la aplicacion en tiempo real y en red**<br>
 <br>HU #36: Log-In
+<br>HU #4: Inicio de sesión de clientes
 <br>HU #14: Actualizaciones en tiempo real. Que se divide en:
        <br>&emsp;&emsp;HU #29: Registro de datos y actividad
        <br>&emsp;&emsp;HU #30: Muestra de datos y actividad
@@ -51,7 +52,29 @@ En este sprint nos vamos a centrar en la creación de los entornos de trabajo y 
 Hemos comenzado con la escritura de código, tanto del backend, creando una simulación de una base de datos con datos falsos para poder tener algo sobre el que crear el frontend; como del frontend, creando un primer esquema visual simple de la aplicación para ver el funcionamiento de la misma.
 Para ello, hemos implementado las siguientes historias de usuario:
 
-(LISTA DE HISTORIAS DE USUARIO QUE HAY QUE TRASLADAR DEL PROYECTO DE LAS HISTORIAS DE USUARIO DEL REPOSITORIO)
+HU #36: Log-In
+<br>HU #4: Inicio de sesión de clientes
+<br>HU #14: Actualizaciones en tiempo real. Que se divide en:
+       <br>&emsp;&emsp;HU #29: Registro de datos y actividad
+       <br>&emsp;&emsp;HU #30: Muestra de datos y actividad
+
+
+A partir de esta base, hemos desarrollado la lógica y las pantallas para gestionar todo el ciclo del vehículo, desde que la recepcionista registra al cliente y su coche, hasta que el mecánico actualiza el estado de la avería y el cliente consulta su progreso. Además, al ver que íbamos bien de tiempo, hemos añadido también la parte del inventario, permitiendo registrar las piezas del taller y descontar del stock los materiales que se van gastando en cada reparación. Para ello, hemos implementado las siguientes historias de usuario: 
+
+HU #2: Vista del cliente
+<br>HU #13: Registro de clientes
+<br>HU #5: Registro de vehículos
+<br>HU #6: Informe de los vehículos
+<br>HU #9: Informar cuando se termina una fase de reparación
+<br>HU #26: Terminar y archivar
+<br>HU #15: Acceder a datos de clientes
+<br>HU #35: Asignación de mecánicos
+<br>HU #27: Alertas por stock bajo
+<br>HU #31: Visualización de los recursos del taller
+<br>HU #32: Registro de piezas
+<br>HU #34: Informar de piezas utilizadas<br>
+<br>
+
 
 También hemos organizado las historias de usuario en gitHub según el tiempo que requieren, su importancia en el proyecto y según el estado en el que se encuentran. Así, los desarrolladores tendrán una forma muy visual y organizada a la hora de trabajar, para poder priorizar y decidir lo próximo de lo que se encargarán. Por otro lado, los que quieran ver el progreso del proyecto también podrán hacerlo de una forma más sencilla, organizada y visual.
 
