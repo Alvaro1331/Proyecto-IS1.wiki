@@ -31,7 +31,7 @@ En este sprint nos vamos a centrar en la creación de los entornos de trabajo y 
 HU #2: Vista del cliente
 HU #13: Registro de clientes
 
-**Relativo al funcionamiento de la aplicacion **
+**Relativo al funcionamiento de la aplicacion durante el proceso de gestion y reparacion de vehiculos**
 HU #5: Registro de vehículos
 HU #6: Informe de los vehículos
 HU #9: Informar cuando se termina una fase de reparación
@@ -39,7 +39,7 @@ HU #26: Terminar y archivar
 HU #15: Acceder a datos de clientes
 HU #35: Asignación de mecánicos
 
-
+**Relativo al funcionamiento de la aplicacion en tiempo real y en red**
 HU #36: Log-In
 HU #14: Actualizaciones en tiempo real. Que se divide en:
        HU #29: Registro de datos y actividad
