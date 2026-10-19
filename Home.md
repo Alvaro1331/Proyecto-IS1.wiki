@@ -26,7 +26,26 @@ Con el objetivo de empezar el desarrollo del software y, al final del sprint, en
 
 En este sprint nos vamos a centrar en la creación de los entornos de trabajo y bases de datos, las primeras interfaces gráficas, las funcionalidades lógicas que permitan el registro y administración de los datos del taller respecto a los coches. Para el desarrollo de estos hitos se van a poner en marcha las siguientes historias de usuario: 
 
-(LISTA DE HISTORIAS DE USUARIO QUE HAY QUE TRASLADAR DEL PROYECTO DE LAS HISTORIAS DE USUARIO DEL REPOSITORIO)
+
+**Relativo al funcionamiento de la aplicacion con el cliente:**
+HU #2: Vista del cliente
+HU #13: Registro de clientes
+
+**Relativo al funcionamiento de la aplicacion **
+HU #5: Registro de vehículos
+HU #6: Informe de los vehículos
+HU #9: Informar cuando se termina una fase de reparación
+HU #26: Terminar y archivar
+HU #15: Acceder a datos de clientes
+HU #35: Asignación de mecánicos
+
+
+HU #36: Log-In
+HU #14: Actualizaciones en tiempo real. Que se divide en:
+       HU #29: Registro de datos y actividad
+       HU #30: Muestra de datos y actividad
+
+
 
 #### Sprint:
 Hemos comenzado con la escritura de código, tanto del backend, creando una simulación de una base de datos con datos falsos para poder tener algo sobre el que crear el frontend; como del frontend, creando un primer esquema visual simple de la aplicación para ver el funcionamiento de la misma.
