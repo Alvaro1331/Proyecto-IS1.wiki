@@ -80,7 +80,8 @@ También hemos organizado las historias de usuario en gitHub según el tiempo qu
 
 Además, hemos empezado con la gestión de riesgos. Primero, hemos valorado distintos posibles riesgos. Luego los hemos clasificado según su probabilidad y repercusión. Tras eso, los hemos organizado según su prioridad considerando estos dos aspectos ya evaluados. Así, podremos aplicar en este proyecto una gestión de riesgos proactiva, donde nos anticipamos y, por tanto, evitamos en la medida de lo posible, la mayoría de los riesgos más importantes que pueden afectar a nuestro proyecto.
 
-#### Sprint review: en este segundo sprint hemos cumplido con éxito el objetivo marcado en el Sprint Planning, entregando un primer Incremento funcional y demostrable de la aplicación (MotorFlow) tanto en el frontend como en el backend, conectado a una base de datos en memoria con datos de prueba para validar todos los flujos de trabajo en red.
+#### Sprint review:
+En este segundo sprint hemos cumplido con éxito el objetivo marcado en el Sprint Planning, entregando un primer Incremento funcional y demostrable de la aplicación (MotorFlow) tanto en el frontend como en el backend, conectado a una base de datos en memoria con datos de prueba para validar todos los flujos de trabajo en red.
 
 Durante la revisión del incremento hemos comprobado que se han completado todas las historias de usuario comprometidas inicialmente en el Sprint Backlog:
 
@@ -89,7 +90,7 @@ Ciclo completo de gestión del taller: registro de clientes y vehículos por par
 
 Además, dado que la velocidad del equipo ha sido superior a la estimada inicialmente, hemos podido ampliar el alcance durante el sprint incorporando del Product Backlog el módulo de gestión de inventario y materiales (HU #27, HU #31, HU #32 y HU #34), permitiendo dar de alta piezas, descontar stock al usarlas en una reparación y mostrar alertas visuales de stock bajo. Por último, el tablero de GitHub Projects y el documento de Gestión de Riesgos han quedado actualizados y priorizados, dejando el Product Backlog refinado y listo para el próximo sprint.
 
-Sprint Retrospective:
+### Sprint Retrospective:
 
 Tras analizar cómo ha trabajado el equipo durante este segundo sprint en cuanto a procesos, herramientas y comunicación, hemos extraído las siguientes conclusiones:
 
