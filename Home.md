@@ -111,6 +111,13 @@ Acordar contratos de datos (DTOs) antes de programar: definir de antemano qué c
 Buenas prácticas en Git: revisar siempre con git status (o marcando los archivos nuevos de código en TortoiseGit) antes de hacer commit & push, mantener actualizado el archivo .gitignore para excluir configuraciones locales (.idea/, target/) y comprobar que el proyecto compila limpiamente antes de subir cambios a la rama main.
 Revisión continua de riesgos: actualizar al inicio de cada sprint la tabla de riesgos según avance el desarrollo hacia la entrega final.
 
+### Sprint 3:
+#### Sprint Planning:
+
+#### Sprint:
+
+#### Sprint review:
+
 
 ## Funcionamiento del Software
 Esta parte se irá actualizando a medida que se desarrolle el software. Pero en una primera instancia buscamos el siguiente funcionamiento:
