@@ -10,6 +10,8 @@ Para poder desarrollar estas nuevas funcionalidades estaremos trabajando en las 
 <br> &emsp; HU #17:
 <br> &emsp; HU #25:
 
+Finalmente, llevaremos a cabo pruebas unitarias, de caja negra, de caja blanca,… creando algunas para revisar el código ya escrito y a partir de ahí incorporándolas a nuestro método de trabajo para avanzar con el nuevo código, comprobándolo paso a paso.
+
 
 ### Sprint:
 
