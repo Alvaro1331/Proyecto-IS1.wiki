@@ -3,7 +3,7 @@ Nuestro objetivo principal de este sprint es tener el proyecto mucho más accesi
 
 Del mismo modo, queremos continuar con el desarrollo de nuestra aplicación. Para asentar el backend, hemos planificado migrar la base de datos para tener una ya definitiva que guarde los cambios que realicemos, continuando así con el desarrollo de la HU #29: Registro de datos y actividad. Asimismo, con el objetivo de enseñar progreso al cliente, vamos a desarrollar nuevas funcionalidades a la app, como: un calendario en la vista de la recepcionista para organizar las citas, que el cliente podrá solicitar; y el ciclo de presupuestos y facturas, donde el mecánico jefe realiza el presupuesto inicial, que el cliente decide si aceptarlo, y en tal caso, tras la reparación, se presupuesta la factura final.
 Para poder desarrollar estas nuevas funcionalidades estaremos trabajando en las siguientes historias de usuario:
-- HU #23:
+- > HU #23:
 - HU #24:
 - HU #16:
 - HU #17:
