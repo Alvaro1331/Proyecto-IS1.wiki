@@ -6,7 +6,7 @@ Para poder desarrollar estas nuevas funcionalidades estaremos trabajando en las 
 > HU #23:
 > HU #24:
 > HU #16:
-* HU #17:
+> HU #17:
 > HU #25:
 
 
