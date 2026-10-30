@@ -15,6 +15,16 @@ Finalmente, llevaremos a cabo pruebas unitarias, de caja negra, de caja blanca,�
 
 ## Sprint:
 
+Lo primero que hemos hecho en este Sprint ha sido abrir en gitHub otro proyecto de Issues donde organizar nuestros objetivos relacionados con el proyecto para poder repartirnos mejor las tareas como grupo y poder llevar un seguimiento de la realización de cada parte de este proyecto, ya sea relativo más a desarrollar la app de cara al cliente (HHU) o más relacionado con la gestión y organización de un proyecto. Así, tras realizar el Sprint Planning, metimos los objetivos de este Sprint, especificando su importancia dentro del proyecto y asignando cada uno a uno o varios integrantes del grupo.
+
+Tras esto, nos pusimos a reorganizar nuestro gitHub para que estuviese mucho más accesible y fuese más visual y, por tanto, más fácil para utilizar o encontrar la información.
+
+Hemos reconfigurado nuestra Wiki, separando cada Sprint en una página distinta de cara a que cuando avancemos en el proyecto nos sea más fácil acceder a cada Sprint y no tengamos una página de longitud desmesurada. También hemos hecho de nuestra Wiki un punto de información mucho más completo, al añadir toda la información relacionada con el plan de gestión de riesgos, que teníamos separada en un Excel y un Word. A la par que la reconfiguración de nuestra Wiki, nos hemos centrado también en el formato de cada página, con el objetivo de que sea mucho más atractiva para el lector y también de crear una cohesión entre todas las páginas de información de nuestra Wiki.
+
+Por otro lado, hemos completado nuestras historias de usuario, especificando los criterios de aceptación y la justificación de su tamaño e importancia en cada una de ellas.
+añadiendo alguna que hemos visto necesaria según ha ido avanzando el proyecto 
+
+
 ## Sprint review:
 
 ## Sprint retrospective:
