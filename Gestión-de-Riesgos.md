@@ -60,7 +60,7 @@ Para empezar, consideramos los diferentes posibles riesgos que podríamos tener 
 
 Aquí analizaremos cada riesgo relevante seleccionado en el apartado anterior, especificando cómo los enfrentaremos considerando su reducción, supervisión y gestión.
 <br><br>
-- **Riesgo 5: *Delegar demasiado en la IA.***
+- **RIESGO 5: Delegar demasiado en la IA.**
 
 *<u>Reducción:</u>* Code reviews obligatorias; prohibido subir código generado que el autor no pueda explicar con detalle.
 
@@ -68,103 +68,112 @@ Aquí analizaremos cada riesgo relevante seleccionado en el apartado anterior, e
 
 *<u>Gestión:</u>* Si un integrante no comprende código generado, se congela la rama y se realiza una sesión conjunta de refactorización hasta dominar la lógica.
 
-### Riesgo 9: *Falta de comunicación entre los miembros del equipo.*
+- **RIESGO 9: Falta de comunicación entre los miembros del equipo.**
 
-- *<u>Reducción:</u>* Uso de un único canal central de mensajería para el equipo y actualización diaria obligatoria del tablero de tareas en GitHub Projects.
+*<u>Reducción:</u>* Uso de un único canal central de mensajería para el equipo y actualización diaria obligatoria del tablero de tareas en GitHub Projects.
 
-**Supervisión:** Comprobación en cada sprint de que ningún integrante pase más de 48 horas sin reportar avances, bloqueos o dudas en el canal común.
+*<u>Supervisión:</u>* Comprobación en cada sprint de que ningún integrante pase más de 48 horas sin reportar avances, bloqueos o dudas en el canal común.
 
-**Gestión:** Convocatoria urgente de reunión extraordinaria de reajuste y reasignación temporal de tareas.
+*<u>Gestión:</u>* Convocatoria urgente de reunión extraordinaria de reajuste y reasignación temporal de tareas.
 
-<br>
 
-**Riesgo 6: *Errores en la conexión del backend y frontend.***
- 
-**Reducción:** Pactar y documentar los contratos de la API REST (endpoints, estructura de DTOs JSON y códigos HTTP) antes de programar las interfaces.
+- **RIESGO 6: Errores en la conexión del backend y frontend.**
 
-**Supervisión:** Pruebas de integración tempranas con Postman/consola y monitorización de logs en Spring Boot ante errores 400 o 500.
+*<u>Reducción:</u>* Pactar y documentar los contratos de la API REST (endpoints, estructura de DTOs JSON y códigos HTTP) antes de programar las interfaces.
 
-**Gestión:** Sesión conjunta inmediata entre el desarrollador del endpoint y el de frontend para alinear nombres de atributos y esquemas JSON.
+*<u>Supervisión:</u>* Pruebas de integración tempranas con Postman/consola y monitorización de logs en Spring Boot ante errores 400 o 500.
 
-### Riesgo 16: *No tener el ordenador cuando haya que trabajar en clase.*
+*<u>Gestión:</u>* Sesión conjunta inmediata entre el desarrollador del endpoint y el de frontend para alinear nombres de atributos y esquemas JSON.
 
-**Reducción:** Lista de comprobación la noche previa a las clases de laboratorio y recordatorio automático en el canal de mensajería del equipo.
 
-**Supervisión:** Verificación de posesión de equipo portátil por todos los integrantes al inicio de cada sesión presencial en la universidad.
+- **RIESGO 16: No tener el ordenador cuando haya que trabajar en clase.**
 
-**Gestión:** Al no haber ordenadores fijos en el aula, el miembro sin portátil trabajará en pair programming con un compañero (rol copiloto/revisor).
+*<u>Reducción:</u>* Lista de comprobación la noche previa a las clases de laboratorio y recordatorio automático en el canal de mensajería del equipo.
 
-### Riesgo 23: *Desconocimiento en tecnologías, técnicas de scrum, gestión de proyecto,...* 
+*<u>Supervisión:</u>* Verificación de posesión de equipo portátil por todos los integrantes al inicio de cada sesión presencial en la universidad.
 
-**Reducción:** Estudiar los métodos y herramientas que vamos a utilizar antes de ponerlos a funcionar.
+*<u>Gestión:</u>* Al no haber ordenadores fijos en el aula, el miembro sin portátil trabajará en pair programming con un compañero (rol copiloto/revisor).
 
-**Supervisión:** Identificación de dudas o bloqueos reiterados sobre una misma tarea durante la Daily/reunión semanal de seguimiento de Scrum.
 
-**Gestión:** Tutoría directa de un compañero con mayor soltura en el área afectada o simplificación/desglose del componente técnico asignado.
+- **RIESGO 23: Desconocimiento en tecnologías, técnicas de scrum, gestión de proyecto,...**
 
-### Riesgo 1: *Quedarnos sin espacio en la RAM para la base de datos H2.* 
+*<u>Reducción:</u>* Estudiar los métodos y herramientas que vamos a utilizar antes de ponerlos a funcionar.
 
-**Reducción:** Limitar el script de datos de prueba (DatosPrueba.java) a un dataset mínimo y cerrar procesos pesados en local al desarrollar.
+*<u>Supervisión:</u>* Identificación de dudas o bloqueos reiterados sobre una misma tarea durante la Daily/reunión semanal de seguimiento de Scrum.
 
-**Supervisión:** Revisión periódica del consumo de memoria del proceso de Spring Boot en el Administrador de Tareas al arrancar la aplicación.
+*<u>Gestión:</u>* Tutoría directa de un compañero con mayor soltura en el área afectada o simplificación/desglose del componente técnico asignado.
 
-**Gestión:** Reducir el volumen de datos semilla en H2, reiniciar el servidor local para liberar memoria o acelerar la migración a MySQL online.
 
-### Riesgo 4: *Tener problemas con la migración de base de datos.* 
+- **RIESGO 1: Quedarnos sin espacio en la RAM para la base de datos H2.**
 
-**Reducción:** Apegarse estrictamente al estándar JPA/Hibernate sin funciones específicas de H2 y mantener configurada la alternativa MySQL en pom.xml.
+*<u>Reducción:</u>* Limitar el script de datos de prueba (DatosPrueba.java) a un dataset mínimo y cerrar procesos pesados en local al desarrollar.
 
-**Supervisión:** Prueba temprana de conexión y mapeo sobre un servidor MySQL real en una rama experimental previa a la entrega definitiva.
+*<u>Supervisión:</u>* Revisión periódica del consumo de memoria del proceso de Spring Boot en el Administrador de Tareas al arrancar la aplicación.
 
-**Gestión:** Si MySQL falla en vísperas de entrega, mantener H2 en memoria con create-drop para asegurar la demostración funcional en la evaluación.
+*<u>Gestión:</u>* Reducir el volumen de datos semilla en H2, reiniciar el servidor local para liberar memoria o acelerar la migración a MySQL online.
 
-### Riesgo 14: *Fundir el presupuesto de IT demasiado pronto (tokens IA).*
 
-**Reducción:** Reservar modelos avanzados solo para arquitectura/diseño; usar prompts breves, claros y con contexto estrictamente acotado.
+- **RIESGO 4: Tener problemas con la migración de base de datos.**
 
-**Supervisión:** Control semanal del saldo y consumo de tokens en los paneles de las herramientas de IA empleadas por el equipo.
+*<u>Reducción:</u>* Apegarse estrictamente al estándar JPA/Hibernate sin funciones específicas de H2 y mantener configurada la alternativa MySQL en pom.xml.
 
-**Gestión:** Rotación de uso hacia las cuentas de otros integrantes del equipo, uso de herramientas gratuitas o codificación manual directa.
+*<u>Supervisión:</u>* Prueba temprana de conexión y mapeo sobre un servidor MySQL real en una rama experimental previa a la entrega definitiva.
 
-### Riesgo 17: *Errores o problemas en el código que suba otro compañero.*
+*<u>Gestión:</u>* Si MySQL falla en vísperas de entrega, mantener H2 en memoria con create-drop para asegurar la demostración funcional en la evaluación.
 
-**Reducción:** Trabajar obligatoriamente en ramas independientes (feature/...) y prohibir terminantemente commits directos a la rama main.
 
-**Supervisión:** Hacer git pull diario de main y compilar localmente para asegurar que no se introducen regresiones antes de subir cambios.
+- **RIESGO 14: Fundir el presupuesto de IT demasiado pronto (tokens IA).**
 
-**Gestión:** Revertir temporalmente el commit conflictivo (git revert) y convocar al autor para corregir el fallo en conjunto.
+*<u>Reducción:</u>* Reservar modelos avanzados solo para arquitectura/diseño; usar prompts breves, claros y con contexto estrictamente acotado.
 
-### Riesgo 27: *Fallos en el código de la IA.*
+*<u>Supervisión:</u>* Control semanal del saldo y consumo de tokens en los paneles de las herramientas de IA empleadas por el equipo.
 
-**Reducción:** Compilación local y verificación manual en el navegador antes de dar por válido cualquier fragmento generado por IA.
+*<u>Gestión:</u>* Rotación de uso hacia las cuentas de otros integrantes del equipo, uso de herramientas gratuitas o codificación manual directa.
 
-**Supervisión:** Revisión de pull requests con foco en llamadas a métodos inexistentes, dependencias obsoletas o sintaxis desfasada.
 
-**Gestión:** Descarte inmediato del código defectuoso, rollback al último commit funcional y depuración manual por el equipo.
+- **RIESGO 17: Errores o problemas en el código que suba otro compañero.**
 
-### Riesgo 32: *Mal aprovechamiento del potencial de las distintas tecnologías.*
+*<u>Reducción:</u>* Trabajar obligatoriamente en ramas independientes (feature/...) y prohibir terminantemente commits directos a la rama main.
 
-**Reducción:** Consultar la documentación oficial de Spring Data JPA y JavaScript antes de implementar soluciones caseras complejas.
+*<u>Supervisión:</u>* Hacer git pull diario de main y compilar localmente para asegurar que no se introducen regresiones antes de subir cambios.
 
-**Supervisión:** Revisión de código en sprint reviews para detectar algoritmos repetitivos que el framework resuelva de forma nativa.
+*<u>Gestión:</u>* Revertir temporalmente el commit conflictivo (git revert) y convocar al autor para corregir el fallo en conjunto.
 
-**Gestión:** Refactorización rápida sustituyendo código redundante por abstracciones estándar de Spring Boot o funciones nativas JS.
 
-### Riesgo 31: *Deficiencias en rendimiento en tiempo real (lentitud de la app).*
- 
-**Reducción:** Diseñar consultas JPA directas sin problema N+1, emplear DTOs planos y mantener el frontend en vanilla JS sin dependencias pesadas.
+- **RIESGO 27: Fallos en el código de la IA.**
 
-**Supervisión:** Inspeccionar los tiempos de respuesta en la pestaña Network del navegador comprobando latencias inferiores a 300 ms.
+*<u>Reducción:</u>* Compilación local y verificación manual en el navegador antes de dar por válido cualquier fragmento generado por IA.
 
-**Gestión:** Analizar consultas lentas mediante logs SQL (show-sql=true), añadir índices a columnas clave o implementar paginación.
+*<u>Supervisión:</u>* Revisión de pull requests con foco en llamadas a métodos inexistentes, dependencias obsoletas o sintaxis desfasada.
 
-### Riesgo 33: *No acabar el proyecto para la entrega final.* 
+*<u>Gestión:</u>* Descarte inmediato del código defectuoso, rollback al último commit funcional y depuración manual por el equipo.
 
-**Reducción:** Sprints cortos en Scrum, priorización estricta del MVP y aplicación de fregado de requisitos ante falta de tiempo.
 
-**Supervisión:** Revisión del Burndown Chart / tablero de historias de usuario en cada reunión semanal frente al calendario oficial.
+- **RIESGO 32: Mal aprovechamiento del potencial de las distintas tecnologías.**
 
-**Gestión:** Congelar requisitos secundarios, concentrar a todo el equipo en las historias indispensables y acordar alcance con el profesor.
+*<u>Reducción:</u>* Consultar la documentación oficial de Spring Data JPA y JavaScript antes de implementar soluciones caseras complejas.
+
+*<u>Supervisión:</u>* Revisión de código en sprint reviews para detectar algoritmos repetitivos que el framework resuelva de forma nativa.
+
+*<u>Gestión:</u>* Refactorización rápida sustituyendo código redundante por abstracciones estándar de Spring Boot o funciones nativas JS.
+
+
+- **RIESGO 31: Deficiencias en rendimiento en tiempo real (lentitud de la app).**
+
+*<u>Reducción:</u>* Diseñar consultas JPA directas sin problema N+1, emplear DTOs planos y mantener el frontend en vanilla JS sin dependencias pesadas.
+
+*<u>Supervisión:</u>* Inspeccionar los tiempos de respuesta en la pestaña Network del navegador comprobando latencias inferiores a 300 ms.
+
+*<u>Gestión:</u>* Analizar consultas lentas mediante logs SQL (show-sql=true), añadir índices a columnas clave o implementar paginación.
+
+
+- **RIESGO 33: No acabar el proyecto para la entrega final.**
+
+*<u>Reducción:</u>* Sprints cortos en Scrum, priorización estricta del MVP y aplicación de fregado de requisitos ante falta de tiempo.
+
+*<u>Supervisión:</u>* Revisión del Burndown Chart / tablero de historias de usuario en cada reunión semanal frente al calendario oficial.
+
+*<u>Gestión:</u>* Congelar los requisitos secundarios, concentrar a todo el equipo en las historias indispensables y acordar el alcance con el profesor.
 <br>
 
 ## 3. Resumen ejecutivo y planificación temporal.
