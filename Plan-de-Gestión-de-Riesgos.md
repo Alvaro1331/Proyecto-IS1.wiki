@@ -8,11 +8,11 @@ Para empezar, consideramos los diferentes posibles riesgos que podríamos tener 
 
 | REPERCUSIÓN /<br> PROBABILIDAD | Catastrófica | Crítica | Seria | Menor | Insignificante |
 |:---:|---|---|---|---|---|
-| **Frecuente** | INTOLERABLE | INTOLERABLE | INTOLERABLE | ALTA | MEDIA |
-| **Probable** | INTOLERABLE | INTOLERABLE | ALTA | MEDIA | BAJA |
-| **Ocasional** | ALTA | ALTA | MEDIA | BAJA | TOLERABLE |
-| **Remota** | MEDIA | MEDIA | BAJA | TOLERABLE | TOLERABLE |
-| **Improbable** | MEDIA | BAJA | TOLERABLE | TOLERABLE | TOLERABLE |
+| **Frecuente** | Intolerable | Intolerable | Intolerable | Alta | Media |
+| **Probable** | Intolerable | Intolerable | ALTA | Media | Baja |
+| **Ocasional** | Alta | Alta | Media | Baja | Tolerable |
+| **Remota** | Media | Media | Baja | Tolerable | Tolerable |
+| **Improbable** | Media | Baja | Tolerable | Tolerable | Tolerable |
 <br>
 
 **Tabla 2: Análisis de Riesgos.**
