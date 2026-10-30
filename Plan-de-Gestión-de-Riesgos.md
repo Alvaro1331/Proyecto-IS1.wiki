@@ -189,11 +189,14 @@ Aquí analizaremos cada riesgo relevante seleccionado en el apartado anterior, e
 *<u>Supervisión:</u>* Revisión del Burndown Chart / tablero de historias de usuario en cada reunión semanal frente al calendario oficial.
 
 *<u>Gestión:</u>* Congelar los requisitos secundarios, concentrar a todo el equipo en las historias indispensables y acordar el alcance con el profesor.
-<br>
+
+<br><br>
 
 ## 3. Resumen ejecutivo y planificación temporal.
 
+Finalmente, resumiremos en la tabla 3: *”Nombre de la tabla”* nuestro plan de actuación de cada riesgo relevante, añadiendo información como cuándo lo llevaremos a cabo y quién es el responsable.
 
+**Tabla 3: nombre.**
 
 
 
