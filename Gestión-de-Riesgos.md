@@ -1,19 +1,16 @@
-Esta es la página en la que trataremos la gestión de riesgos de nuestro proyecto.
+Esta es la página dedicada a la gestión de riesgos de nuestro proyecto.
 
-Para empezar, consideramos los diferentes posibles riesgos que podríamos tener durante el desarrollo del proyecto, clasificándolos según su importancia en base a la repercusión que tendrían en nuestro proyecto y su probabilidad de ocurrir (importancia = repercusión * probabilidadd) siguiendo la siguiente tabla.
+Para empezar, consideramos los diferentes posibles riesgos que podríamos tener durante el desarrollo del proyecto. Tras esto, los clasificamos en la tabla 2: *Ánalisis de riesgos* según su importancia, basándonos en la repercusión que tendrían en nuestro proyecto y su probabilidad de ocurrir (importancia = repercusión * probabilidadd) siguiendo la tabla 1: *Importancia del riesgo*. Así, pudimos seguir la regla de priorización de riesgos (pareto 80/20) y elegir los riegos más relevantes, que serán los que trataremos (mostrados en la tabla 1 en negrita).
 
 **Tabla 1: Importancia del Riesgo**
 
-| | Catastrófica | Crítica | Seria | Menor | Insignificante |
+| REPERCUSIÓN /<br> PROBABILIDAD | Catastrófica | Crítica | Seria | Menor | Insignificante |
 |:---:|---|---|---|---|---|
 | **Frecuente** | INTOLERABLE | INTOLERABLE | INTOLERABLE | ALTA | MEDIA |
 | **Probable** | INTOLERABLE | INTOLERABLE | ALTA | MEDIA | BAJA |
 | **Ocasional** | ALTA | ALTA | MEDIA | BAJA | TOLERABLE |
 | **Remota** | MEDIA | MEDIA | BAJA | TOLERABLE | TOLERABLE |
 | **Improbable** | MEDIA | BAJA | TOLERABLE | TOLERABLE | TOLERABLE |
-
-
-Tras esto, :
 
 **Tabla 2: Análisis de Riesgos**
 
