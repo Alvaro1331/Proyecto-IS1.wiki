@@ -1,12 +1,25 @@
 Esta es la página en la que trataremos la gestión de riesgos de nuestro proyecto.
 
-Primeramente, consideramos los diferentes posibles riesgos que podríamos tener durante el desarrollo del proyecto, clasificándolos según su importancia en base a la repercusión que tendrían en nuestro proyecto y su probabilidad de ocurrir (importancia = repercusión * probabilidad). Adjuntamos tabla:
+Primeramente, consideramos los diferentes posibles riesgos que podríamos tener durante el desarrollo del proyecto, clasificándolos según su importancia en base a la repercusión que tendrían en nuestro proyecto y su probabilidad de ocurrir (importancia = repercusión * probabilidadd) siguiendo la siguiente tabla.
 
-**Tabla 1: Análisis de Riesgos**
+**Tabla 1: Importancia del Riesgo**
 
-| *NÚMERO* | *RIESGO* | *REPERCUSIÓN* | *I* | *PROBABILIDAD* | *I* | *IMPORTANCIA DEL RIESGO* | *I* |
+| | Catastrófica | Crítica | Seria | Menor | Insignificante |
+|---|---|---|---|---|---|
+| **Frecuente** | INTOLERABLE | INTOLERABLE | INTOLERABLE | ALTA | MEDIA |
+| **Probable** | INTOLERABLE | INTOLERABLE | ALTA | MEDIA | BAJA |
+| **Ocasional** | ALTA | ALTA | MEDIA | BAJA | TOLERABLE |
+| **Remota** | MEDIA | MEDIA | BAJA | TOLERABLE | TOLERABLE |
+| **Improbable** | MEDIA | BAJA | TOLERABLE | TOLERABLE | TOLERABLE |
+
+
+Tras esto, :
+
+**Tabla 2: Análisis de Riesgos**
+
+| *NÚMERO* | *RIESGO* | *REPERCUSIÓN* | *I* | *PROBABILIDAD*  | *I* | *IMPORTANCIA DEL RIESGO* | *I* |
 |---|---|---|---|---|---|---|---|
-| 1 | ***Quedarnos sin espacio en la RAM para la base de datos*** | Seria | 3 | Probable | 4 | Alta | 12 |
+| 1 | **Quedarnos sin espacio en la RAM para la base de datos** | Seria | 3 | Probable | 4 | Alta | 12 |
 | 2 | Fallos de la aplicación en alguno de nuestros ordenadores | Seria | 3 | Remota | 2 | Baja | 6 |
 | 3 | Tener una mala gestión del github (ej.: personas trabajando a la vez, no hacer push o pull,...) | Menor | 2 | Ocasional | 3 | Baja | 6 |
 | 4 | **Tener problemas con la migración de base de datos** | Crítica | 4 | Ocasional | 3 | Alta | 12 |
@@ -43,12 +56,4 @@ Primeramente, consideramos los diferentes posibles riesgos que podríamos tener 
 
 <br>
 
-**Tabla 2: Matriz de Importancia del Riesgo**
 
-| | Catastrófica | Crítica | Seria | Menor | Insignificante |
-|---|---|---|---|---|---|
-| *Frecuente* | INTOLERABLE | INTOLERABLE | INTOLERABLE | ALTA | MEDIA |
-| *Probable* | INTOLERABLE | INTOLERABLE | ALTA | MEDIA | BAJA |
-| *Ocasional* | ALTA | ALTA | MEDIA | BAJA | TOLERABLE |
-| *Remota* | MEDIA | MEDIA | BAJA | TOLERABLE | TOLERABLE |
-| *Improbable* | MEDIA | BAJA | TOLERABLE | TOLERABLE | TOLERABLE |
