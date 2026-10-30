@@ -12,6 +12,7 @@ Para empezar, consideramos los diferentes posibles riesgos que podríamos tener 
 | **Remota** | MEDIA | MEDIA | BAJA | TOLERABLE | TOLERABLE |
 | **Improbable** | MEDIA | BAJA | TOLERABLE | TOLERABLE | TOLERABLE |
 
+
 **Tabla 2: Análisis de Riesgos**
 
 | *NÚMERO* | *RIESGO* | *REPERCUSIÓN* | *I* | *PROBABILIDAD*  | *I* | *IMPORTANCIA DEL RIESGO* | *I* |
