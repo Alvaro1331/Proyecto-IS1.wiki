@@ -162,6 +162,9 @@ Aquí analizaremos cada riesgo relevante seleccionado en el apartado anterior, e
 **Supervisión:** Revisión del Burndown Chart / tablero de historias de usuario en cada reunión semanal frente al calendario oficial.
 
 **Gestión:** Congelar requisitos secundarios, concentrar a todo el equipo en las historias indispensables y acordar alcance con el profesor.
+<br>
+
+## 3. Resumen ejecutivo y planificación temporal.
 
 
 
