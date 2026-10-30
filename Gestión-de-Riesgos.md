@@ -6,7 +6,7 @@ Primeramente, consideramos los diferentes posibles riesgos que podríamos tener 
 
 | *NÚMERO* | *RIESGO* | *REPERCUSIÓN* | *I* | *PROBABILIDAD* | *I* | *IMPORTANCIA DEL RIESGO* | *I* |
 |---|---|---|---|---|---|---|---|
-| 1 | **Quedarnos sin espacio en la RAM para la base de datos** | Seria | 3 | Probable | 4 | Alta | 12 |
+| 1 | ***Quedarnos sin espacio en la RAM para la base de datos*** | Seria | 3 | Probable | 4 | Alta | 12 |
 | 2 | Fallos de la aplicación en alguno de nuestros ordenadores | Seria | 3 | Remota | 2 | Baja | 6 |
 | 3 | Tener una mala gestión del github (ej.: personas trabajando a la vez, no hacer push o pull,...) | Menor | 2 | Ocasional | 3 | Baja | 6 |
 | 4 | **Tener problemas con la migración de base de datos** | Crítica | 4 | Ocasional | 3 | Alta | 12 |
