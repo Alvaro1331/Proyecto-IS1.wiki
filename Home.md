@@ -3,7 +3,7 @@
 En esta wiki se documentará el proceso de desarrollo, así como el funcionamiento del software.
 
 ## Proceso de Desarrollo
-[Sprint 1](#sprint-1) <br>
+[Sprint 1](#/Sprint-1) <br>
 [Sprint 2](#sprint-2) <br>
 [Sprint 3](#sprint-3)
 
