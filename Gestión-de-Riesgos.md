@@ -5,7 +5,7 @@ Primeramente, consideramos los diferentes posibles riesgos que podríamos tener 
 **Tabla 1: Importancia del Riesgo**
 
 | | Catastrófica | Crítica | Seria | Menor | Insignificante |
-|---|---|---|---|---|---|
+|:---:|---|---|---|---|---|
 | **Frecuente** | INTOLERABLE | INTOLERABLE | INTOLERABLE | ALTA | MEDIA |
 | **Probable** | INTOLERABLE | INTOLERABLE | ALTA | MEDIA | BAJA |
 | **Ocasional** | ALTA | ALTA | MEDIA | BAJA | TOLERABLE |
