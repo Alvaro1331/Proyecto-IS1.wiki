@@ -5,3 +5,9 @@ Primeramente, consideramos los diferentes posibles riesgos que podríamos tener 
 | NÚMERO | RIESGO | REPERCUSIÓN | . | PROBABILIDAD | . | IMPORTANCIA | . |
 | - -|
 | 1| 
+
+
+| First Header  | Second Header |
+| ------------- | ------------- |
+| Content Cell  | Content Cell  |
+| Content Cell  | Content Cell  |
