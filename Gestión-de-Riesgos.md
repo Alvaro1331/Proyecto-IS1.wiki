@@ -75,7 +75,7 @@ Aquí analizaremos cada riesgo relevante seleccionado en el apartado anterior, e
 
 **Gestión:** Convocatoria urgente de reunión extraordinaria de reajuste y reasignación temporal de tareas.
 
-### Riesgo 6: *Errores en la conexión del backend y frontend.*
+**Riesgo 6: *Errores en la conexión del backend y frontend.***
  
 **Reducción:** Pactar y documentar los contratos de la API REST (endpoints, estructura de DTOs JSON y códigos HTTP) antes de programar las interfaces.
 
