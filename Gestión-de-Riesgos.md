@@ -68,6 +68,7 @@ Aquí analizaremos cada riesgo relevante seleccionado en el apartado anterior, e
 
 *<u>Gestión:</u>* Si un integrante no comprende código generado, se congela la rama y se realiza una sesión conjunta de refactorización hasta dominar la lógica.
 
+
 - **RIESGO 9: Falta de comunicación entre los miembros del equipo.**
 
 *<u>Reducción:</u>* Uso de un único canal central de mensajería para el equipo y actualización diaria obligatoria del tablero de tareas en GitHub Projects.
@@ -77,6 +78,7 @@ Aquí analizaremos cada riesgo relevante seleccionado en el apartado anterior, e
 *<u>Gestión:</u>* Convocatoria urgente de reunión extraordinaria de reajuste y reasignación temporal de tareas.
 
 
+
 - **RIESGO 6: Errores en la conexión del backend y frontend.**
 
 *<u>Reducción:</u>* Pactar y documentar los contratos de la API REST (endpoints, estructura de DTOs JSON y códigos HTTP) antes de programar las interfaces.
@@ -84,6 +86,7 @@ Aquí analizaremos cada riesgo relevante seleccionado en el apartado anterior, e
 *<u>Supervisión:</u>* Pruebas de integración tempranas con Postman/consola y monitorización de logs en Spring Boot ante errores 400 o 500.
 
 *<u>Gestión:</u>* Sesión conjunta inmediata entre el desarrollador del endpoint y el de frontend para alinear nombres de atributos y esquemas JSON.
+
 
 
 - **RIESGO 16: No tener el ordenador cuando haya que trabajar en clase.**
