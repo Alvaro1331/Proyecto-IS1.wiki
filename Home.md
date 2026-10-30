@@ -3,9 +3,9 @@
 En esta wiki se documentará el proceso de desarrollo, así como el funcionamiento del software.
 
 ## Proceso de Desarrollo
-[Sprint 1](/Sprint-1) <br>
-[Sprint 2](/Sprint-2) <br>
-[Sprint 3](/Sprint-3)
+[Sprint 1](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Sprint-1) <br>
+[Sprint 2](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Sprint-2) <br>
+[Sprint 3](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Sprint-3)
 
 ## Funcionamiento del Software
 Esta parte se irá actualizando a medida que se desarrolle el software. Pero en una primera instancia buscamos el siguiente funcionamiento:
