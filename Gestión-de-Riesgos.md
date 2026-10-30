@@ -1,6 +1,6 @@
 Esta es la página en la que trataremos la gestión de riesgos de nuestro proyecto.
 
-Primeramente, consideramos los diferentes posibles riesgos que podríamos tener durante el desarrollo del proyecto, clasificándolos según su importancia en base a la repercusión que tendrían en nuestro proyecto y su probabilidad de ocurrir (importancia = repercusión * probabilidadd) siguiendo la siguiente tabla.
+Para empezar, consideramos los diferentes posibles riesgos que podríamos tener durante el desarrollo del proyecto, clasificándolos según su importancia en base a la repercusión que tendrían en nuestro proyecto y su probabilidad de ocurrir (importancia = repercusión * probabilidadd) siguiendo la siguiente tabla.
 
 **Tabla 1: Importancia del Riesgo**
 
