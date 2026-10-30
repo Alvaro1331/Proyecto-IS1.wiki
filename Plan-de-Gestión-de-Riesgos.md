@@ -9,7 +9,7 @@ Para empezar, consideramos los diferentes posibles riesgos que podríamos tener 
 | REPERCUSIÓN /<br> PROBABILIDAD | Catastrófica | Crítica | Seria | Menor | Insignificante |
 |:---:|---|---|---|---|---|
 | **Frecuente** | Intolerable | Intolerable | Intolerable | Alta | Media |
-| **Probable** | Intolerable | Intolerable | ALTA | Media | Baja |
+| **Probable** | Intolerable | Intolerable | Alta | Media | Baja |
 | **Ocasional** | Alta | Alta | Media | Baja | Tolerable |
 | **Remota** | Media | Media | Baja | Tolerable | Tolerable |
 | **Improbable** | Media | Baja | Tolerable | Tolerable | Tolerable |
