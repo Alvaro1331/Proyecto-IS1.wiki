@@ -45,10 +45,10 @@ Primeramente, consideramos los diferentes posibles riesgos que podríamos tener 
 
 **Tabla 2: Matriz de Importancia del Riesgo**
 
-| IMPORTANCIA DEL RIESGO | | Catastrófica | Crítica | Seria | Menor | Insignificante |
-|---|---|---|---|---|---|---|
-| Probabilidad | Frecuente | INTOLERABLE | INTOLERABLE | INTOLERABLE | ALTA | MEDIA |
-| | Probable | INTOLERABLE | INTOLERABLE | ALTA | MEDIA | BAJA |
-| | Ocasional | ALTA | ALTA | MEDIA | BAJA | TOLERABLE |
-| | Remota | MEDIA | MEDIA | BAJA | TOLERABLE | TOLERABLE |
-| | Improbable | MEDIA | BAJA | TOLERABLE | TOLERABLE | TOLERABLE |
+| | Catastrófica | Crítica | Seria | Menor | Insignificante |
+|---|---|---|---|---|---|
+| *Frecuente* | INTOLERABLE | INTOLERABLE | INTOLERABLE | ALTA | MEDIA |
+| *Probable* | INTOLERABLE | INTOLERABLE | ALTA | MEDIA | BAJA |
+| *Ocasional* | ALTA | ALTA | MEDIA | BAJA | TOLERABLE |
+| *Remota* | MEDIA | MEDIA | BAJA | TOLERABLE | TOLERABLE |
+| *Improbable* | MEDIA | BAJA | TOLERABLE | TOLERABLE | TOLERABLE |
