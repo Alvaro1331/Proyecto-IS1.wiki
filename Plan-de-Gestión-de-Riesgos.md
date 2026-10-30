@@ -196,7 +196,22 @@ Aquí analizaremos cada riesgo relevante seleccionado en el apartado anterior, e
 
 Finalmente, resumiremos en la siguiente tabla nuestro plan de actuación de cada riesgo relevante, añadiendo información importante como cuándo lo llevaremos a cabo y quién es el responsable.
 
-**Tabla 3: nombre.**
+**Tabla 3: Resumen gestión de riesgos.**
+| Número | Riesgo | Estrategia Principal | Control Scrum | Responsable |
+|---|---|---|---|---|
+| 1 | RAM insuficiente (H2) | Limitar dataset de prueba a valores mínimos | Desarrollo | Equipo Backend |
+| 4 | Problemas migración BD | Probar MySQL en rama experimental; H2 como respaldo | Sprint intermedio | Equipo Backend |
+| 5 | Delegar demasiado en IA | Code review obligatoria; prohibido subir sin entender | Sprint Review | Todo el equipo |
+| 6 | Error conexión Back-Front | Contratos API REST pactados de antemano | Integración | Equipo Back & Front |
+| 9 | Falta de comunicación | Canal único y actualización obligatoria de GitHub Projects | Daily / Semanal | Scrum Master / Equipo |
+| 14 | Agotar tokens de IA | Cuotas de uso responsable y rotación de cuentas | Semanal | Todo el equipo |
+| 16 | Olvido del portátil | Pair programming inmediato con un compañero en clase | Presencial | Todo el equipo |
+| 17 | Conflictos código ajeno | Ramas feature obligatorias y no commitear a main | Daily / Push | Todo el equipo |
+| 23 | Desconocimiento técnico | Formación cruzada y simplificación de tecnologías | Sprint Planning | Mentores internos |
+| 27 | Fallos código de IA | Compilación y pruebas manuales obligatorias | Pull Request | Todo el equipo |
+| 31 | Lentitud de la app | DTOs ligeros, evitar N+1 y añadir índices | Pruebas | Equipo Backend |
+| 32 | Subutilizar tecnologías | Consultar documentación oficial antes de reinventar | Sprint Review | Equipo Backend / Front |
+| 33 | No llegar a fecha final | Fregado de requisitos y priorización estricta del MVP | Sprint Planning | Scrum Master / Equipo |
 
 
 
