@@ -1,14 +1,14 @@
-### Sprint Planning:
+## Sprint Planning:
 Con el objetivo de empezar el desarrollo del software y, al final del sprint, enseñar nuestro progreso al cliente, hemos dividido el proyecto principalmente en dos: backend y frontend. El frontend cubre esa parte gráfica que visualiza el usuario y que a su vez se puede enseñar al cliente, y el backend es la parte que permite unir los distintos elementos del frontend y almacenar y gestionar toda la información que se puede producir.
 
 En este sprint nos vamos a centrar en la creación de los entornos de trabajo y bases de datos, las primeras interfaces gráficas, las funcionalidades lógicas que permitan el registro y administración de los datos del taller respecto a los coches. Para el desarrollo de estos hitos se van a poner en marcha las siguientes historias de usuario: 
 
 
-**Relativo al funcionamiento de la aplicacion con el cliente:**<br>
+**Relativo al funcionamiento de la aplicación con el cliente:**<br>
 <br>HU #2: Vista del cliente
 <br>HU #13: Registro de clientes
 <br>
-<br>**Relativo al funcionamiento de la aplicacion durante el proceso de gestion y reparacion de vehiculos**<br>
+<br>**Relativo al funcionamiento de la aplicación durante el proceso de gestión y reparación de vehículos**<br>
 <br>HU #5: Registro de vehículos
 <br>HU #6: Informe de los vehículos
 <br>HU #9: Informar cuando se termina una fase de reparación
@@ -16,7 +16,7 @@ En este sprint nos vamos a centrar en la creación de los entornos de trabajo y 
 <br>HU #15: Acceder a datos de clientes
 <br>HU #35: Asignación de mecánicos
 <br>
-<br>**Relativo al funcionamiento de la aplicacion en tiempo real y en red**<br>
+<br>**Relativo al funcionamiento de la aplicación en tiempo real y en red**<br>
 <br>HU #36: Log-In
 <br>HU #4: Inicio de sesión de clientes
 <br>HU #14: Actualizaciones en tiempo real. Que se divide en:
@@ -25,7 +25,7 @@ En este sprint nos vamos a centrar en la creación de los entornos de trabajo y 
 
 
 
-### Sprint:
+## Sprint:
 Hemos comenzado con la escritura de código, tanto del backend, creando una simulación de una base de datos con datos falsos para poder tener algo sobre el que crear el frontend; como del frontend, creando un primer esquema visual simple de la aplicación para ver el funcionamiento de la misma.
 Para ello, hemos implementado las siguientes historias de usuario:
 
@@ -57,7 +57,7 @@ También hemos organizado las historias de usuario en gitHub según el tiempo qu
 
 Además, hemos empezado con la gestión de riesgos. Primero, hemos valorado distintos posibles riesgos. Luego los hemos clasificado según su probabilidad y repercusión. Tras eso, los hemos organizado según su prioridad considerando estos dos aspectos ya evaluados. Así, podremos aplicar en este proyecto una gestión de riesgos proactiva, donde nos anticipamos y, por tanto, evitamos en la medida de lo posible, la mayoría de los riesgos más importantes que pueden afectar a nuestro proyecto.
 
-### Sprint review:
+## Sprint review:
 En este segundo sprint hemos cumplido con éxito el objetivo marcado en el Sprint Planning, entregando un primer Incremento funcional y demostrable de la aplicación (MotorFlow) tanto en el frontend como en el backend, conectado a una base de datos en memoria con datos de prueba para validar todos los flujos de trabajo en red.
 
 Durante la revisión del incremento hemos comprobado que se han completado todas las historias de usuario comprometidas inicialmente en el Sprint Backlog:
@@ -67,7 +67,7 @@ Ciclo completo de gestión del taller: registro de clientes y vehículos por par
 
 Además, dado que la velocidad del equipo ha sido superior a la estimada inicialmente, hemos podido ampliar el alcance durante el sprint incorporando del Product Backlog el módulo de gestión de inventario y materiales (HU #27, HU #31, HU #32 y HU #34), permitiendo dar de alta piezas, descontar stock al usarlas en una reparación y mostrar alertas visuales de stock bajo. Por último, el tablero de GitHub Projects y el documento de Gestión de Riesgos han quedado actualizados y priorizados, dejando el Product Backlog refinado y listo para el próximo sprint.
 
-### Sprint Retrospective:
+## Sprint Retrospective:
 
 Tras analizar cómo ha trabajado el equipo durante este segundo sprint en cuanto a procesos, herramientas y comunicación, hemos extraído las siguientes conclusiones:
 
