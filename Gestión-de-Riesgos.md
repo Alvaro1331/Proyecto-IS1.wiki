@@ -59,21 +59,24 @@ Para empezar, consideramos los diferentes posibles riesgos que podríamos tener 
 ## 2.	Reducción, Supervisión y Gestión del Riesgo (RSGR)
 
 Aquí analizaremos cada riesgo relevante seleccionado en el apartado anterior, especificando cómo los enfrentaremos considerando su reducción, supervisión y gestión.
+<br><br>
+- **Riesgo 5: *Delegar demasiado en la IA.***
 
-### Riesgo 5: *Delegar demasiado en la IA.*
-**Reducción:** Code reviews obligatorias; prohibido subir código generado que el autor no pueda explicar con detalle.
+*<u>Reducción:</u>* Code reviews obligatorias; prohibido subir código generado que el autor no pueda explicar con detalle.
 
-**Supervisión:** Auditoría aleatoria de comprensión del código durante las reuniones de sprint; detección precoz de commits o PRs muy grandes que el autor no sepa explicar.
+*<u>Supervisión:</u>* Auditoría aleatoria de comprensión del código durante las reuniones de sprint; detección precoz de commits o PRs muy grandes que el autor no sepa explicar.
 
-**Gestión:** Si un integrante no comprende código generado, se congela la rama y se realiza una sesión conjunta de refactorización hasta dominar la lógica.
+*<u>Gestión:</u>* Si un integrante no comprende código generado, se congela la rama y se realiza una sesión conjunta de refactorización hasta dominar la lógica.
 
 ### Riesgo 9: *Falta de comunicación entre los miembros del equipo.*
 
-**Reducción:** Uso de un único canal central de mensajería para el equipo y actualización diaria obligatoria del tablero de tareas en GitHub Projects.
+- *<u>Reducción:</u>* Uso de un único canal central de mensajería para el equipo y actualización diaria obligatoria del tablero de tareas en GitHub Projects.
 
 **Supervisión:** Comprobación en cada sprint de que ningún integrante pase más de 48 horas sin reportar avances, bloqueos o dudas en el canal común.
 
 **Gestión:** Convocatoria urgente de reunión extraordinaria de reajuste y reasignación temporal de tareas.
+
+<br>
 
 **Riesgo 6: *Errores en la conexión del backend y frontend.***
  
