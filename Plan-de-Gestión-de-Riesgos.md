@@ -2,7 +2,7 @@ Esta es la página dedicada a la gestión de riesgos de nuestro proyecto.
 <br>
 ## 1. Priorización de riesgos relevantes
 
-Para empezar, consideramos los diferentes posibles riesgos que podríamos tener durante el desarrollo del proyecto. Tras esto, los clasificamos en la tabla 2: *”Ánalisis de riesgos”* según su importancia, basándonos en la repercusión que tendrían en nuestro proyecto y su probabilidad de ocurrir (Importancia = Repercusión * Probabilidad) siguiendo la tabla 1: *”Importancia del riesgo”*. Así, pudimos seguir la regla de priorización de riesgos (pareto 80/20) y elegir los riegos más relevantes, que serán los que trataremos (mostrados en la tabla 1 en negrita).
+Para empezar, consideramos los diferentes posibles riesgos que podríamos tener durante el desarrollo del proyecto. Tras esto, los clasificamos en la tabla 2: *”Ánalisis de riesgos”* según su importancia, basándonos en la repercusión que tendrían en nuestro proyecto y su probabilidad de ocurrir (Importancia = Repercusión * Probabilidad) siguiendo la tabla 1: *”Importancia del riesgo”*. Así, pudimos seguir la regla de priorización de riesgos (pareto 80/20) y elegir los riegos más relevantes, que serán los que trataremos (mostrados en la tabla 2 en negrita).
 
 **Tabla 1: Importancia del Riesgo**
 
@@ -194,7 +194,7 @@ Aquí analizaremos cada riesgo relevante seleccionado en el apartado anterior, e
 
 ## 3. Resumen ejecutivo y planificación temporal.
 
-Finalmente, resumiremos en la tabla 3: *”Nombre de la tabla”* nuestro plan de actuación de cada riesgo relevante, añadiendo información como cuándo lo llevaremos a cabo y quién es el responsable.
+Finalmente, resumiremos en la siguiente tabla nuestro plan de actuación de cada riesgo relevante, añadiendo información importante como cuándo lo llevaremos a cabo y quién es el responsable.
 
 **Tabla 3: nombre.**
 
