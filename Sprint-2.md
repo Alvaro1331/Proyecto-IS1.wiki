@@ -57,7 +57,7 @@ También hemos organizado las historias de usuario en gitHub según el tiempo qu
 
 Además, hemos empezado con la gestión de riesgos. Primero, hemos valorado distintos posibles riesgos. Luego los hemos clasificado según su probabilidad y repercusión. Tras eso, los hemos organizado según su prioridad considerando estos dos aspectos ya evaluados. Así, podremos aplicar en este proyecto una gestión de riesgos proactiva, donde nos anticipamos y, por tanto, evitamos en la medida de lo posible, la mayoría de los riesgos más importantes que pueden afectar a nuestro proyecto.
 
-## Sprint review:
+## Sprint Review:
 En este segundo sprint hemos cumplido con éxito el objetivo marcado en el Sprint Planning, entregando un primer Incremento funcional y demostrable de la aplicación (MotorFlow) tanto en el frontend como en el backend, conectado a una base de datos en memoria con datos de prueba para validar todos los flujos de trabajo en red.
 
 Durante la revisión del incremento hemos comprobado que se han completado todas las historias de usuario comprometidas inicialmente en el Sprint Backlog:
