@@ -46,20 +46,15 @@ Como toda la parte relacionada con el dinero y la asignación de presupuestos y 
 
 Al mismo tiempo que desarrollábamos las historias de usuario relativas a este sprint, también migramos la base de datos a una común, para que la aplicación tenga una base de datos común que registre todos los cambios que se realicen independientemente del dispositivo. Este paso es muy importante a la hora de hacer que la aplicación pueda ser usada por cualquier usuario, que es una idea que tenemos pensada desarrollar en futuros sprints. Pues aportaría un gran valor a la aplicación, y supondría un gran avance en la utilidad de la misma.
 
+Finalmente, como en muchas funciones de las que implementamos, el administrador tiene que dar su confirmación primero para que esta empiece a funcionar, añadimos en la vista del administrador un centro de control con todas las notificaciones de las tareas que tiene que confirmar.
+
 ## Sprint Review:
-Hemos cumplido con todos los objetivos del Sprint Planning.
 
-Nos hemos dado cuenta que nos faltaba completar información de algunas HHU (ya están completadas?).
+En este sprint hemos cumplido con todos los objetivos de forma muy correcta. Desarrollamos correctamente todo el proceso de asignación de presupuestos y creación de facturas. Al mismo tiempo que implementamos un calendario y una línea temporal que son muy útiles para la organización del taller y para la vista del cliente. 
 
-Como tuvimos problemas con los ordenadores, nos hemos instalado el mismo STDK.
-
-FALTA LO DE LAS PRUEBAS.
+Además, desarrollamos pruebas unitarias para asegurarnos del correcto funcionamiento de la aplicación, que nos permiten seguir avanzando con el desarrollo de nuevas funcionalidades. 
 
 ## Sprint Retrospective:
-Nos quedamos sin tokens, pero teníamos más ordenadores (gestión de riesgos).
+Nos dimos cuenta de que nuestra gestión de riesgos funciona correctamente, pues ocurrió uno de los riesgos previstos, relativo a la programación con IA generativa, y lo solucionamos muy rápidamente sin causar ningún problema a la aplicación. Como no entendíamos del todo el funcionamiento de las pruebas, pues se fueron explicando durante el desarrollo del sprint, el código desarrollado durante este sprint no cumple las reglas TDD.
 
-Como no sabíamos lo de las pruebas, el código desarrollado hasta el momento no seguía las tres reglas.
-
-Según vamos aprendiendo, vamos implementando nuevas tecnologías y metodologías.
-
-Vamos mejorando según vamos aprendiendo.
+Al mismo tiempo, que según avanzan los sprints y las semanas, vamos aprendiendo y trabajando de una forma mucho más eficiente, avanzando más rápido y más eficazmente hacia nuestro objetivo. Aplicando la metodología aprendida e integrando nuevas herramientas. 
