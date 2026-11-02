@@ -7,5 +7,5 @@ Nuestra idea de proyecto (y como lo habíamos planteado) no satisfacía los requ
 Hemos modificado la idea del proyecto dándole otro enfoque a la premisa "Simulador de taller" y hemos desarrollado las historias de usuario básicas.
 Al mismo tiempo, hemos empezado a funcionar con GitHub, creación de cuentas, repositorios y proyectos, y traspaso de información de las historias de usuario.
 
-## Sprint review:
-Como este primer sprint ha sido sobre la conceptualización del proyecto, no ha habido desarrollo. No obstante si hemos logrado el cometido de ir adaptandonos a las nuevas tecnologias como gitHub. Por otro lado, también hemos conseguido una idea de proyecto necesaria y suficiente respecto a los requisitos del proyecto.
+## Sprint Review:
+Como este primer sprint ha sido sobre la conceptualización del proyecto, no ha habido desarrollo. No obstante, si hemos logrado el cometido de ir adaptándonos a las nuevas tecnologías como gitHub. Por otro lado, también hemos conseguido una idea de proyecto necesaria y suficiente respecto a los requisitos del proyecto.
