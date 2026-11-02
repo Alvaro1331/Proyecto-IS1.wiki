@@ -43,3 +43,4 @@ Finalmente, como implementamos en muchas funciones que el administrador tenga qu
 Hemos cumplido con todos los objetivos del Sprint Planning. 
 
 ## Sprint Retrospective:
+Nos quedamos sin tokens, pero teníamos más ordenadores (gestión de riesgos).
