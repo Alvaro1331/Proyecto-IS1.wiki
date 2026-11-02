@@ -1,4 +1,4 @@
-## Sprint planning:
+## Sprint Planning:
 Nuestro objetivo principal de este sprint es tener el proyecto mucho más accesible, completo y visual. Para ello, hemos propuesto realizar un trabajo más ordenado y organizado, donde llevemos un recuento de la división y del progreso de lo que tenemos que hacer. Además, queremos mejorar la parte visual de nuestra wiki, añadir a esta toda la información del proyecto y retocar lo escrito de los últimos sprints. También vamos a unificar todos los proyectos de las historias de usuario y completarlas con la información necesaria.
 
 Del mismo modo, queremos continuar con el desarrollo de nuestra aplicación. Para asentar el backend, hemos planificado migrar la base de datos para tener una ya definitiva que guarde los cambios que realicemos, continuando así con el desarrollo de la HU #29: _Registro de datos y actividad_. Asimismo, con el objetivo de que nuestra aplicación vaya cogiendo forma y, a su vez, de enseñar progreso al cliente, vamos a desarrollar nuevas funcionalidades a la aplicación, como: un calendario en la vista de la recepcionista para organizar las citas, que el cliente podrá solicitar; y el ciclo de presupuestos y facturas, donde el mecánico jefe realiza el presupuesto inicial, que el cliente decide si aceptarlo, y en tal caso, tras la reparación, se presupuesta la factura final.
@@ -39,7 +39,7 @@ Tras esto, arreglamos un problema que encontramos con el inventario, pues un mec
 Finalmente, como implementamos en muchas funciones que el administrador tenga que dar su confirmación primero, añadimos en la vista del administrador un centro de control con todas estas notificaciones.
 
 
-## Sprint review:
+## Sprint Review:
 Hemos cumplido con todos los objetivos del Sprint Planning. 
 
-## Sprint retrospective:
+## Sprint Retrospective:
