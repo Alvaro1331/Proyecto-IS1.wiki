@@ -40,5 +40,6 @@ Finalmente, como implementamos en muchas funciones que el administrador tenga qu
 
 
 ## Sprint review:
+Hemos cumplido con todos los objetivos del Sprint Planning. 
 
 ## Sprint retrospective:
