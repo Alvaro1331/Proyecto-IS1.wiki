@@ -2,6 +2,6 @@
 
 ## Sprint:
 
-## Sprint review:
+## Sprint Review:
 
-## Sprint retrospective:
+## Sprint Retrospective:
