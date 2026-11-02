@@ -40,7 +40,19 @@ Finalmente, como implementamos en muchas funciones que el administrador tenga qu
 
 
 ## Sprint Review:
-Hemos cumplido con todos los objetivos del Sprint Planning. 
+Hemos cumplido con todos los objetivos del Sprint Planning.
+
+Nos hemos dado cuenta que nos faltaba completar información de algunas HHU (ya están completadas?).
+
+Como tuvimos problemas con los ordenadores, nos hemos instalado el mismo STDK.
+
+FALTA LO DE LAS PRUEBAS.
 
 ## Sprint Retrospective:
 Nos quedamos sin tokens, pero teníamos más ordenadores (gestión de riesgos).
+
+Como no sabíamos lo de las pruebas, el código desarrollado hasta el momento no seguía las tres reglas.
+
+Según vamos aprendiendo, vamos implementando nuevas tecnologías y metodologías.
+
+Vamos mejorando según vamos aprendiendo.
