@@ -9,7 +9,8 @@ En esta wiki se documentará el proceso de desarrollo, así como toda la informa
 #### [Sprint 4](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Sprint-4)
 
 ## Información sobre el Proyecto
-#### [Plan de Gestión de Riesgos](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Plan-de-Gestión-de-Riesgos)
+#### [Plan de Gestión de Riesgos](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Plan-de-Gestión-de-Riesgos) <br>
+#### [Pruebas Unitarias y de Seguridad](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Pruebas-Unitarias)
 
 ## Funcionamiento del Software
 Esta parte se irá actualizando a medida que se desarrolle el software. Pero en una primera instancia buscamos el siguiente funcionamiento:
