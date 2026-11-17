@@ -10,7 +10,8 @@ En esta wiki se documentará el proceso de desarrollo, así como toda la informa
 
 ## Información sobre el Proyecto
 #### [Plan de Gestión de Riesgos](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Plan-de-Gestión-de-Riesgos) <br>
-#### [Pruebas Unitarias y de Seguridad](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Pruebas-Unitarias)
+#### [Pruebas Unitarias y de Seguridad](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Pruebas-Unitarias) <br>
+#### [Historias de Usuario (Criterio INVEST y PDF)](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Historias-de-Usuario) — [📄 Ver PDF](https://github.com/Alvaro1331/Proyecto-IS1/blob/main/Historias_de_usuario/DOCUMENTO_HISTORIAS_DE_USUARIO.pdf) <br>
 
 ## Funcionamiento del Software
 Esta parte se irá actualizando a medida que se desarrolle el software. Pero en una primera instancia buscamos el siguiente funcionamiento:
