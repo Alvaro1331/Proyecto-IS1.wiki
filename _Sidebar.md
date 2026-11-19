@@ -5,7 +5,7 @@
 [Pruebas Unitarias y de Seguridad](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Pruebas-Unitarias) <br>
 
 <details>
-<summary> Proceso de desarrollo </summary>
+<summary> Sprints </summary>
 
 - [Sprint 1](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Sprint-1) <br>
 - [Sprint 2](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Sprint-2) <br>
