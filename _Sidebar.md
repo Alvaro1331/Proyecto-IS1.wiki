@@ -1,11 +1,11 @@
 [Home](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Home) <br>
 
-Información:
+Información de interés:
 - [Historias de Usuario](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Historias-de-Usuario) <br>
 - [Plan de Gestión de Riesgos](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Plan-de-Gestión-de-Riesgos) <br>
 - [Pruebas Unitarias y de Seguridad](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Pruebas-Unitarias) <br>
 
-Sprints:
+Proceso de desarrollo:
 - [Sprint 1](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Sprint-1) <br>
 - [Sprint 2](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Sprint-2) <br>
 - [Sprint 3](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Sprint-3) <br>
