@@ -29,7 +29,11 @@ En esta sección se encuentran centralizados los documentos principales de ingen
 
 * #### [Historias de Usuario (Criterio INVEST, Criterios de Aceptación, Tamaño y Prioridad)](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Historias-de-Usuario)
   * Catálogo completo de las **38 Historias de Usuario** del proyecto (**33 en estado `Done`** verificadas en el código y **5 en `Sin iniciar`** para evolutivos futuros).
-  **[Abrir / Descargar PDF de Historias de Usuario (GitHub)](https://raw.githubusercontent.com/Alvaro1331/Proyecto-IS1/main/Historias_de_usuario/DOCUMENTO_HISTORIAS_DE_USUARIO.pdf)** · **[Descargar PDF desde la Wiki](https://github.com/Alvaro1331/Proyecto-IS1/wiki/DOCUMENTO_HISTORIAS_DE_USUARIO.pdf)**
+
+  **[Abrir / Descargar PDF de Historias de Usuario (GitHub)](https://raw.githubusercontent.com/Alvaro1331/Proyecto-IS1/main/Historias_de_usuario/DOCUMENTO_HISTORIAS_DE_USUARIO.pdf)** 
+
+  **[Descargar PDF desde la Wiki](https://github.com/Alvaro1331/Proyecto-IS1/wiki/DOCUMENTO_HISTORIAS_DE_USUARIO.pdf)**
+
   **[Ver Tablero del Proyecto `HISTORIAS DE USUARIO` en GitHub Projects](https://github.com/users/Alvaro1331/projects/2)**
 
 * #### [Plan de Gestión de Riesgos](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Plan-de-Gestión-de-Riesgos)
