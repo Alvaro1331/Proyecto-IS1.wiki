@@ -38,11 +38,15 @@ En esta sección se encuentran centralizados los documentos principales de ingen
 
 * #### [Plan de Gestión de Riesgos](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Plan-de-Gestión-de-Riesgos)
   * Identificación y clasificación de **24 riesgos del proyecto**, priorización de los **13 riesgos más relevantes** aplicando Pareto 80/20 (línea de corte $\ge 10$ puntos) y fichas individuales de mitigación y contingencia.
-  **[Ver carpeta `Gestión_de_riesgos/` en el repositorio](https://github.com/Alvaro1331/Proyecto-IS1/tree/main/Gesti%C3%B3n_de_riesgos)**
+  
+**[Ver carpeta `Gestión_de_riesgos/` en el repositorio](https://github.com/Alvaro1331/Proyecto-IS1/tree/main/Gesti%C3%B3n_de_riesgos)**
 
 * #### [Pruebas Unitarias y de Seguridad (JUnit 5 + Mockito)](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Pruebas-Unitarias)
   * Documentación metodológica (patrón AAA, aislamiento con Mocks y catálogo de aserciones) y desglose de las **43 pruebas unitarias automatizadas** (**43/43 superadas con 0 fallos**).
-  **[Abrir / Descargar PDF de Pruebas Unitarias](https://raw.githubusercontent.com/Alvaro1331/Proyecto-IS1/main/Pruebas_unitarias/DOCUMENTO_CAMBIOS_Y_PRUEBAS.pdf)** · **[Ver carpeta `Pruebas_unitarias/`](https://github.com/Alvaro1331/Proyecto-IS1/tree/main/Pruebas_unitarias)**
+  
+**[Abrir / Descargar PDF de Pruebas Unitarias](https://raw.githubusercontent.com/Alvaro1331/Proyecto-IS1/main/Pruebas_unitarias/DOCUMENTO_CAMBIOS_Y_PRUEBAS.pdf)** · 
+
+**[Ver carpeta `Pruebas_unitarias/`](https://github.com/Alvaro1331/Proyecto-IS1/tree/main/Pruebas_unitarias)**
 
 * #### [Checklist, Desarrollo y Revisiones Técnicas Formales (RRTTFF)](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Checklist)
   * Lista de comprobación integral para las **RRTTFF** y *Definition of Done* del proyecto, estructurada en 6 bloques: Historias de Usuario (INVEST), Arquitectura y Código, Ciberseguridad y RBAC, Pruebas Unitarias (TDD / AAA), Gestión de Riesgos y Control de Versiones / Despliegue en Azure.
