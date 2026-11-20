@@ -3,7 +3,7 @@ Esta es la página dedicada a la documentación, diseño, catálogo y ejecución
 
 ## 1. Metodología y Arquitectura de Pruebas
 
-Para garantizar la fiabilidad de la lógica de negocio, los cálculos contables y la seguridad de los distintos roles del taller, hemos implementado una suite completa de **33 pruebas unitarias automatizadas** ubicadas en:
+Para garantizar la fiabilidad de la lógica de negocio, los cálculos contables y la seguridad de los distintos roles del taller, hemos implementado una suite completa de **43 pruebas unitarias automatizadas** ubicadas en:
 * **Código ejecutable (Maven / JUnit 5):** `backend/src/test/java/com/taller/PruebasUnitariasTest.java`
 * **Documentación y código de respaldo en el repositorio:** Carpeta [`Pruebas_unitarias/`](https://github.com/Alvaro1331/Proyecto-IS1/tree/main/Pruebas_unitarias) (`DOCUMENTO_CAMBIOS_Y_PRUEBAS.pdf` y `CODIGO_PRUEBAS_UNITARIAS.txt`).
 
@@ -38,9 +38,9 @@ Todas las pruebas del proyecto siguen de forma estricta el patrón estándar **A
 
 ---
 
-## 2. Catálogo Completo de las 33 Pruebas Unitarias Implementadas
+## 2. Catálogo Completo de las 43 Pruebas Unitarias Implementadas
 
-Actualmente la suite cuenta con **33 pruebas unitarias (33/33 pasadas con 0 fallos y 0 errores)**, divididas en cuatro grandes bloques funcionales:
+Actualmente la suite cuenta con **43 pruebas unitarias (43/43 pasadas con 0 fallos y 0 errores)**, divididas en cinco grandes bloques funcionales:
 
 ### Bloque A: Lógica Contable, Modelos y Validaciones Base (Pruebas 1 – 15)
 
@@ -103,6 +103,23 @@ Actualmente la suite cuenta con **33 pruebas unitarias (33/33 pasadas con 0 fall
 
 <br>
 
+### Bloque E: Citas sin Sesión, Presupuestos Presenciales, Cancelación e Historias #7, #8, #19, #20 y #21 (Pruebas 34 – 43)
+
+| Nº | Clase y Método Probado | Objetivo y Regla de Negocio Verificada | Aserciones Principales |
+|:---:|---|---|---|
+| **34** | `CitaPreviaService`<br>`crearCita()` | **Cita sin sesión:** Exige correo válido, crea la cita en estado `PENDIENTE` y guarda `emailContacto` sin requerir cuenta web. | `assertThrows(IllegalArgumentException.class)`<br>`assertEquals("PENDIENTE", estado)` |
+| **35** | `CitaPreviaService`<br>`cambiarEstadoCita()` | **Notificación al cancelar cita:** Al cambiar de `PENDIENTE` a `CANCELADA`, invoca `NotificacionService.notificarCambioEstadoCita(...)`. | `assertEquals("CANCELADA", estado)`<br>`verify(notifService, times(1))` |
+| **36** | `ReparacionService`<br>`responderPresupuestoPersonal()` | **Seguridad RBAC y gestión presencial (HU #63):** Bloquea a `MECANICO`, permite a `RECEPCIONISTA`/`ADMIN` aceptar o rechazar sin contraseña y mantiene la orden abierta tras rechazo. | `assertThrows(IllegalArgumentException.class)`<br>`assertEquals("RECHAZADO", estado)`<br>`assertEquals("ACEPTADO", estado)` |
+| **37** | `ReparacionService`<br>`cancelarReparacionPorRechazo()` | **Cancelación e inmutabilidad (HU #62):** Impide cancelar si el presupuesto no está `RECHAZADO`; al cancelar pasa a `CANCELADA` sin factura y bloquea cambios posteriores. | `assertThrows(IllegalStateException.class)`<br>`assertEquals("CANCELADA", estado)`<br>`verify(facturaRepo, never()).save(...)` |
+| **38** | `ClienteService`<br>`registrarCliente()` | **Auto-vinculación por teléfono:** Vincula automáticamente todas las reparaciones existentes de los vehículos del cliente al registrarse con el mismo teléfono. | `assertEquals(2, vinculadas)`<br>`assertTrue(anyMatch(101L))` |
+| **39** | `ReparacionService`<br>`ordenarReparacionesPorCriterio()` | **(HU #7) Ordenación de prioridad:** Verifica la ordenación dinámica por orden de llegada (`LLEGADA_ASC`), tiempo estimado (`TIEMPO_ASC`) y uso de piezas (`PIEZAS_DESC`). | `assertEquals(List.of(2L, 1L, 3L), ...)`<br>`assertEquals(List.of(3L, 2L, 1L), ...)`<br>`assertEquals(List.of(2L, 3L, 1L), ...)` |
+| **40** | `ReparacionService`<br>`obtenerRegistroCronologicoEspera()` | **(HU #8) Registro cronológico de espera:** Lista únicamente reparaciones `PENDIENTE` de más antigua a más reciente excluyendo `EN_PROCESO` y calcula el tiempo de estancia. | `assertEquals(2, cola.size())`<br>`assertEquals(11L, cola.get(0).getId())`<br>`assertTrue(contains("días"))` |
+| **41** | `ReparacionService`<br>`iniciar/pausar/terminarTemporizador()` | **(HU #19) Temporizador de mano de obra:** Verifica el ciclo `EN_MARCHA` → `PAUSADO` → `DETENIDO`, el cálculo de horas acumuladas y el bloqueo simultáneo con `IllegalStateException`. | `assertEquals("EN_MARCHA", estado)`<br>`assertThrows(IllegalStateException.class)`<br>`assertEquals(0.50, horas, 0.02)` |
+| **42** | `ReparacionService`<br>`obtenerSupervisionTiemposMecanicos()` | **Seguridad RBAC y supervisión (HU #20):** Bloquea acceso a `MECANICO`/`CLIENTE` (`SecurityException`), calcula tiempo total y desglose para `ADMIN`, y reporta `sinRegistros`. | `assertThrows(SecurityException.class)`<br>`assertEquals("2 h 30 min", total)`<br>`assertEquals(true, sinRegistros)` |
+| **43** | `ReparacionService`<br>`obtenerHistorialVehiculoParaMecanico()` | **Solo lectura e historial técnico (HU #21):** Lista reparaciones concluidas de más reciente a más antigua y bloquea modificar horas o incidencias ya concluidas. | `assertEquals(2, historial.size())`<br>`assertEquals(2L, get(0).getId())`<br>`assertThrows(IllegalArgumentException.class)` |
+
+<br>
+
 ---
 
 ## 3. Cómo Ejecutar las Pruebas Unitarias
@@ -111,7 +128,7 @@ Actualmente la suite cuenta con **33 pruebas unitarias (33/33 pasadas con 0 fall
 1. En el árbol lateral del proyecto, desplegar la ruta: `backend > src > test > java > com.taller`.
 2. Hacer clic derecho sobre el archivo **`PruebasUnitariasTest.java`**.
 3. Seleccionar **Run 'PruebasUnitariasTest'** (o pulsar `Mayús + F10`).
-4. En el panel inferior aparecerán las **33 pruebas en verde** (100% pasadas).
+4. En el panel inferior aparecerán las **43 pruebas en verde** (100% pasadas).
 
 ### Opción B: Por consola con Maven
 Situándose en la carpeta `backend/`, ejecutar el siguiente comando en PowerShell:
@@ -126,11 +143,11 @@ Resultado de la ejecución:
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
 [INFO] Running com.taller.PruebasUnitariasTest
-[INFO] Tests run: 33, Failures: 0, Errors: 0, Skipped: 0 -- in com.taller.PruebasUnitariasTest
+[INFO] Tests run: 43, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.835 s -- in com.taller.PruebasUnitariasTest
 [INFO] 
 [INFO] Results:
 [INFO] 
-[INFO] Tests run: 33, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 43, Failures: 0, Errors: 0, Skipped: 0
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESS
 [INFO] ------------------------------------------------------------------------
@@ -143,18 +160,23 @@ Resultado de la ejecución:
 ## 4. Código Fuente Completo (`PruebasUnitariasTest.java`)
 
 <details>
-<summary><strong>📂 Haz clic aquí para desplegar el código fuente completo de las 33 pruebas unitarias (JUnit 5 + Mockito)</strong></summary>
+<summary><strong>📂 Haz clic aquí para desplegar el código fuente completo de las 43 pruebas unitarias (JUnit 5 + Mockito)</strong></summary>
 
 ```java
 package com.taller;
 
 import com.taller.dtos.ReparacionRequestDTO;
+import com.taller.dtos.ReparacionResponseDTO;
 import com.taller.dtos.UsuarioResponseDTO;
 import com.taller.dtos.VehiculoRequestDTO;
 import com.taller.models.*;
 import com.taller.repositories.ClienteRepository;
+import com.taller.repositories.CitaPreviaRepository;
+import com.taller.repositories.FacturaRepository;
+import com.taller.repositories.IncidenciaReparacionRepository;
 import com.taller.repositories.MaterialRepository;
 import com.taller.repositories.NotificacionClienteRepository;
+import com.taller.repositories.PresupuestoReparacionRepository;
 import com.taller.repositories.ReparacionRepository;
 import com.taller.repositories.ReparacionMaterialRepository;
 import com.taller.repositories.UsuarioRepository;
@@ -162,11 +184,16 @@ import com.taller.repositories.VehiculoRepository;
 import com.taller.services.*;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.test.util.ReflectionTestUtils;
 
 import java.time.DayOfWeek;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.Collections;
+import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -995,8 +1022,557 @@ public class PruebasUnitariasTest {
         assertTrue(ex.getMessage().contains("No se puede cambiar de"),
                 "Debe indicar que no se puede retroceder en el flujo de estados");
     }
-}
 
+    // =========================================================================
+    //  NUEVAS PRUEBAS UNITARIAS (34 – 38)
+    // =========================================================================
+
+    /**
+     * PRUEBA 34 (CitaPreviaService - Solicitud pública sin sesión):
+     * Verifica que una solicitud pública sin iniciar sesión exige correo electrónico válido
+     * y se crea siempre en estado PENDIENTE guardando el emailContacto en la cita sin crear cuenta.
+     */
+    @Test
+    @DisplayName("Prueba 34: Cita previa sin sesión exige correo y se crea como PENDIENTE")
+    void test34_CitaPublicaSinSesionCreaPendienteYExigeEmail() {
+        CitaPreviaRepository citaRepo = mock(CitaPreviaRepository.class);
+        ClienteRepository clienteRepo = mock(ClienteRepository.class);
+        VehiculoRepository vehiculoRepo = mock(VehiculoRepository.class);
+
+        CitaPreviaService citaService = new CitaPreviaService();
+        ReflectionTestUtils.setField(citaService, "citaRepository", citaRepo);
+        ReflectionTestUtils.setField(citaService, "clienteRepository", clienteRepo);
+        ReflectionTestUtils.setField(citaService, "vehiculoRepository", vehiculoRepo);
+
+        LocalDate diaLaborable = LocalDate.of(2027, 3, 16);
+
+        // 1) Sin email debe rechazarse
+        IllegalArgumentException ex = assertThrows(IllegalArgumentException.class, () -> {
+            citaService.crearCita(
+                    null, null, "4321XYZ", "Sofía Navarro", "699112233",
+                    "", "Seat", "Ibiza", 2020,
+                    diaLaborable, "10:00", "Revisión periódica", "Sin observaciones",
+                    "CONFIRMADA", true
+            );
+        });
+        assertTrue(ex.getMessage().contains("correo electrónico válido"));
+
+        // 2) Con email válido se crea en estado PENDIENTE aunque se pase CONFIRMADA
+        when(vehiculoRepo.findByMatricula("4321XYZ")).thenReturn(Optional.empty());
+        when(clienteRepo.findByTelefono("699112233")).thenReturn(Optional.empty());
+        when(clienteRepo.save(any(Cliente.class))).thenAnswer(inv -> {
+            Cliente c = inv.getArgument(0);
+            c.setId(50L);
+            return c;
+        });
+        when(vehiculoRepo.save(any(Vehiculo.class))).thenAnswer(inv -> {
+            Vehiculo v = inv.getArgument(0);
+            v.setId(70L);
+            return v;
+        });
+        when(citaRepo.findByFechaOrderByFranjaHorariaAsc(diaLaborable)).thenReturn(Collections.emptyList());
+        when(citaRepo.findByCodigoCita(anyString())).thenReturn(Optional.empty());
+        when(citaRepo.save(any(CitaPrevia.class))).thenAnswer(inv -> {
+            CitaPrevia cp = inv.getArgument(0);
+            cp.setId(90L);
+            return cp;
+        });
+
+        Map<String, Object> creada = citaService.crearCita(
+                null, null, "4321XYZ", "Sofía Navarro", "699112233",
+                "sofia.navarro@ejemplo.com", "Seat", "Ibiza", 2020,
+                diaLaborable, "10:00", "Revisión periódica", "Revisión anual",
+                "CONFIRMADA", true
+        );
+
+        assertEquals("PENDIENTE", creada.get("estado"));
+        assertEquals("sofia.navarro@ejemplo.com", creada.get("emailContacto"));
+    }
+
+    /**
+     * PRUEBA 35 (CitaPreviaService + NotificacionService - Notificación al rechazar cita):
+     * Verifica que al cambiar el estado de una cita PENDIENTE a CANCELADA (rechazo),
+     * se invoca a NotificacionService para notificar al correo de contacto del cliente.
+     */
+    @Test
+    @DisplayName("Prueba 35: Rechazar una cita previa notifica por correo al cliente")
+    void test35_RechazarCitaNotificaPorEmail() {
+        CitaPreviaRepository citaRepo = mock(CitaPreviaRepository.class);
+        NotificacionService notifService = mock(NotificacionService.class);
+
+        CitaPreviaService citaService = new CitaPreviaService();
+        ReflectionTestUtils.setField(citaService, "citaRepository", citaRepo);
+        ReflectionTestUtils.setField(citaService, "notificacionService", notifService);
+
+        Cliente cliente = new Cliente("Sofía Navarro", "699112233");
+        Vehiculo vehiculo = new Vehiculo("4321XYZ", "Seat", "Ibiza", 2020, cliente);
+        CitaPrevia cita = new CitaPrevia(
+                cliente, vehiculo, LocalDate.of(2027, 3, 16), "10:00",
+                "Revisión periódica", "", "PENDIENTE"
+        );
+        cita.setId(90L);
+        cita.setEmailContacto("sofia.navarro@ejemplo.com");
+
+        when(citaRepo.findById(90L)).thenReturn(Optional.of(cita));
+        when(citaRepo.save(any(CitaPrevia.class))).thenAnswer(inv -> inv.getArgument(0));
+
+        Map<String, Object> res = citaService.cambiarEstadoCita(90L, "CANCELADA", "Elevador ocupado en esa franja");
+
+        assertEquals("CANCELADA", res.get("estado"));
+        assertEquals(true, res.get("notificacionEnviada"));
+        verify(notifService, times(1)).notificarCambioEstadoCita(
+                argThat(c -> "CANCELADA".equals(c.getEstado()) && "sofia.navarro@ejemplo.com".equals(c.getEmailContacto())),
+                eq("PENDIENTE"),
+                eq("Elevador ocupado en esa franja")
+        );
+    }
+
+    /**
+     * PRUEBA 36 (ReparacionService - Respuesta presencial/telefónica a presupuesto sin cuenta y RBAC):
+     * Verifica que un recepcionista puede marcar un presupuesto como ACEPTADO o RECHAZADO sin contraseña
+     * del cliente, que un mecánico no está autorizado, y que el rechazo mantiene la reparación abierta.
+     */
+    @Test
+    @DisplayName("Prueba 36: Aceptar/Rechazar presupuesto presencialmente sin cuenta y validación RBAC")
+    void test36_ResponderPresupuestoPresencialAceptarRechazarYRBAC() {
+        ReparacionRepository reparacionRepo = mock(ReparacionRepository.class);
+        PresupuestoReparacionRepository presupuestoRepo = mock(PresupuestoReparacionRepository.class);
+        UsuarioRepository usuarioRepo = mock(UsuarioRepository.class);
+        IncidenciaReparacionRepository incidenciaRepo = mock(IncidenciaReparacionRepository.class);
+        ApplicationEventPublisher publisher = mock(ApplicationEventPublisher.class);
+
+        ReparacionService service = new ReparacionService();
+        ReflectionTestUtils.setField(service, "reparacionRepository", reparacionRepo);
+        ReflectionTestUtils.setField(service, "presupuestoRepository", presupuestoRepo);
+        ReflectionTestUtils.setField(service, "usuarioRepository", usuarioRepo);
+        ReflectionTestUtils.setField(service, "incidenciaRepository", incidenciaRepo);
+        ReflectionTestUtils.setField(service, "eventPublisher", publisher);
+
+        Cliente clienteSinCuenta = new Cliente("María Sin Cuenta", "622222222");
+        Vehiculo vehiculo = new Vehiculo("9012GHI", "Seat", "Ibiza", 2018, clienteSinCuenta);
+        Usuario recepcionista = new Usuario("Laura", "laura@taller.com", "1234", "600000002", Rol.RECEPCIONISTA);
+        recepcionista.setId(2L);
+        Usuario mecanico = new Usuario("Pedro", "pedro@taller.com", "1234", "600000003", Rol.MECANICO);
+        mecanico.setId(3L);
+
+        Reparacion reparacion = new Reparacion(vehiculo, recepcionista, "Frenos", 150.0, 2);
+        reparacion.setId(10L);
+        reparacion.setMecanico(mecanico);
+
+        PresupuestoReparacion presupuesto = new PresupuestoReparacion(
+                "PRES-2026-010", reparacion, "Cambio de pastillas", LocalDate.now().plusDays(15), 15.0, 21.0
+        );
+        presupuesto.getLineas().add(new LineaPresupuesto(presupuesto, "PIEZA", "Pastillas", 1.0, 50.0, null));
+        presupuesto.recalcularTotales();
+
+        when(reparacionRepo.findById(10L)).thenReturn(Optional.of(reparacion));
+        when(presupuestoRepo.findByReparacionId(10L)).thenReturn(Optional.of(presupuesto));
+        when(usuarioRepo.findById(2L)).thenReturn(Optional.of(recepcionista));
+        when(usuarioRepo.findById(3L)).thenReturn(Optional.of(mecanico));
+
+        // 1) Mecánico bloqueado por RBAC
+        assertThrows(IllegalArgumentException.class, () ->
+                service.responderPresupuestoPersonal(10L, "ACEPTAR", "Presencial", null, 3L)
+        );
+
+        // 2) Recepcionista rechaza presencialmente -> presupuesto RECHAZADO pero reparación sigue PENDIENTE (abierta a nuevo presupuesto)
+        Map<String, Object> resRechazo = service.responderPresupuestoPersonal(10L, "RECHAZAR", "Por teléfono", "Demasiado caro", 2L);
+        assertEquals("RECHAZADO", resRechazo.get("estado"));
+        assertEquals("PENDIENTE", resRechazo.get("estadoReparacion"));
+        assertEquals(EstadoReparacion.PENDIENTE, reparacion.getEstado());
+
+        // 3) Si se emite nuevo presupuesto y Recepción lo marca ACEPTADO, pasa a EN_PROCESO
+        presupuesto.setEstado("PENDIENTE_ACEPTACION");
+        Map<String, Object> resAceptado = service.responderPresupuestoPersonal(10L, "ACEPTAR", "Presencial en recepción", null, 2L);
+        assertEquals("ACEPTADO", resAceptado.get("estado"));
+        assertEquals("EN_PROCESO", resAceptado.get("estadoReparacion"));
+        assertEquals(EstadoReparacion.EN_PROCESO, reparacion.getEstado());
+    }
+
+    /**
+     * PRUEBA 37 (ReparacionService - Cancelación tras rechazo del presupuesto y bloqueo posterior):
+     * Verifica que solo se puede cancelar cuando el presupuesto está RECHAZADO, que cambia el estado
+     * a CANCELADA con fechaSalida y sin generar factura, y bloquea cambios posteriores.
+     */
+    @Test
+    @DisplayName("Prueba 37: Cancelar reparación tras rechazo de presupuesto y bloquear cambios posteriores")
+    void test37_CancelarReparacionTrasRechazoYBloqueoModificacion() {
+        ReparacionRepository reparacionRepo = mock(ReparacionRepository.class);
+        PresupuestoReparacionRepository presupuestoRepo = mock(PresupuestoReparacionRepository.class);
+        ClienteRepository clienteRepo = mock(ClienteRepository.class);
+        IncidenciaReparacionRepository incidenciaRepo = mock(IncidenciaReparacionRepository.class);
+        FacturaRepository facturaRepo = mock(FacturaRepository.class);
+        ReparacionMaterialRepository repMatRepo = mock(ReparacionMaterialRepository.class);
+        ConfiguracionTallerService configService = mock(ConfiguracionTallerService.class);
+        ApplicationEventPublisher publisher = mock(ApplicationEventPublisher.class);
+
+        ReparacionService service = new ReparacionService();
+        ReflectionTestUtils.setField(service, "reparacionRepository", reparacionRepo);
+        ReflectionTestUtils.setField(service, "presupuestoRepository", presupuestoRepo);
+        ReflectionTestUtils.setField(service, "clienteRepository", clienteRepo);
+        ReflectionTestUtils.setField(service, "incidenciaRepository", incidenciaRepo);
+        ReflectionTestUtils.setField(service, "facturaRepository", facturaRepo);
+        ReflectionTestUtils.setField(service, "reparacionMaterialRepository", repMatRepo);
+        ReflectionTestUtils.setField(service, "configuracionService", configService);
+        ReflectionTestUtils.setField(service, "eventPublisher", publisher);
+
+        Cliente cliente = new Cliente("Carlos", "633333333", "carlos@email.com", "pass");
+        cliente.setId(5L);
+        Vehiculo vehiculo = new Vehiculo("3456JKL", "VW", "Golf", 2022, cliente);
+        Usuario recep = new Usuario("Laura", "laura@taller.com", "1234", "600", Rol.RECEPCIONISTA);
+        Reparacion reparacion = new Reparacion(vehiculo, recep, "Avería motor", 300.0, 4);
+        reparacion.setId(20L);
+
+        PresupuestoReparacion presupuesto = new PresupuestoReparacion(
+                "PRES-2026-020", reparacion, "Diagnóstico motor", LocalDate.now().plusDays(15), 15.0, 21.0
+        );
+
+        when(reparacionRepo.findById(20L)).thenReturn(Optional.of(reparacion));
+        when(presupuestoRepo.findByReparacionId(20L)).thenReturn(Optional.of(presupuesto));
+        when(clienteRepo.findById(5L)).thenReturn(Optional.of(cliente));
+        when(configService.obtenerConfiguracion()).thenReturn(new ConfiguracionTaller());
+        when(repMatRepo.findByReparacionId(20L)).thenReturn(Collections.emptyList());
+        when(incidenciaRepo.findByReparacionIdOrderByFechaAsc(20L)).thenReturn(Collections.emptyList());
+        when(facturaRepo.findByReparacionId(20L)).thenReturn(Optional.empty());
+
+        // No permite cancelar mientras el presupuesto siga PENDIENTE_ACEPTACION
+        assertThrows(IllegalStateException.class, () ->
+                service.cancelarReparacionPorRechazo(20L, "Retira coche", 5L, null)
+        );
+
+        // Tras rechazar el presupuesto, el cliente sí puede cancelar y retirar el vehículo
+        presupuesto.setEstado("RECHAZADO");
+        var resp = service.cancelarReparacionPorRechazo(20L, "Prefiere no reparar", 5L, null);
+
+        assertEquals("CANCELADA", resp.getEstado());
+        assertNotNull(resp.getFechaSalida());
+        assertNull(resp.getFactura());
+        verify(facturaRepo, never()).save(any(Factura.class));
+
+        // Una vez CANCELADA, no permite transicionar a otro estado
+        IllegalArgumentException ex = assertThrows(IllegalArgumentException.class, () ->
+                service.actualizarEstado(20L, "EN_PROCESO")
+        );
+        assertTrue(ex.getMessage().contains("CANCELADA"));
+    }
+
+    /**
+     * PRUEBA 38 (ClienteService - Auto-vinculación de reparaciones al registrarse):
+     * Verifica que cuando un cliente ya existente en taller (sin cuenta) se registra
+     * con su teléfono, ClienteService vincula automáticamente todas las reparaciones
+     * de sus vehículos a reparacionesVinculadas sin necesidad de pegar el localizador.
+     */
+    @Test
+    @DisplayName("Prueba 38: Auto-vinculación de reparaciones existentes al registrarse el cliente por teléfono")
+    void test38_RegistroClienteAutoVinculaReparacionesExistentes() {
+        ClienteRepository clienteRepo = mock(ClienteRepository.class);
+        ReparacionRepository reparacionRepo = mock(ReparacionRepository.class);
+        ReparacionService reparacionService = mock(ReparacionService.class);
+
+        ClienteService clienteService = new ClienteService();
+        ReflectionTestUtils.setField(clienteService, "clienteRepository", clienteRepo);
+        ReflectionTestUtils.setField(clienteService, "reparacionRepository", reparacionRepo);
+        ReflectionTestUtils.setField(clienteService, "reparacionService", reparacionService);
+
+        Cliente clienteExistente = new Cliente("María Sánchez", "622222222");
+        clienteExistente.setId(2L);
+
+        Vehiculo vehiculo = new Vehiculo("9012GHI", "Seat", "Ibiza", 2018, clienteExistente);
+        Usuario recep = new Usuario("Laura", "laura@taller.com", "1234", "600", Rol.RECEPCIONISTA);
+        Reparacion rep1 = new Reparacion(vehiculo, recep, "Pastillas de freno", 140.0, 2);
+        rep1.setId(101L);
+        Reparacion rep2 = new Reparacion(vehiculo, recep, "Revisión aceite", 90.0, 1);
+        rep2.setId(102L);
+
+        when(clienteRepo.findByEmail("maria@email.com")).thenReturn(Optional.empty());
+        when(clienteRepo.findByTelefono("622222222")).thenReturn(Optional.of(clienteExistente));
+        when(reparacionRepo.findByVehiculoClienteId(2L)).thenReturn(List.of(rep1, rep2));
+        when(clienteRepo.save(any(Cliente.class))).thenAnswer(inv -> inv.getArgument(0));
+
+        Map<String, Object> resultado = clienteService.registrarCliente(
+                "María Sánchez", "622222222", "maria@email.com", "maria123"
+        );
+
+        assertEquals(2, resultado.get("reparacionesVinculadas"));
+        assertEquals(2, clienteExistente.getReparacionesVinculadas().size());
+        assertTrue(clienteExistente.getReparacionesVinculadas().stream().anyMatch(r -> r.getId().equals(101L)));
+        assertTrue(clienteExistente.getReparacionesVinculadas().stream().anyMatch(r -> r.getId().equals(102L)));
+        verify(clienteRepo, times(1)).save(clienteExistente);
+    }
+
+    // =========================================================================
+    //  NUEVAS PRUEBAS UNITARIAS PARA HHU #7, #8, #19, #20 Y #21 (39 – 43)
+    // =========================================================================
+
+    /**
+     * PRUEBA 39 (HU #7 - Ordenación de prioridad de vehículos según categorías):
+     * Verifica que ordenarReparacionesPorCriterio ordena correctamente por orden de llegada,
+     * tiempo estimado de reparación y uso de piezas.
+     */
+    @Test
+    @DisplayName("Prueba 39 (HU #7): Ordenación por orden de llegada, tiempo estimado y uso de piezas")
+    void test39_OrdenacionPrioridadVehiculosPorCategorias() {
+        ReparacionService service = new ReparacionService();
+
+        ReparacionResponseDTO r1 = new ReparacionResponseDTO();
+        r1.setId(1L);
+        r1.setFechaHoraEntrada("2026-11-18T10:00:00");
+        r1.setDiasEstimados(5);
+        r1.setTotalUnidadesPiezas(1);
+        r1.setCosteMateriales(15.0);
+
+        ReparacionResponseDTO r2 = new ReparacionResponseDTO();
+        r2.setId(2L);
+        r2.setFechaHoraEntrada("2026-11-16T08:30:00");
+        r2.setDiasEstimados(2);
+        r2.setTotalUnidadesPiezas(6);
+        r2.setCosteMateriales(180.0);
+
+        ReparacionResponseDTO r3 = new ReparacionResponseDTO();
+        r3.setId(3L);
+        r3.setFechaHoraEntrada("2026-11-19T12:15:00");
+        r3.setDiasEstimados(1);
+        r3.setTotalUnidadesPiezas(3);
+        r3.setCosteMateriales(65.0);
+
+        List<ReparacionResponseDTO> entrada = List.of(r1, r2, r3);
+
+        // 1) Orden de llegada (más antiguo primero)
+        List<ReparacionResponseDTO> porLlegada = service.ordenarReparacionesPorCriterio(entrada, "LLEGADA_ASC");
+        assertEquals(List.of(2L, 1L, 3L), porLlegada.stream().map(ReparacionResponseDTO::getId).toList());
+
+        // 2) Tiempo estimado (menor duración primero)
+        List<ReparacionResponseDTO> porTiempo = service.ordenarReparacionesPorCriterio(entrada, "TIEMPO_ASC");
+        assertEquals(List.of(3L, 2L, 1L), porTiempo.stream().map(ReparacionResponseDTO::getId).toList());
+
+        // 3) Uso de piezas (mayor consumo primero)
+        List<ReparacionResponseDTO> porPiezas = service.ordenarReparacionesPorCriterio(entrada, "PIEZAS_DESC");
+        assertEquals(List.of(2L, 3L, 1L), porPiezas.stream().map(ReparacionResponseDTO::getId).toList());
+    }
+
+    /**
+     * PRUEBA 40 (HU #8 - Registro cronológico de espera):
+     * Verifica que obtenerRegistroCronologicoEspera devuelve únicamente reparaciones PENDIENTE
+     * ordenadas de la más antigua a la más reciente y calcula su tiempo de estancia.
+     */
+    @Test
+    @DisplayName("Prueba 40 (HU #8): Registro cronológico ordena pendientes por antigüedad y excluye EN_PROCESO")
+    void test40_RegistroCronologicoEsperaYExclusionEnProceso() {
+        ReparacionRepository reparacionRepo = mock(ReparacionRepository.class);
+        ReparacionService service = new ReparacionService();
+        ReflectionTestUtils.setField(service, "reparacionRepository", reparacionRepo);
+
+        Cliente cliente = new Cliente("Carlos", "600111222");
+        Usuario recep = new Usuario("Laura", "laura@taller.com", "123", "600", Rol.RECEPCIONISTA);
+        Vehiculo v1 = new Vehiculo("1111AAA", "Seat", "Leon", 2020, cliente);
+        Vehiculo v2 = new Vehiculo("2222BBB", "Ford", "Fiesta", 2019, cliente);
+        Vehiculo v3 = new Vehiculo("3333CCC", "Opel", "Corsa", 2021, cliente);
+
+        Reparacion repMasReciente = new Reparacion(v1, recep, "Ruido puerta", 100.0, 2);
+        repMasReciente.setId(10L);
+        repMasReciente.setFechaHoraEntrada(LocalDateTime.now().minusHours(5));
+        repMasReciente.setEstado(EstadoReparacion.PENDIENTE);
+
+        Reparacion repMasAntigua = new Reparacion(v2, recep, "Fallo motor", 250.0, 4);
+        repMasAntigua.setId(11L);
+        repMasAntigua.setFechaHoraEntrada(LocalDateTime.now().minusDays(2).minusHours(4));
+        repMasAntigua.setEstado(EstadoReparacion.PENDIENTE);
+
+        Reparacion repEnProceso = new Reparacion(v3, recep, "Cambio embrague", 400.0, 3);
+        repEnProceso.setId(12L);
+        repEnProceso.setFechaHoraEntrada(LocalDateTime.now().minusDays(4));
+        repEnProceso.setEstado(EstadoReparacion.EN_PROCESO);
+
+        when(reparacionRepo.findAll()).thenReturn(List.of(repMasReciente, repMasAntigua, repEnProceso));
+
+        List<ReparacionResponseDTO> cola = service.obtenerRegistroCronologicoEspera();
+
+        assertEquals(2, cola.size(), "Solo deben figurar los vehículos pendientes de iniciar reparación");
+        assertEquals(11L, cola.get(0).getId(), "El vehículo con mayor estancia debe aparecer primero");
+        assertEquals(10L, cola.get(1).getId(), "El vehículo recién llegado debe ir después");
+        assertTrue(cola.get(0).getTiempoEstanciaTexto().contains("días"), "Debe incluir la estancia en días y horas");
+    }
+
+    /**
+     * PRUEBA 41 (HU #19 - Temporizador de mano de obra):
+     * Verifica iniciar, pausar y terminar el temporizador, y el bloqueo si el mecánico
+     * intenta iniciar otro contador mientras ya tiene uno en marcha.
+     */
+    @Test
+    @DisplayName("Prueba 41 (HU #19): Ciclo Iniciar/Pausar/Terminar temporizador y bloqueo de simultaneidad")
+    void test41_TemporizadorManoDeObraYBloqueoSimultaneo() {
+        ReparacionRepository reparacionRepo = mock(ReparacionRepository.class);
+        PresupuestoReparacionRepository presupuestoRepo = mock(PresupuestoReparacionRepository.class);
+        ReparacionService service = new ReparacionService();
+        ReflectionTestUtils.setField(service, "reparacionRepository", reparacionRepo);
+        ReflectionTestUtils.setField(service, "presupuestoRepository", presupuestoRepo);
+
+        Cliente cliente = new Cliente("Juan", "611111111");
+        Vehiculo v1 = new Vehiculo("1234ABC", "Toyota", "Corolla", 2019, cliente);
+        Vehiculo v2 = new Vehiculo("5678DEF", "Ford", "Focus", 2021, cliente);
+        Usuario recep = new Usuario("Laura", "laura@taller.com", "123", "600", Rol.RECEPCIONISTA);
+        Usuario mecanico = new Usuario("Pedro", "pedro@taller.com", "123", "600", Rol.MECANICO);
+        mecanico.setId(3L);
+
+        Reparacion rep1 = new Reparacion(v1, recep, "Frenos", 150.0, 2);
+        rep1.setId(1L);
+        rep1.setMecanico(mecanico);
+        rep1.setEstado(EstadoReparacion.EN_PROCESO);
+
+        Reparacion rep2 = new Reparacion(v2, recep, "Aceite", 100.0, 1);
+        rep2.setId(2L);
+        rep2.setMecanico(mecanico);
+        rep2.setEstado(EstadoReparacion.EN_PROCESO);
+
+        PresupuestoReparacion presAceptado = new PresupuestoReparacion(
+                "PRES-2026-100", rep1, "OK", LocalDate.now().plusDays(10), 15.0, 21.0);
+        presAceptado.setEstado("ACEPTADO");
+
+        when(reparacionRepo.findById(1L)).thenReturn(Optional.of(rep1));
+        when(reparacionRepo.findById(2L)).thenReturn(Optional.of(rep2));
+        when(reparacionRepo.findByMecanicoId(3L)).thenReturn(List.of(rep1, rep2));
+        when(presupuestoRepo.findByReparacionId(1L)).thenReturn(Optional.of(presAceptado));
+        when(presupuestoRepo.findByReparacionId(2L)).thenReturn(Optional.of(presAceptado));
+        when(reparacionRepo.save(any(Reparacion.class))).thenAnswer(inv -> inv.getArgument(0));
+
+        // 1) Iniciar en rep1
+        ReparacionResponseDTO iniciado = service.iniciarTemporizador(1L, 3L);
+        assertEquals("EN_MARCHA", iniciado.getEstadoTemporizador());
+        assertNotNull(iniciado.getInicioTemporizador());
+
+        // 2) Intentar iniciar rep2 mientras rep1 está EN_MARCHA -> debe bloquearse
+        IllegalStateException ex = assertThrows(IllegalStateException.class, () ->
+                service.iniciarTemporizador(2L, 3L)
+        );
+        assertTrue(ex.getMessage().contains("Pausa la tarea activa"));
+
+        // 3) Simular 30 minutos trabajados, pausar y luego terminar
+        rep1.setInicioTemporizador(LocalDateTime.now().minusMinutes(30));
+        ReparacionResponseDTO pausado = service.pausarTemporizador(1L);
+        assertEquals("PAUSADO", pausado.getEstadoTemporizador());
+        assertTrue(pausado.getSegundosAcumuladosTemporizador() >= 1800L);
+        assertEquals(0.50, pausado.getHorasTrabajoMecanico(), 0.02);
+
+        ReparacionResponseDTO terminado = service.terminarTemporizador(1L);
+        assertEquals("DETENIDO", terminado.getEstadoTemporizador());
+        assertNull(terminado.getInicioTemporizador());
+        assertEquals(0.50, terminado.getHorasTrabajoMecanico(), 0.02);
+    }
+
+    /**
+     * PRUEBA 42 (HU #20 - Supervisión del trabajo de los mecánicos + RBAC):
+     * Verifica la suma de tiempos y desglose por mecánico, el mensaje cuando no hay registros,
+     * y el bloqueo de seguridad RBAC cuando intenta acceder un MECANICO o CLIENTE.
+     */
+    @Test
+    @DisplayName("Prueba 42 (HU #20): Supervisión de tiempos por mecánico, desglose y seguridad RBAC")
+    void test42_SupervisionTiemposMecanicosYSeguridadRBAC() {
+        UsuarioRepository usuarioRepo = mock(UsuarioRepository.class);
+        ReparacionRepository reparacionRepo = mock(ReparacionRepository.class);
+        ReparacionService service = new ReparacionService();
+        ReflectionTestUtils.setField(service, "usuarioRepository", usuarioRepo);
+        ReflectionTestUtils.setField(service, "reparacionRepository", reparacionRepo);
+
+        Usuario mecPedro = new Usuario("Pedro Ruiz", "pedro@taller.com", "123", "600", Rol.MECANICO);
+        mecPedro.setId(3L);
+        Usuario recep = new Usuario("Laura", "laura@taller.com", "123", "600", Rol.RECEPCIONISTA);
+        Cliente cli = new Cliente("Ana", "612345678");
+        Vehiculo v1 = new Vehiculo("1234ABC", "Toyota", "Corolla", 2019, cli);
+
+        Reparacion rep1 = new Reparacion(v1, recep, "Cambio distribución", 300.0, 3);
+        rep1.setId(50L);
+        rep1.setMecanico(mecPedro);
+        rep1.setEstado(EstadoReparacion.FINALIZADA);
+        rep1.setHorasTrabajoMecanico(2.5);
+        rep1.setSegundosAcumuladosTemporizador(9000L); // 2 h 30 min
+
+        when(usuarioRepo.findByRol(Rol.MECANICO)).thenReturn(List.of(mecPedro));
+        when(reparacionRepo.findByMecanicoId(3L)).thenReturn(List.of(rep1));
+
+        // 1) Acceso denegado a MECANICO y CLIENTE
+        assertThrows(SecurityException.class, () ->
+                service.obtenerSupervisionTiemposMecanicos(null, "TODOS", "MECANICO")
+        );
+        assertThrows(SecurityException.class, () ->
+                service.obtenerSupervisionTiemposMecanicos(null, "TODOS", "CLIENTE")
+        );
+
+        // 2) Consulta válida como ADMIN
+        Map<String, Object> supervision = service.obtenerSupervisionTiemposMecanicos(3L, "MES", "ADMIN");
+        assertEquals(false, supervision.get("sinRegistros"));
+        assertEquals("2 h 30 min", supervision.get("tiempoTotalGlobalFormateado"));
+        @SuppressWarnings("unchecked")
+        List<Map<String, Object>> mecs = (List<Map<String, Object>>) supervision.get("mecanicos");
+        assertEquals(1, mecs.size());
+        assertEquals(1, mecs.get(0).get("numeroReparaciones"));
+        assertEquals("2 h 30 min", mecs.get(0).get("tiempoTotalFormateado"));
+
+        // 3) Si el mecánico no tiene reparaciones en el periodo -> sinRegistros = true
+        when(reparacionRepo.findByMecanicoId(3L)).thenReturn(Collections.emptyList());
+        Map<String, Object> vacio = service.obtenerSupervisionTiemposMecanicos(3L, "HOY", "ADMIN");
+        assertEquals(true, vacio.get("sinRegistros"));
+        assertTrue(vacio.get("mensaje").toString().contains("No existen registros"));
+    }
+
+    /**
+     * PRUEBA 43 (HU #21 - Historial de reparaciones para mecánicos y modo solo lectura):
+     * Verifica que solo se devuelven reparaciones pasadas concluidas ordenadas de más reciente
+     * a más antigua, y que se bloquea modificar incidencias/horas en reparaciones ya concluidas.
+     */
+    @Test
+    @DisplayName("Prueba 43 (HU #21): Historial técnico para mecánicos ordenado y protegido en solo lectura")
+    void test43_HistorialVehiculoParaMecanicoYSoloLectura() {
+        ReparacionRepository reparacionRepo = mock(ReparacionRepository.class);
+        IncidenciaReparacionRepository incidenciaRepo = mock(IncidenciaReparacionRepository.class);
+        ReparacionService service = new ReparacionService();
+        ReflectionTestUtils.setField(service, "reparacionRepository", reparacionRepo);
+        ReflectionTestUtils.setField(service, "incidenciaRepository", incidenciaRepo);
+
+        Cliente cli = new Cliente("María", "622222222");
+        Vehiculo veh = new Vehiculo("9012GHI", "Seat", "Ibiza", 2018, cli);
+        veh.setId(5L);
+        Usuario recep = new Usuario("Laura", "laura@taller.com", "123", "600", Rol.RECEPCIONISTA);
+        Usuario mec = new Usuario("Ana", "ana@taller.com", "123", "600", Rol.MECANICO);
+
+        Reparacion antigua = new Reparacion(veh, recep, "Cambio batería", 120.0, 1);
+        antigua.setId(1L);
+        antigua.setMecanico(mec);
+        antigua.setEstado(EstadoReparacion.ENTREGADA);
+        antigua.setFechaEntrada(LocalDate.now().minusDays(60));
+        antigua.setFechaSalida(LocalDate.now().minusDays(59));
+
+        Reparacion reciente = new Reparacion(veh, recep, "Cambio pastillas", 140.0, 2);
+        reciente.setId(2L);
+        reciente.setMecanico(mec);
+        reciente.setEstado(EstadoReparacion.FINALIZADA);
+        reciente.setFechaEntrada(LocalDate.now().minusDays(10));
+        reciente.setFechaSalida(LocalDate.now().minusDays(9));
+
+        Reparacion activa = new Reparacion(veh, recep, "Revisión actual", 100.0, 1);
+        activa.setId(3L);
+        activa.setEstado(EstadoReparacion.EN_PROCESO);
+
+        when(reparacionRepo.findByVehiculoId(5L)).thenReturn(List.of(antigua, reciente, activa));
+        when(reparacionRepo.findById(1L)).thenReturn(Optional.of(antigua));
+
+        List<ReparacionResponseDTO> historial = service.obtenerHistorialVehiculoParaMecanico(5L, 3L);
+
+        assertEquals(2, historial.size(), "Solo deben aparecer las reparaciones concluidas excluyendo la activa");
+        assertEquals(2L, historial.get(0).getId(), "La reparación más reciente debe ir primero");
+        assertEquals(1L, historial.get(1).getId(), "La reparación más antigua debe ir después");
+
+        // Verificar protección de solo lectura: impedir añadir notas o modificar horas sobre una reparación ENTREGADA
+        IllegalArgumentException exInc = assertThrows(IllegalArgumentException.class, () ->
+                service.registrarIncidencia(1L, "Intento editar pasado", 0.0, null)
+        );
+        assertTrue(exInc.getMessage().contains("concluida"));
+
+        IllegalArgumentException exHoras = assertThrows(IllegalArgumentException.class, () ->
+                service.actualizarHorasTrabajo(1L, 5.0)
+        );
+        assertTrue(exHoras.getMessage().contains("ENTREGADA"));
+    }
+}
 ```
 
 </details>
