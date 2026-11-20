@@ -51,7 +51,13 @@ Esta es la página recopilatoria oficial con **todas las Historias de Usuario** 
 | **HU #34** | Informar de piezas utilizadas | Mecánico | **MEDIA** | MEDIA | **Done** | [#34](https://github.com/Alvaro1331/Proyecto-IS1/issues/34) |
 | **HU #35** | Asignación de mecánicos | Administrador | **MEDIA** | PEQUEÑO | **Done** | [#35](https://github.com/Alvaro1331/Proyecto-IS1/issues/35) |
 | **HU #36** | Log-In | Todos los Roles | **ALTA** | GRANDE | **Done** | [#36](https://github.com/Alvaro1331/Proyecto-IS1/issues/36) |
-
+| **HU #58** | Recepción de un vehículo con cita previa y apertura automática de orden de reparación | Recepcionista | Media | Pequeño | Sin iniciar |
+| **HU #59** | Edición de datos, cambio de rol y baja de empleados del taller | Administrador | Media | Pequeño | Sin iniciar |
+| **HU #60** | Edición de datos comerciales y baja de materiales en el inventario del almacén | Administrador | Media | Pequeño | Sin iniciar |
+| **HU #61** | Edición de datos y baja de fichas de clientes y vehículos registrados | Recepcionista | Media | Medio | Sin iniciar |
+| **HU #62** | Cancelación de reparación tras rechazo de presupuesto y retirada del vehículo | Cliente / Recepción | Alta | Medio | **Done** |
+| **HU #63** | Gestión presencial o telefónica de presupuestos para clientes sin cuenta | Recepción / Admin | Alta | Pequeño | **Done** |
+| **HU #64** | Seguridad en contraseñas | Todos los Roles | Alta | Medio | Sin iniciar |
 ---
 
 ## 3. Catálogo Completo (INVEST, Criterios de Aceptación, Prioridad y Tamaño)
