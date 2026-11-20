@@ -37,6 +37,9 @@ En esta sección se encuentran centralizados los documentos principales de ingen
   * Documentación metodológica (patrón AAA, aislamiento con Mocks y catálogo de aserciones) y desglose de las **43 pruebas unitarias automatizadas** (**43/43 superadas con 0 fallos**).
   * 📄 **[Abrir / Descargar PDF de Pruebas Unitarias](https://raw.githubusercontent.com/Alvaro1331/Proyecto-IS1/main/Pruebas_unitarias/DOCUMENTO_CAMBIOS_Y_PRUEBAS.pdf)** · 📂 **[Ver carpeta `Pruebas_unitarias/`](https://github.com/Alvaro1331/Proyecto-IS1/tree/main/Pruebas_unitarias)**
 
+* #### [Checklist de Calidad, Desarrollo y Revisiones Técnicas Formales (RRTTFF)](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Checklist)
+  * Lista de comprobación integral para las **RRTTFF** y *Definition of Done* del proyecto, estructurada en 6 bloques: Historias de Usuario (INVEST), Arquitectura y Código, Ciberseguridad y RBAC, Pruebas Unitarias (TDD / AAA), Gestión de Riesgos y Control de Versiones / Despliegue en Azure.
+
 ---
 
 ## 3. Funcionamiento del Software (MotorFlow)
