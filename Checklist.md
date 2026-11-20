@@ -1,4 +1,4 @@
-Esta es la página oficial con la **Checklist de Calidad, Desarrollo y Revisiones Técnicas Formales (RRTTFF)** de nuestro proyecto **MotorFlow**.
+Esta es la página oficial con la **Checklist de Desarrollo y Revisiones Técnicas Formales (RRTTFF)** de nuestro proyecto **MotorFlow**.
 
 Su objetivo es servir tanto de **lista de comprobación interna del equipo** (*Definition of Done* y control de calidad antes de cerrar cada historia o sprint) como de **guía de auditoría estructurada para las Revisiones Técnicas Formales (RTF)** de la asignatura *Ingeniería del Software I*, garantizando que ningún requisito metodológico, técnico, de seguridad o documental quede sin verificar.
 
