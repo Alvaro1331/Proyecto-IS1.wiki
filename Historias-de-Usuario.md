@@ -9,10 +9,10 @@ Esta es la página recopilatoria oficial con **todas las Historias de Usuario** 
 
 ## 1. Resumen del Tablero HISTORIAS DE USUARIO
 
-* **Total de Historias de Usuario:** **31** (30 Historias ejecutables + 1 Épica #14 dividida en #29 y #30).
-* **Estado actual verificado frente al código fuente:** **26 en Done** · **5 en Sin iniciar** (#7, #8, #19, #20, #21) · 0 en Planning / In Progress / In review.
-* **Distribución por Prioridad:** **9 Alta** · **17 Media** · **5 Baja**.
-* **Distribución por Tamaño:** **6 Grande (+3 días)** · **15 Media (2–3 días)** · **10 Pequeño (1 día)**.
+* **Total de Historias de Usuario:** **38** (37 Historias ejecutables + 1 Épica `#14` dividida en `#29` y `#30`).
+* **Estado actual verificado frente al código fuente:** **33 en `Done`** · **5 en `Sin iniciar`** (`#58`, `#59`, `#60`, `#61`, `#64`) · 0 en `Planning` / `In Progress` / `In review`.
+* **Distribución por Prioridad:** **12 Alta** · **21 Media** · **5 Baja**.
+* **Distribución por Tamaño:** **6 Grande (+3 días)** · **18 Media (2–3 días)** · **14 Pequeño (1 día)**.
 
 ---
 
@@ -25,8 +25,8 @@ Esta es la página recopilatoria oficial con **todas las Historias de Usuario** 
 | **HU #4** | Inicio de sesión de clientes | Cliente | **ALTA** | GRANDE | **Done** | [#4](https://github.com/Alvaro1331/Proyecto-IS1/issues/4) |
 | **HU #5** | Registro de vehículos | Recepcionista | **ALTA** | MEDIA | **Done** | [#5](https://github.com/Alvaro1331/Proyecto-IS1/issues/5) |
 | **HU #6** | Informe de los vehículos | Recepcionista | **ALTA** | PEQUEÑO | **Done** | [#6](https://github.com/Alvaro1331/Proyecto-IS1/issues/6) |
-| **HU #7** | Ordenación de prioridad de vehículos según categorías | Administrador | **BAJA** | PEQUEÑO | **Sin iniciar** | [#7](https://github.com/Alvaro1331/Proyecto-IS1/issues/7) |
-| **HU #8** | Registro cronológico | Mecánico Jefe | **MEDIA** | PEQUEÑO | **Sin iniciar** | [#8](https://github.com/Alvaro1331/Proyecto-IS1/issues/8) |
+| **HU #7** | Ordenación de prioridad de vehículos según categorías | Administrador | **BAJA** | PEQUEÑO | **Done** | [#7](https://github.com/Alvaro1331/Proyecto-IS1/issues/7) |
+| **HU #8** | Registro cronológico | Mecánico Jefe | **MEDIA** | PEQUEÑO | **Done** | [#8](https://github.com/Alvaro1331/Proyecto-IS1/issues/8) |
 | **HU #9** | Informar cuando se termina una fase de reparación | Mecánico | **MEDIA** | PEQUEÑO | **Done** | [#9](https://github.com/Alvaro1331/Proyecto-IS1/issues/9) |
 | **HU #10** | Orden según estado de reparación | Mecánico Jefe | **MEDIA** | PEQUEÑO | **Done** | [#10](https://github.com/Alvaro1331/Proyecto-IS1/issues/10) |
 | **HU #12** | Visualizar gasto de piezas diario | Mecánico Jefe | **MEDIA** | PEQUEÑO | **Done** | [#12](https://github.com/Alvaro1331/Proyecto-IS1/issues/12) |
@@ -36,9 +36,9 @@ Esta es la página recopilatoria oficial con **todas las Historias de Usuario** 
 | **HU #16** | Elaboración de presupuestos | Administrador | **MEDIA** | MEDIA | **Done** | [#16](https://github.com/Alvaro1331/Proyecto-IS1/issues/16) |
 | **HU #17** | Aceptar o rechazar presupuestos | Cliente | **BAJA** | PEQUEÑO | **Done** | [#17](https://github.com/Alvaro1331/Proyecto-IS1/issues/17) |
 | **HU #18** | Añadir pruebas gráficas | Mecánico | **BAJA** | MEDIA | **Done** | [#18](https://github.com/Alvaro1331/Proyecto-IS1/issues/18) |
-| **HU #19** | Tiempo invertido en mano de obra | Mecánico | **MEDIA** | MEDIA | **Sin iniciar** | [#19](https://github.com/Alvaro1331/Proyecto-IS1/issues/19) |
-| **HU #20** | Supervisión del trabajo de los mecánicos | Administrador | **MEDIA** | MEDIA | **Sin iniciar** | [#20](https://github.com/Alvaro1331/Proyecto-IS1/issues/20) |
-| **HU #21** | Historial de reparaciones para mecánicos | Mecánico | **MEDIA** | MEDIA | **Sin iniciar** | [#21](https://github.com/Alvaro1331/Proyecto-IS1/issues/21) |
+| **HU #19** | Tiempo invertido en mano de obra | Mecánico | **MEDIA** | MEDIA | **Done** | [#19](https://github.com/Alvaro1331/Proyecto-IS1/issues/19) |
+| **HU #20** | Supervisión del trabajo de los mecánicos | Administrador | **MEDIA** | MEDIA | **Done** | [#20](https://github.com/Alvaro1331/Proyecto-IS1/issues/20) |
+| **HU #21** | Historial de reparaciones para mecánicos | Mecánico | **MEDIA** | MEDIA | **Done** | [#21](https://github.com/Alvaro1331/Proyecto-IS1/issues/21) |
 | **HU #22** | Historial de reparaciones para clientes | Cliente | **MEDIA** | MEDIA | **Done** | [#22](https://github.com/Alvaro1331/Proyecto-IS1/issues/22) |
 | **HU #23** | Solicitudes de cita | Cliente | **MEDIA** | MEDIA | **Done** | [#23](https://github.com/Alvaro1331/Proyecto-IS1/issues/23) |
 | **HU #24** | Calendario organizado | Recepcionista | **MEDIA** | MEDIA | **Done** | [#24](https://github.com/Alvaro1331/Proyecto-IS1/issues/24) |
@@ -51,13 +51,14 @@ Esta es la página recopilatoria oficial con **todas las Historias de Usuario** 
 | **HU #34** | Informar de piezas utilizadas | Mecánico | **MEDIA** | MEDIA | **Done** | [#34](https://github.com/Alvaro1331/Proyecto-IS1/issues/34) |
 | **HU #35** | Asignación de mecánicos | Administrador | **MEDIA** | PEQUEÑO | **Done** | [#35](https://github.com/Alvaro1331/Proyecto-IS1/issues/35) |
 | **HU #36** | Log-In | Todos los Roles | **ALTA** | GRANDE | **Done** | [#36](https://github.com/Alvaro1331/Proyecto-IS1/issues/36) |
-| **HU #58** | Recepción de un vehículo con cita previa y apertura automática de orden de reparación | Recepcionista | Media | Pequeño | Sin iniciar |
-| **HU #59** | Edición de datos, cambio de rol y baja de empleados del taller | Administrador | Media | Pequeño | Sin iniciar |
-| **HU #60** | Edición de datos comerciales y baja de materiales en el inventario del almacén | Administrador | Media | Pequeño | Sin iniciar |
-| **HU #61** | Edición de datos y baja de fichas de clientes y vehículos registrados | Recepcionista | Media | Medio | Sin iniciar |
-| **HU #62** | Cancelación de reparación tras rechazo de presupuesto y retirada del vehículo | Cliente / Recepción | Alta | Medio | **Done** |
-| **HU #63** | Gestión presencial o telefónica de presupuestos para clientes sin cuenta | Recepción / Admin | Alta | Pequeño | **Done** |
-| **HU #64** | Seguridad en contraseñas | Todos los Roles | Alta | Medio | Sin iniciar |
+| **HU #58** | Recepcion de un vehículo con cita previa y apertura automática de orden de reparación | Recepcionista | **MEDIA** | PEQUEÑO | **Sin iniciar** | [#58](https://github.com/Alvaro1331/Proyecto-IS1/issues/58) |
+| **HU #59** | Edicion de datos, cambio de rol y baja de empleados del taller. | Administrador | **MEDIA** | PEQUEÑO | **Sin iniciar** | [#59](https://github.com/Alvaro1331/Proyecto-IS1/issues/59) |
+| **HU #60** | Edición de datos comerciales y baja de materiales en el inventario del almacén. | Administrador | **MEDIA** | PEQUEÑO | **Sin iniciar** | [#60](https://github.com/Alvaro1331/Proyecto-IS1/issues/60) |
+| **HU #61** | Edición de datos y baja de fichas de clientes y vehículos registrados | Recepcionista | **MEDIA** | MEDIA | **Sin iniciar** | [#61](https://github.com/Alvaro1331/Proyecto-IS1/issues/61) |
+| **HU #62** | Cancelación de reparación tras rechazo de presupuesto y retirada del vehículo | Cliente / Recepcionista | **ALTA** | MEDIA | **Done** | [#62](https://github.com/Alvaro1331/Proyecto-IS1/issues/62) |
+| **HU #63** | Gestión presencial o telefónica de presupuestos para clientes sin cuenta | Recepcionista / Admin | **ALTA** | PEQUEÑO | **Done** | [#63](https://github.com/Alvaro1331/Proyecto-IS1/issues/63) |
+| **HU #64** | Seguridad en contraseñas | Todos los Roles | **ALTA** | MEDIA | **Sin iniciar** | [#64](https://github.com/Alvaro1331/Proyecto-IS1/issues/64) |
+
 ---
 
 ## 3. Catálogo Completo (INVEST, Criterios de Aceptación, Prioridad y Tamaño)
@@ -134,6 +135,7 @@ Esta historia de usuario cumple íntegramente con el criterio INVEST:
 4. Si intento acceder mediante una URL directa al panel privado de clientes sin haber iniciado sesión previamente, entonces el sistema bloquea el acceso y me redirige a la pantalla de login.
 5. Si introduzco un correo o contraseña incorrectos, entonces el sistema me muestra un mensaje de error claro indicando que las credenciales no son válidas.
 6. Si decido cerrar sesión de forma voluntaria, entonces la sesión activa se elimina de inmediato y se me redirige a la pantalla de inicio de sesión.
+7. Si me registro como nuevo cliente indicando el mismo número de teléfono con el que el taller ya me había dado de alta en mostrador, entonces el sistema vincula automáticamente a mi cuenta todos mis vehículos y reparaciones previas existentes sin necesidad de introducir manualmente sus códigos localizadores.
 
 - **Prioridad (Alta):** Es un pilar fundamental para la seguridad y privacidad del cliente, además de ser imprescindible para asociar de manera única a cada propietario con sus vehículos, citas, presupuestos y facturas.
 - **Tamaño (Grande):** Dentro del Sprint supone una tarea de envergadura alta (3-4 días) porque abarca el alta de cuenta de cliente, el inicio de sesión, el flujo de recuperación de contraseña por correo con código temporal y la protección de acceso a sus datos privados.
@@ -185,7 +187,7 @@ Esta historia de usuario cumple íntegramente con el criterio INVEST: es Indepen
 ---
 
 ### HU #7 — Ordenación de prioridad de vehículos según categorías
-**Estado:** `Sin iniciar` · **Prioridad:** `BAJA` · **Tamaño:** `PEQUEÑO` · **Enlace:** [Issue #7](https://github.com/Alvaro1331/Proyecto-IS1/issues/7)
+**Estado:** `Done` · **Prioridad:** `BAJA` · **Tamaño:** `PEQUEÑO` · **Enlace:** [Issue #7](https://github.com/Alvaro1331/Proyecto-IS1/issues/7)
 
 > Como mecánico jefe (administrador) del taller, quiero ordenar y filtrar la lista de vehículos según distintos criterios operativos (orden de llegada, tiempo estimado de reparación o espera de piezas), para priorizar las averías más urgentes y optimizar el reparto de trabajo en el taller.
 
@@ -210,7 +212,7 @@ Esta historia de usuario cumple íntegramente con el criterio INVEST:
 ---
 
 ### HU #8 — Registro cronológico
-**Estado:** `Sin iniciar` · **Prioridad:** `MEDIA` · **Tamaño:** `PEQUEÑO` · **Enlace:** [Issue #8](https://github.com/Alvaro1331/Proyecto-IS1/issues/8)
+**Estado:** `Done` · **Prioridad:** `MEDIA` · **Tamaño:** `PEQUEÑO` · **Enlace:** [Issue #8](https://github.com/Alvaro1331/Proyecto-IS1/issues/8)
 
 > Como mecánico jefe, quiero disponer de un registro organizado por fecha y hora de llegada de cada vehículo, para dar prioridad a los coches que llevan más tiempo esperando y decidir fácilmente cuál entra a reparación a continuación.
 
@@ -430,7 +432,7 @@ Esta historia cumple el criterio INVEST de forma clara y adaptada a nuestro equi
 ---
 
 ### HU #19 — Tiempo invertido en mano de obra
-**Estado:** `Sin iniciar` · **Prioridad:** `MEDIA` · **Tamaño:** `MEDIA` · **Enlace:** [Issue #19](https://github.com/Alvaro1331/Proyecto-IS1/issues/19)
+**Estado:** `Done` · **Prioridad:** `MEDIA` · **Tamaño:** `MEDIA` · **Enlace:** [Issue #19](https://github.com/Alvaro1331/Proyecto-IS1/issues/19)
 
 > Como mecánico del taller, quiero medir con un temporizador el tiempo que dedico a cada arreglo (iniciando, pausando y parando), para que el taller registre las horas reales de trabajo y se cobre la mano de obra de forma justa.
 
@@ -457,7 +459,7 @@ Esta historia cumple el criterio INVEST de forma clara y adaptada a nuestro proy
 ---
 
 ### HU #20 — Supervisión del trabajo de los mecánicos
-**Estado:** `Sin iniciar` · **Prioridad:** `MEDIA` · **Tamaño:** `MEDIA` · **Enlace:** [Issue #20](https://github.com/Alvaro1331/Proyecto-IS1/issues/20)
+**Estado:** `Done` · **Prioridad:** `MEDIA` · **Tamaño:** `MEDIA` · **Enlace:** [Issue #20](https://github.com/Alvaro1331/Proyecto-IS1/issues/20)
 
 > Como administrador del taller, quiero consultar los tiempos que ha dedicado cada mecánico a sus reparaciones, para revisar el rendimiento del equipo y saber si las averías se resuelven con agilidad.
 
@@ -484,7 +486,7 @@ Esta historia cumple el criterio INVEST de forma clara y adaptada a nuestro proy
 ---
 
 ### HU #21 — Historial de reparaciones para mecánicos
-**Estado:** `Sin iniciar` · **Prioridad:** `MEDIA` · **Tamaño:** `MEDIA` · **Enlace:** [Issue #21](https://github.com/Alvaro1331/Proyecto-IS1/issues/21)
+**Estado:** `Done` · **Prioridad:** `MEDIA` · **Tamaño:** `MEDIA` · **Enlace:** [Issue #21](https://github.com/Alvaro1331/Proyecto-IS1/issues/21)
 
 > Como mecánico del taller, quiero consultar el historial de reparaciones anteriores de un vehículo, para conocer qué piezas se le han cambiado antes o si ha tenido fallos repetidos y diagnosticar la avería actual más rápido.
 
@@ -540,24 +542,25 @@ Esta historia cumple el criterio INVEST de forma clara y adaptada a la arquitect
 ### HU #23 — Solicitudes de cita
 **Estado:** `Done` · **Prioridad:** `MEDIA` · **Tamaño:** `MEDIA` · **Enlace:** [Issue #23](https://github.com/Alvaro1331/Proyecto-IS1/issues/23)
 
-> Como cliente con cuenta, quiero solicitar una cita previa eligiendo mi vehículo, la fecha y el motivo de la visita, para organizar la entrega de mi coche con antelación y evitar esperas en recepción.
+> Como cliente (con o sin cuenta registrada), quiero solicitar una cita previa indicando mi vehículo, fecha, franja horaria, motivo y un correo de contacto, para organizar la entrega del coche sin esperas y recibir aviso cuando el taller la revise.
 
 #### Justificación como Historia de Usuario
 Esta historia cumple el criterio INVEST de forma clara y adaptada a nuestro proyecto:
 
-- Independiente (I): Se centra en el momento previo a la entrada del coche en el taller. Funciona por sí sola en la zona del cliente sin interferir en las reparaciones que los mecánicos estén realizando ni en el almacén de piezas.
+- Independiente (I): Se centra en el momento previo a la entrada del coche en el taller. Funciona por sí sola tanto desde la página pública de cita previa como desde el panel privado del cliente, sin interferir en las reparaciones que los mecánicos estén realizando ni en el almacén de piezas.
 - Negociable (N): Podemos acordar entre nosotros si el cliente elige una hora exacta o simplemente un tramo horario (por ejemplo, turno de mañana de 8:00 a 13:00 o de tarde de 15:00 a 19:00) para simplificar la gestión de huecos en el sistema.
-- Valiosa (V): Aporta comodidad al cliente al permitirle pedir fecha desde su móvil a cualquier hora, y ayuda al recepcionista a saber cuántos coches van a entrar cada día para organizar mejor el trabajo del taller.
-- Estimable (E): Es medible y clara para el equipo: consiste en diseñar un formulario con calendario en el panel del cliente, enviar los datos seleccionados y guardar la solicitud asociada a su vehículo.
-- Pequeña (S): Se mantiene en un tamaño viable si evitamos algoritmos complejos de reservas cruzadas al segundo, limitándonos a comprobar que la fecha elegida sea futura y dentro de días laborables.
-- Testeable (T): Se comprueba con facilidad en las pruebas: iniciamos sesión como cliente, seleccionamos un coche, elegimos un día válido con su motivo y verificamos que la cita queda registrada y confirmada en pantalla, probando también que no permita elegir fechas pasadas.
+- Valiosa (V): Aporta comodidad al cliente al permitirle pedir fecha desde su móvil a cualquier hora —incluso sin necesidad de registrarse previamente— sabiendo que recibirá aviso por correo si su cita es confirmada o rechazada, y ayuda al recepcionista a organizar el volumen diario de entradas del taller.
+- Estimable (E): Es medible y clara para el equipo: consiste en ofrecer el formulario de solicitud con calendario tanto en el panel del cliente como en una página pública enlazada desde la portada, validar los datos y el correo de contacto, y guardar la solicitud en estado "PENDIENTE" en el servidor.
+- Pequeña (S): Se mantiene en un tamaño viable para el sprint al evitar algoritmos complejos de reservas cruzadas al segundo, limitándose a comprobar que la fecha sea laborable, que exista aforo disponible y que el correo de contacto sea válido antes de registrar la solicitud como "PENDIENTE".
+- Testeable (T): Se comprueba con facilidad en las pruebas: solicitamos cita tanto con cuenta iniciada como desde la página pública sin sesión (indicando correo de contacto), verificamos que en ambos casos queda registrada en estado "PENDIENTE", y comprobamos que el sistema rechaza fechas pasadas, fines de semana o solicitudes sin correo electrónico válido.
 
 #### Criterios de Aceptación
-1. Si inicio sesión como cliente y entro al apartado de solicitar cita, entonces la pantalla me permite seleccionar uno de mis vehículos guardados y escribir o seleccionar el motivo de la visita (por ejemplo: revisión general, cambio de aceite o ruido en el motor).
+1. Si accedo a solicitar cita desde mi panel privado de cliente, puedo seleccionar uno de mis vehículos guardados y el motivo de la visita; y si accedo sin iniciar sesión desde la página pública de cita previa enlazada en la portada, puedo introducir mis datos, los de mi vehículo, el motivo y un correo electrónico de contacto obligatorio.
 2. Si selecciono una fecha en el calendario y una franja horaria disponible en días laborables de lunes a viernes, entonces el sistema me permite avanzar hacia la confirmación.
-3. Si pulso en "Confirmar cita" con todos los datos correctos, entonces el sistema guarda la reserva, me muestra una pantalla de confirmación con el resumen de la cita y la deja visible en mi panel para consultarla.
-4. Si intento seleccionar una fecha pasada, un fin de semana o dejo campos vacíos (sin elegir coche o motivo), entonces la web me muestra un aviso de error indicando lo que falta y no permite guardar la solicitud.
+3. Si envío la solicitud de cita con todos los datos correctos, entonces el sistema registra la reserva siempre en estado "PENDIENTE" de revisión por parte de recepción, me muestra en pantalla el resumen de la solicitud enviada (dejándola visible en mi panel si tengo cuenta) y guarda mi correo para notificarme cuando el taller la confirme o la rechace.
+4. Si intento seleccionar una fecha pasada, un fin de semana, dejo campos obligatorios vacíos (como vehículo o motivo) o, al pedir cita sin cuenta, omito o escribo un correo electrónico con formato no válido, entonces la web me muestra un aviso de error claro indicando el problema y no permite guardar la solicitud.
 5. Si una franja horaria ya ha alcanzado el límite máximo de coches admitidos para ese día, entonces la web me muestra ese horario como no disponible e impide seleccionarlo.
+6. Si solicito una cita sin iniciar sesión indicando un correo electrónico de contacto, entonces el sistema guarda ese correo exclusivamente para enviarme notificaciones sobre la cita, sin crear una cuenta automática ni impedir que pueda registrarme con ese mismo teléfono o correo más adelante.
 
 - **Prioridad (Media):** Es muy práctica para mejorar el servicio y ordenar la entrada de vehículos, pero el taller puede seguir funcionando con normalidad atendiendo a los clientes directamente en recepción mientras se termina de afinar esta pantalla.
 - **Tamaño (Medio):** Requiere diseñar el formulario con selector de fecha y horas dentro del panel del cliente con los colores negro y naranja, programar las comprobaciones de días laborables en pantalla y guardar la cita asociada al cliente y a su coche en el servidor.
@@ -583,7 +586,7 @@ Esta historia cumple íntegramente con el criterio INVEST:
 1. Si inicio sesión como recepcionista (o administrador) y accedo al calendario del taller, entonces la pantalla me muestra los días laborables con las citas agendadas y un indicador del volumen de ocupación respecto al tope máximo (por ejemplo: "5 de 8 plazas ocupadas").
 2. Si consulto un día o franja horaria específica, entonces el sistema me muestra mediante códigos de colores el nivel de ocupación (verde con plazas libres, amarillo con ocupación media/alta y rojo cuando el cupo está completo).
 3. Si selecciono una fecha concreta en el calendario, entonces veo el listado detallado de las citas programadas para ese día indicando la franja horaria, los datos del cliente, la matrícula del vehículo, el motivo de la visita y su estado ("PENDIENTE", "CONFIRMADA" o "CANCELADA").
-4. Si gestiono una cita desde el panel de recepción, entonces puedo confirmar la asistencia o cancelarla (liberando automáticamente esa plaza en el aforo disponible del día).
+4. Si gestiono una cita en estado "PENDIENTE" desde el panel de recepción (o administración), entonces puedo confirmarla o rechazarla/cancelarla (pudiendo indicar un motivo opcional y liberando automáticamente la plaza en el aforo), y el sistema envía automáticamente un correo electrónico de notificación al email del cliente (o al correo de contacto de la cita si no tiene cuenta) informando del resultado.
 5. Si se intenta agendar una nueva cita en un tramo horario que ya ha alcanzado su límite máximo de vehículos, entonces el sistema muestra el tramo como completo y bloquea la reserva para evitar sobrecargar el taller.
 
 - **Prioridad (Media):** Es muy importante para organizar la recepción diaria y evitar saturar a los mecánicos, aunque el taller puede registrar entradas directas en mostrador mientras se completa la vista gráfica del calendario.
@@ -717,7 +720,7 @@ Esta historia cumple con el criterio INVEST de forma sencilla y directa:
 1. Si introduzco un código localizador válido de 8 caracteres en la pantalla de consulta rápida, entonces la web me muestra al momento la marca, modelo y matrícula de mi coche junto a una etiqueta de color con su estado actual (por ejemplo: "PENDIENTE", "EN_PROCESO", "FINALIZADA", "CONFIRMADA" o "ENTREGADA") sin pedirme ninguna contraseña.
 2. Si escribo un código localizador que no existe o me equivoco en algún carácter, entonces la web me muestra un aviso claro en pantalla indicando que no se ha encontrado ningún vehículo con ese código para que pueda corregirlo.
 3. Si inicio sesión con mi cuenta personal de cliente, entonces en mi panel privado veo automáticamente la lista de todos mis vehículos registrados con sus reparaciones activas, el desglose de estado y un apartado para vincular nuevos códigos localizadores a mi perfil.
-4. Si el estado de mi vehículo se actualiza en el taller (por ejemplo, cuando pasa a estar listo para recoger), entonces al consultar de nuevo con mi localizador o desde mi cuenta veo reflejado inmediatamente el nuevo estado alcanzado.
+4. Si el estado de mi vehículo se actualiza en el taller (por ejemplo, cuando pasa a estar listo para recoger), entonces al consultar de nuevo con mi localizador o desde mi cuenta veo reflejado inmediatamente el nuevo estado alcanzado incluyendo automáticamente tanto reparaciones previas como cualquier nueva orden que el taller abra para mis vehículos.
 
 - **Prioridad (Alta):** Es una de las funcionalidades principales de valor para el cliente final y una de las dos partes fundamentales en las que se desglosa la épica de consulta de actividad en tiempo real.
 - **Tamaño (Grande):** Dentro del sprint supone un esfuerzo amplio (3-4 días) ya que abarca tanto la página pública de consulta rápida por localizador (`consulta-estado.html`) como la visualización detallada en el panel privado del cliente (`dashboard-cliente.html`) y su conexión con el backend.
@@ -831,6 +834,215 @@ Esta historia cumple el criterio INVEST de forma clara y adaptada a nuestro proy
 
 - **Prioridad (Alta):** Es imprescindible para el arranque del sistema; sin esta puerta de acceso y control de roles no es posible separar las vistas por puestos de trabajo ni proteger la información del taller.
 - **Tamaño (Grande):** Dentro del sprint supone un esfuerzo amplio (3-4 días) ya que comprende el diseño de la pantalla unificada de acceso (`login.html`) con pestañas diferenciadas para clientes y personal, la verificación de credenciales en el servidor, la gestión de sesión en el navegador y las guardas de seguridad por rol en todas las pantallas privadas.
+
+---
+
+### HU #58 — Recepcion de un vehículo con cita previa y apertura automática de orden de reparación
+**Estado:** `Sin iniciar` · **Prioridad:** `MEDIA` · **Tamaño:** `PEQUEÑO` · **Enlace:** [Issue #58](https://github.com/Alvaro1331/Proyecto-IS1/issues/58)
+
+> Como recepcionista del taller, quiero poder convertir una cita previa confirmada directamente en una nueva orden de reparación con un solo clic cuando el cliente entrega el vehículo, para agilizar la atención en mostrador, evitar volver a teclear manualmente los datos del vehículo y el motivo de la avería, y mantener la trazabilidad entre la agenda de citas y el trabajo real del taller.
+
+#### Justificación INVEST
+I — Independent (Independiente):
+
+Puede desarrollarse, probarse y desplegarse sin depender de nuevas historias futuras. Los módulos base (CitaPrevia y Reparacion) ya existen en el sistema y la entidad CitaPrevia.java ya cuenta incluso con el atributo reparacionId preparado en la base de datos. No bloquea ni depende del trabajo de otros módulos como facturación o almacén.
+
+N — Negotiable (Negociable):
+
+El cómo desarrollar la historia es negociable entre el equipo y el Product Owner: se puede implementar abriendo un modal pre-rellenado para que la recepcionista confirme la estimación inicial (€) y los días previstos antes de guardar, o bien redirigiendo a la pestaña "Reparaciones y Facturación" con el formulario ya autocompletado.
+
+V — Valuable (Valiosa):
+
+Aporta valor directo tanto al negocio como al usuario final:
+
+Para el recepcionista: Ahorra tiempo y elimina errores humanos de transcripción (el vehículo, cliente y motivo + observaciones de la cita pasan solos a la avería de la reparación).
+
+Para el cliente: Recibe al instante su resguardo con el código localizador de 8 caracteres y su notificación automática de entrada en taller sin esperas.
+
+E — Estimable (Estimable):
+
+El equipo conoce perfectamente la arquitectura implicada porque toca código propio ya dominado: un endpoint o ampliación en CitaPreviaController.java / CitaPreviaService.java que invoque a reparacionService.crearReparacion(...), guarde el reparacionId en la cita, y un botón en la tabla del calendario de dashboard-recepcionista.html. No hay incertidumbre técnica.
+
+S — Small (Pequeña):
+
+Abarca un único flujo concreto de transición (Cita CONFIRMADA → Cita RECEPCIONADA + Reparación PENDIENTE). Se puede completar cómodamente en 1 o 2 días de trabajo dentro de un único Sprint por una pareja de desarrolladores (1 backend + 1 frontend).
+
+T — Testable (Comprobable / Testeable):
+
+Es 100% verificable tanto mediante pruebas unitarias en JUnit 5 + Mockito (comprobar que al recepcionar la cita c.getEstado() pasa a "RECEPCIONADA", c.getReparacionId() deja de ser null y se crea una Reparacion con localizador de 8 caracteres) como mediante pruebas de aceptación en la interfaz web.
+
+#### Criterios de Aceptación
+1. Botón de recepción directa en el calendario: En la tabla de desglose de citas del día del panel de recepcionista, toda cita en estado PENDIENTE o CONFIRMADA debe mostrar un botón de acción directa "Recepcionar y Abrir Reparación".
+2. Autocompletado de datos de la cita: Al iniciar la recepción de la cita, el sistema debe cargar automáticamente el vehículo asociado (vehiculoId) y usar el motivo y las observaciones de la cita como descripción de la avería (descripcionAveria), solicitando al recepcionista únicamente confirmar o ajustar la estimación inicial orientativa (€) y los días estimados de trabajo.
+3. Creación de la reparación y vinculación con la cita: Al confirmar la operación, el sistema debe crear la orden de reparación en estado PENDIENTE con su código localizador único de 8 caracteres, actualizar el estado de la cita a RECEPCIONADA y almacenar el ID de la reparación creada en el campo reparacionId de la cita.
+4. Bloqueo contra duplicidad de órdenes: Si una cita ya está en estado RECEPCIONADA o ya tiene un reparacionId asociado, el botón de apertura debe mostrarse deshabilitado (o reemplazarse por la referencia a la reparación abierta) y el backend debe rechazar cualquier intento de volver a generar una reparación para esa misma cita.
+5. Restricción en citas canceladas: El sistema no debe permitir recepcionar ni abrir una orden de reparación a partir de una cita en estado CANCELADA.
+6. Notificación automática al cliente: Al crearse la orden de reparación desde la cita, el sistema debe emitir automáticamente la notificación ENTRADA_TALLER al cliente (en su bandeja de avisos web y por correo/log) incluyendo el código localizador generado.
+7. Actualización en tiempo real del panel: Tras completar la acción, la interfaz de recepción debe mostrar el código localizador generado y actualizar automáticamente la vista del calendario, la tabla de "Reparaciones en Taller" y los contadores superiores (Vehículos en Taller y Reparaciones Activas) sin necesidad de recargar la página.
+
+- **Prioridad (Media):** No es un must have porque el taller puede seguir operando manualmente (cambiando el estado de la cita a RECEPCIONADA en la pestaña Calendario y luego yendo a la pestaña Reparaciones para crear la orden a mano). Sin embargo, es de prioridad Media porque cierra la brecha entre los dos módulos principales de Recepción (Calendario de Citas e Historial de Reparaciones). Sin esta historia, el módulo de Citas Previas queda como una agenda aislada sin conexión real con el flujo de trabajo de los mecánicos.
+- **Tamaño (Pequeña):** Es una tarea de baja complejidad y sin incertidumbre técnica porque reutiliza componentes ya construidos: - Base de datos lista: La entidad CitaPrevia ya tiene creado el campo reparacionId, por lo que no requiere cambios en las tablas SQL. - Backend sencillo: Solo hay que crear un endpoint (POST /api/citas/{id}/recepcionar) que reutilice el método existente reparacionService.crearReparacion(...) y actualice el estado de la cita a RECEPCIONADA. - Frontend localizado: Únicamente implica añadir el botón de acción en la tabla del calendario de dashboard-recepcionista.html y refrescar las vistas.
+
+---
+
+### HU #59 — Edicion de datos, cambio de rol y baja de empleados del taller.
+**Estado:** `Sin iniciar` · **Prioridad:** `MEDIA` · **Tamaño:** `PEQUEÑO` · **Enlace:** [Issue #59](https://github.com/Alvaro1331/Proyecto-IS1/issues/59)
+
+> Como administrador del taller, quiero poder modificar los datos personales, el rol o la contraseña de un empleado registrado, así como darlo de baja del sistema, para mantener actualizada la plantilla del taller, corregir errores cometidos durante el alta y revocar el acceso a trabajadores que ya no formen parte de la empresa.
+
+#### Criterio INVEST
+- I — Independent (Independiente): Opera exclusivamente sobre el módulo de personal (Usuario, UsuarioService, UsuarioController y la pestaña Gestión de Usuarios en dashboard-admin.html). Puede implementarse y desplegarse sin depender del desarrollo de ninguna otra historia pendiente del inventario o de recepción.
+- N — Negotiable (Negociable): Los detalles de implementación son flexibles y acordables con el Product Owner; por ejemplo, decidir si la edición se realiza mediante una ventana modal o en la propia fila de la tabla, o qué ocurre con las reparaciones asignadas a un mecánico cuando se le da de baja (desasignarlas automáticamente o bloquear el borrado hasta reasignarlas).
+- V — Valuable (Valiosa): Aporta valor directo a la gestión y seguridad del negocio, ya que actualmente cualquier errata al crear un empleado es irreversible desde la aplicación y un exempleado conservaría acceso indefinido al panel interno del taller.
+- E — Estimable (Estimable): El equipo conoce al detalle la estructura de la entidad Usuario y sus validaciones (@Email, @NotBlank, enum Rol). Es fácil calcular el esfuerzo porque sigue exactamente el mismo patrón REST (PUT y DELETE) que ya se ha utilizado en otros controladores del proyecto.
+- S — Small (Pequeña): Se limita únicamente a las operaciones de actualización y borrado sobre una sola tabla (usuarios) y una sola pestaña del panel de administrador, por lo que puede completarse en pocas horas dentro de un mismo Sprint.
+- T — Testable (Comprobable / Testeable): Se puede verificar de forma objetiva tanto con pruebas unitarias en JUnit 5 (comprobar actualización de campos, bloqueo de emails duplicados e impedimento de autoborrado del propio administrador) como desde la interfaz web.
+
+#### Criterios de Aceptación
+1. Botones de acción en el listado de personal: En la tabla de Lista de Usuarios del panel de administrador (dashboard-admin.html), cada fila debe incluir los botones "Editar" y "Eliminar".
+2. Edición de datos y cambio de rol: Al pulsar "Editar", se debe abrir un formulario precargado con los datos actuales del empleado que permita modificar su nombre, correo electrónico, teléfono, rol (ADMIN, RECEPCIONISTA, MECANICO) y, opcionalmente, establecer una nueva contraseña.
+3. Validación de correo electrónico único: Si al editar un empleado se introduce un correo electrónico que ya pertenece a otro usuario del taller, el sistema debe rechazar el cambio y mostrar un mensaje de error claro.
+4. Protección contra autoborrado del administrador: El sistema no debe permitir que el administrador que tiene la sesión iniciada elimine su propia cuenta ni se quite a sí mismo el rol de ADMIN, garantizando que el taller nunca quede sin administrador.
+5. Integridad con reparaciones al dar de baja un empleado: Si se elimina un mecánico que tenía reparaciones pendientes o en proceso asignadas, el sistema debe desasignarlo de dichas órdenes (dejándolas en "Sin asignar") o exigir su reasignación previa para no romper el historial de reparaciones.
+6. Confirmación previa antes de eliminar: Al pulsar "Eliminar", la interfaz debe mostrar un modal de confirmación advirtiendo de la baja antes de ejecutar la petición DELETE /api/usuarios/{id}.
+7. Actualización inmediata de la interfaz: Tras guardar una edición o confirmar una baja, la tabla de usuarios, los selectores de asignación de mecánicos y el contador superior de Total Usuarios deben actualizarse automáticamente sin recargar la página.
+
+- **Prioridad (Media):** El alta y el inicio de sesión de empleados ya funcionan, lo que permite operar el taller en el flujo principal, pero esta historia es necesaria para cerrar el ciclo de vida de las cuentas de personal, corregir errores administrativos sin tocar la base de datos MySQL manualmente y garantizar la seguridad revocando accesos antiguos.
+- **Tamaño (Pequeña):** Es una funcionalidad acotada a una sola entidad (Usuario) que no requiere nuevas tablas en la base de datos: - Backend: Añadir los endpoints PUT /api/usuarios/{id} y DELETE /api/usuarios/{id} en UsuarioController y UsuarioService, incluyendo la validación de email único y la desvinculación segura de reparaciones si el usuario borrado es mecánico. - Frontend: Añadir la columna de acciones y el modal de edición en la pestaña Gestión de Usuarios de dashboard-admin.html.
+
+---
+
+### HU #60 — Edición de datos comerciales y baja de materiales en el inventario del almacén.
+**Estado:** `Sin iniciar` · **Prioridad:** `MEDIA` · **Tamaño:** `PEQUEÑO` · **Enlace:** [Issue #60](https://github.com/Alvaro1331/Proyecto-IS1/issues/60)
+
+> Como administrador del taller, quiero poder modificar el nombre, la descripción técnica y el precio unitario de los materiales del catálogo, así como dar de baja repuestos descatalogados, para mantener actualizadas las tarifas de las piezas ante cambios de precio de los proveedores, corregir errores tipográficos en el almacén y limpiar el catálogo de repuestos que ya no se utilizan.
+
+#### Criterio INVEST
+- I — Independent (Independiente): Se centra exclusivamente en el módulo de almacén (Material, MaterialService, MaterialController y la pestaña Inventario en dashboard-admin.html), por lo que puede desarrollarse y probarse de manera aislada sin depender de las historias de usuarios, clientes o citas previas.
+- N — Negotiable (Negociable): Se puede consensuar con el Product Owner cómo gestionar el borrado de una pieza que ya fue empleada en reparaciones históricas (por ejemplo, bloquear su eliminación física si tiene historial en reparacion_materiales o permitir su edición sin alterar el importe de las facturas ya cerradas).
+- V — Valuable (Valiosa): Aporta un valor económico directo al taller: actualmente solo se puede cambiar el número de unidades (stock), pero si un proveedor sube el precio de una batería o del aceite, el administrador no tiene forma de actualizar su precioUnitario ni de corregir un precio mal introducido al dar de alta el material.
+- E — Estimable (Estimable): El equipo ya tiene implementada toda la lógica de inventario y tesorería en MaterialService. Añadir los métodos de edición de atributos y baja tiene un alcance técnico totalmente conocido y predecible.
+- S — Small (Pequeña): Solo afecta a una entidad (Material) y amplía una tabla que ya existe en el panel de administración, pudiendo completarse en menos de una jornada dentro del Sprint.
+- T — Testable (Comprobable / Testeable): Es fácilmente verificable mediante pruebas unitarias en JUnit 5 (comprobar que se rechacen precios negativos o nombres vacíos, que se actualicen los campos y que se proteja la integridad con reparaciones existentes) y desde la tabla de inventario del navegador.
+
+#### Criterios de Aceptación
+1. Botones de edición y baja en el inventario: En la tabla de Inventario Actual y Ajuste de Stock del panel de administrador (dashboard-admin.html), cada material debe contar con las opciones "Editar" y "Eliminar" junto al control de stock existente.
+2. Modificación de atributos del material: Al pulsar "Editar", se debe mostrar un modal precargado con los datos actuales del repuesto que permita modificar su nombre, descripcion y precioUnitario.
+3. Validación de datos obligatorios y precios válidos: El sistema debe impedir guardar los cambios si el nombre del material está vacío o si el precio unitario introducido es menor o igual a 0,00 € (o negativo), mostrando una alerta de error.
+4. Independencia entre cambio de precio y compra de stock: Modificar el precioUnitario, el nombre o la descripción de un material existente no debe registrar un nuevo gasto de compra de stock en la Tesorería (los gastos en caja solo deben generarse cuando se incrementa el número de unidades de stock).
+5. Protección de integridad con reparaciones históricas: Si el administrador intenta eliminar un material que ya ha sido consumido en alguna reparación (reparacion_materiales), el sistema debe impedir el borrado físico y mostrar un aviso explicativo para no corromper el desglose de piezas de reparaciones y facturas anteriores.
+6. Confirmación antes de eliminar: Al pulsar "Eliminar" sobre un material sin usos vinculados, se debe solicitar confirmación en pantalla antes de ejecutar la petición DELETE /api/materiales/{id}.
+7. Sincronización automática de catálogos: Tras editar o eliminar un material, deben actualizarse sin recargar la página la tabla de inventario del administrador, los selectores de piezas del generador de presupuestos y el catálogo de almacén visible para los mecánicos.
+
+- **Prioridad (Media):** El taller ya puede dar de alta materiales, ajustar unidades de stock y consumirlos en reparaciones, pero poder actualizar los precios unitarios de los repuestos y corregir descripciones es imprescindible para que los presupuestos y facturas reflejen la realidad económica del taller a lo largo del tiempo.
+- **Tamaño (Pequeño):** No requiere modificar el esquema de la base de datos y se apoya en código ya existente: - Backend: Añadir los endpoints PUT /api/materiales/{id} y DELETE /api/materiales/{id} en MaterialController y MaterialService, validando en ReparacionMaterialRepository.findByMaterialId(id) que no se borren materiales con historial en reparaciones. - Frontend: Incorporar el modal de edición de material y los botones de acción en la pestaña Inventario de dashboard-admin.html.
+
+---
+
+### HU #61 — Edición de datos y baja de fichas de clientes y vehículos registrados
+**Estado:** `Sin iniciar` · **Prioridad:** `MEDIA` · **Tamaño:** `MEDIA` · **Enlace:** [Issue #61](https://github.com/Alvaro1331/Proyecto-IS1/issues/61)
+
+> Como recepcionista del taller, quiero poder modificar los datos de contacto y fiscales de un cliente, así como corregir la matrícula, marca, modelo o año de un vehículo registrado (o eliminarlo si se dio de alta por error), para subsanar erratas cometidas durante la recepción en mostrador, mantener actualizados los teléfonos y matrículas del taller y evitar registros basura en la base de datos.
+
+#### Criterio INVEST
+- I — Independent (Independiente): Actúa sobre las entidades Cliente y Vehiculo y sobre la pestaña Clientes y Vehículos de dashboard-recepcionista.html (y dashboard-admin.html). Su desarrollo no depende de las historias de usuarios internos, materiales ni citas previas.
+- N — Negotiable (Negociable): Se puede acordar con el Product Owner qué campos son editables directamente (por ejemplo, si se permite cambiar el propietario asociado a un vehículo o si el borrado de un vehículo se bloquea cuando ya tiene órdenes de reparación históricas asociadas).
+- V — Valuable (Valiosa): Resuelve un problema cotidiano en recepción: actualmente, si el recepcionista se equivoca en un dígito del teléfono o de la matrícula al registrar un coche rápido en mostrador, no puede corregirlo desde la web, lo que impide que el cliente reciba notificaciones o vincule su cuenta por teléfono.
+- E — Estimable (Estimable): Las validaciones de negocio (unicidad de matrícula y teléfono, año posterior a 1900 y campos obligatorios) ya están programadas en VehiculoService y ClienteService, por lo que el equipo puede estimar con total precisión el tiempo necesario para exponer los métodos de actualización y borrado.
+- S — Small (Pequeña): Consiste en añadir las operaciones PUT y DELETE sobre dos entidades estrechamente relacionadas que comparten la misma pestaña en el panel de recepción, siendo abarcable en pocas horas dentro de un Sprint.
+- T — Testable (Comprobable / Testeable): Se puede comprobar fácilmente mediante pruebas unitarias en JUnit 5 (verificar rechazo de matrícula duplicada al editar, teléfono ya perteneciente a otro cliente, año inválido < 1900 y bloqueo de borrado si hay reparaciones activas) y desde la interfaz de recepción.
+
+#### Criterios de Aceptación
+1. Acciones en las tablas de clientes y vehículos: En la pestaña Clientes y Vehículos del panel de recepcionista (dashboard-recepcionista.html), cada fila de la tabla de clientes y de la tabla de vehículos debe mostrar los botones "Editar" y "Eliminar".
+2. Edición de la ficha de cliente: Al pulsar "Editar" sobre un cliente, se debe abrir un modal precargado que permita modificar su nombre, telefono, email, dniCif y direccionFiscal.
+3. Validación de unicidad en cliente: Si al editar un cliente se introduce un número de teléfono o un correo electrónico que ya está registrado en la ficha de otro cliente distinto, el sistema debe rechazar la operación y mostrar un mensaje de error.
+4. Edición de la ficha de vehículo: Al pulsar "Editar" sobre un vehículo, se debe abrir un modal precargado que permita corregir su matricula, marca, modelo y ano de fabricación.
+5. Validación de matrícula única y año válido: El sistema debe impedir guardar la edición de un vehículo si la nueva matrícula está vacía, si ya pertenece a otro vehículo registrado o si el año de fabricación es anterior a 1900 o superior al año actual.
+6. Protección de integridad con reparaciones y citas: Si se intenta eliminar un vehículo o un cliente que ya tiene órdenes de reparación o facturas emitidas en el sistema, el backend debe impedir el borrado físico y mostrar una alerta indicando que el registro tiene historial de taller asociado.
+7. Actualización automática de las vistas: Tras guardar los cambios o eliminar un registro sin historial, deben refrescarse inmediatamente las tablas de Clientes y Vehículos, el selector de vehículos de "Crear Nueva Reparación" y los contadores superiores del panel sin recargar la página.
+
+- **Prioridad (Media):** El registro inicial de clientes y vehículos ya es funcional, pero en la operativa real de un taller mecánico es habitual cometer errores tipográficos al tomar datos en recepción o que un cliente cambie de número de teléfono, por lo que esta historia es clave para garantizar la calidad de los datos sin depender de ediciones manuales en MySQL.
+- **Tamaño (Mediano):** Tiene un tamaño ligeramente superior a las dos historias anteriores porque abarca dos entidades relacionadas (Cliente y Vehiculo) y sus dos tablas en la interfaz: - Backend: Añadir los endpoints PUT y DELETE en ClienteController / ClienteService y en VehiculoController / VehiculoService, reutilizando las validaciones de matrícula, año y teléfono único, y comprobando que no existan reparaciones asociadas antes de eliminar. - Frontend: Añadir los botones de acción y los dos modales de edición (uno para cliente y otro para vehículo) en la pestaña Clientes y Vehículos de **dashboard-recepcionista.html.**
+
+---
+
+### HU #62 — Cancelación de reparación tras rechazo de presupuesto y retirada del vehículo
+**Estado:** `Done` · **Prioridad:** `ALTA` · **Tamaño:** `MEDIA` · **Enlace:** [Issue #62](https://github.com/Alvaro1331/Proyecto-IS1/issues/62)
+
+> Como cliente o recepcionista del taller, quiero poder cancelar definitivamente una reparación tras haberse rechazado el presupuesto y conservar el registro en el historial como cancelado.
+
+#### Justificación INVEST
+- Independiente (I): Se apoya únicamente en la máquina de estados de reparación y en el estado "RECHAZADO" del presupuesto, sin depender de módulos de inventario o citas.
+- Negociable (N): Permite acordar si al rechazar el presupuesto se mantiene la orden abierta a nuevos presupuestos antes de cancelar de forma manual, y si se incluye un campo de observaciones de devolución.
+- Valiosa (V): Refleja un caso real muy frecuente en talleres mecánicos, evitando vehículos fantasma en la lista del taller, impidiendo cobros o facturas erróneas y manteniendo trazabilidad histórica.
+- Estimable (E): El esfuerzo se desglosa claramente entre el nuevo estado CANCELADA en backend, los filtros de listas activas frente a historial y la actualización de la tesorería y todos los paneles.
+- Pequeña (S): Se limita al cierre por cancelación tras rechazo de presupuesto, sin alterar el flujo normal de reparaciones completadas (FINALIZADA → CONFIRMADA → ENTREGADA).
+- Testeable (T): Verificable comprobando que no se puede cancelar si el presupuesto no está RECHAZADO, que no se genera factura, que el estado es inmutable tras CANCELADA y que desaparece de las listas activas.
+
+#### Criterios de Aceptación
+1. Si un presupuesto es marcado como "RECHAZADO", entonces la reparación no pasa a "CANCELADA" automáticamente, sino que sigue abierta para que el taller pueda emitir un nuevo presupuesto revisado.
+2. Si una reparación tiene el presupuesto en estado "RECHAZADO" y aún no está finalizada ni entregada, entonces tanto el cliente en su panel como el recepcionista/administrador ven un botón para "Cancelar reparación y retirar vehículo sin reparar".
+3. Si el presupuesto está en "PENDIENTE_ACEPTACION" o "ACEPTADO", entonces el sistema bloquea la cancelación indicando que primero debe haberse rechazado el presupuesto.
+4. Si el cliente o el personal confirma la cancelación, entonces el estado de la reparación cambia a "CANCELADA", se registra la fecha de salida, no se genera factura, su importe deja de computar en previsiones de tesorería y se notifica al cliente.
+5. Si una reparación pasa a "CANCELADA", entonces desaparece de las listas activas del taller (Recepción, Admin, Mecánico y lista/contador de Vehículos en Taller) y pasa a mostrarse en los apartados/filtros de historial con la etiqueta "Cancelada".
+6. Si se intenta modificar el estado o emitir presupuesto/factura sobre una reparación ya "CANCELADA", entonces el sistema rechaza la operación.
+
+- **Prioridad (Alta — Es crítica para la integridad del ciclo de vida de las reparaciones y de la contabilidad del taller: sin estado CANCELADA, un coche rechazado no podía salir nunca del taller sin facturarse.):** 
+- **Tamaño (Medio — Abarca la extensión de EstadoReparacion (con compatibilidad de columna en MySQL), reglas de transición, exclusión en tesorería e historial de precios, botones de cancelación en tres paneles y filtros de historial y vehículos en taller en todo el frontend.):** 
+
+---
+
+### HU #63 — Gestión presencial o telefónica de presupuestos para clientes sin cuenta
+**Estado:** `Done` · **Prioridad:** `ALTA` · **Tamaño:** `PEQUEÑO` · **Enlace:** [Issue #63](https://github.com/Alvaro1331/Proyecto-IS1/issues/63)
+
+> Como recepcionista o administrador del taller, quiero poder marcar un presupuesto pendiente como aceptado o rechazado en nombre del cliente (presencialmente o por teléfono), para que los clientes que no disponen de cuenta web puedan autorizar o denegar el arreglo sin bloquear el flujo de reparación.
+
+#### Justificación INVEST
+- Independiente (I): Extiende el flujo de respuesta a presupuestos existente (HU #17) con un canal alternativo gestionado por personal autorizado, sin afectar a la confirmación con contraseña de los clientes registrados.
+- Negociable (N): Permite acordar si el canal (presencial o telefónico) se selecciona mediante desplegable y si el motivo de rechazo es opcional.
+- Valiosa (V): Desbloquea el trabajo en taller para cualquier cliente de paso o sin cuenta web, registrando además en la línea temporal qué empleado y por qué canal se confirmó la decisión.
+- Estimable (E): Consiste en añadir un endpoint protegido por rol (RECEPCIONISTA/ADMIN) y un modal compartido con dos botones de acción en Recepción y Administración.
+- Pequeña (S): Está acotada a registrar la respuesta presencial/telefónica sobre un presupuesto PENDIENTE_ACEPTACION, sin introducir cambios en facturación ni inventario.
+- Testeable (T): Comprobable verificando el control de acceso RBAC (bloqueo a MECANICO), la aceptación sin contraseña y el rechazo manteniendo la orden abierta.
+
+#### Criterios de Aceptación
+1. Si soy recepcionista o administrador y visualizo una reparación con presupuesto en estado "PENDIENTE_ACEPTACION" (no caducado), entonces el sistema me muestra tanto en la tabla como en el detalle los botones "Aceptar (Pres./Tel.)" y "Rechazar (Pres./Tel.)", indicando además si el cliente no tiene cuenta web.
+2. Si pulso "Aceptar (Pres./Tel.)" y elijo el canal (presencial en recepción o por teléfono), entonces el sistema cambia el presupuesto a "ACEPTADO" sin exigir contraseña del cliente, registra el empleado y el canal en las incidencias y habilita la reparación ("EN_PROCESO" si ya tiene mecánico asignado).
+3. Si pulso "Rechazar (Pres./Tel.)" e indico un motivo opcional, entonces el presupuesto pasa a "RECHAZADO", pero la reparación permanece abierta para poder emitir un nuevo presupuesto revisado o cancelarla posteriormente.
+4. Si un usuario con rol "MECANICO" intenta invocar la aceptación o rechazo presencial/telefónico, entonces el sistema bloquea la operación por control de acceso basado en roles (RBAC).
+5. Si el presupuesto ya fue respondido o ha caducado, entonces el sistema impide volver a modificar su decisión presencialmente.
+
+- **Prioridad (Alta — Es indispensable para la operativa real del taller, ya que sin esta opción los vehículos de clientes sin cuenta web quedaban permanentemente bloqueados esperando una firma online imposible de realizar.):** 
+- **Tamaño (Pequeño — Requiere un endpoint específico con validación de rol en ReparacionService, un modal reutilizable en app.js y la exposición de ambos botones en los paneles de Recepción y Administración.):** 
+
+---
+
+### HU #64 — Seguridad en contraseñas
+**Estado:** `Sin iniciar` · **Prioridad:** `ALTA` · **Tamaño:** `MEDIA` · **Enlace:** [Issue #64](https://github.com/Alvaro1331/Proyecto-IS1/issues/64)
+
+> Como usuario de la plataforma (cliente, mecánico, recepcionista o administrador), quiero que mi contraseña cumpla unos requisitos mínimos de seguridad y se almacene protegida mediante un algoritmo criptográfico irreversible (hash con salt, como BCrypt) sin exponerse nunca en texto plano, para garantizar la privacidad de mi cuenta y evitar que un acceso no autorizado a la base de datos comprometa mis credenciales.
+
+#### Justificación como Historia de Usuario (INVEST)
+Esta historia cumple íntegramente con el criterio INVEST adaptado a nuestro proyecto:
+
+- Independiente (I): Se centra exclusivamente en la capa de protección, validación y verificación de contraseñas en el servidor. Puede desarrollarse y probarse de forma autónoma sobre el sistema de cuentas ya existente sin alterar los flujos de reparaciones, citas, inventario ni facturación.
+- Negociable (N): Permite acordar con el equipo el algoritmo concreto de hash (por ejemplo, BCryptPasswordEncoder), el factor de coste y las reglas exactas de complejidad mínima de las contraseñas (longitud mínima, combinación de letras y números, etc.).
+- Valiosa (V): Elimina una vulnerabilidad crítica de seguridad: protege los datos personales de clientes y empleados, evita que nadie (ni siquiera con acceso directo a la base de datos o a los logs) pueda leer las contraseñas reales y alinea la aplicación con buenas prácticas de protección de datos.
+- Estimable (E): Tiene un alcance técnico claro y fácil de medir en el backend: incorporar un codificador BCrypt, aplicarlo en los puntos donde se guarda o verifica una contraseña (registro, alta de empleados, login, recuperación de contraseña y confirmación de presupuestos) y validar la robustez mínima al crear o cambiar clave.
+- Pequeña (S): Está bien acotada para completarse, migrarse y probarse en 2–3 días dentro de un único Sprint, sin introducir sistemas complejos como OAuth2, autenticación en dos pasos (2FA) ni gestión avanzada de certificados.
+- Testeable (T): Es directamente verificable mediante pruebas unitarias y de integración comprobando que el valor persistido en base de datos nunca coincide con la contraseña en texto plano, que dos contraseñas iguales generan hashes distintos (gracias al salt), que el login y la aceptación de presupuestos siguen funcionando correctamente y que se rechazan contraseñas débiles.
+
+#### Criterios de Aceptación
+1. Si un cliente se registra o un administrador crea un nuevo empleado en el sistema, entonces la contraseña se almacena en la base de datos únicamente como un hash criptográfico irreversible con salt (BCrypt), nunca en texto plano.
+2. Si dos usuarios eligen accidentalmente la misma contraseña, entonces los valores almacenados en la base de datos son diferentes entre sí debido al salt único generado en cada registro.
+3. Si un cliente o empleado inicia sesión (o un cliente confirma/rechaza un presupuesto introduciendo su contraseña), entonces el sistema valida la credencial comparándola de forma segura contra el hash almacenado, permitiendo el acceso solo si coincide y rechazándolo con un error claro si es incorrecta.
+4. Si un cliente restablece su contraseña mediante el flujo de recuperación por código de 6 dígitos, entonces la nueva contraseña también se guarda hasheada de forma irreversible antes de persistirse en la base de datos.
+5. Si un usuario intenta registrarse, crear una cuenta o cambiar su contraseña introduciendo una clave que no cumpla la política mínima de seguridad (por ejemplo, menos de 8 caracteres o sin combinar letras y números), entonces el sistema bloquea la operación y muestra un mensaje claro indicando los requisitos necesarios.
+6. Si cualquier endpoint de la API devuelve datos de clientes o empleados, entonces la respuesta JSON nunca incluye ni la contraseña en texto plano ni su hash almacenado, y tampoco se registran contraseñas en los logs del servidor.
+7. Si ya existían cuentas previas o usuarios de prueba antes de activar el cifrado, entonces el arranque del sistema o el proceso de migración garantiza que todas sus contraseñas queden almacenadas en formato hash sin impedir el acceso de los usuarios legítimos.
+
+- **Prioridad (Alta):** Es un requisito crítico de seguridad y privacidad: almacenar contraseñas en texto plano supone un riesgo grave ante cualquier fuga de base de datos o acceso indebido, afectando directamente a todas las cuentas de clientes y personal del taller.
+- **Tamaño (Medio):** Supone un esfuerzo moderado (2–3 días) que incluye añadir la librería de codificación BCrypt en el backend (spring-security-crypto), adaptar los servicios de alta, login, recuperación de clave y confirmación de presupuestos (UsuarioService, ClienteService, RecuperacionPasswordService, ReparacionService y DatosPrueba), añadir la validación de fortaleza mínima y cubrir todos los casos con pruebas unitarias.
 
 ---
 
