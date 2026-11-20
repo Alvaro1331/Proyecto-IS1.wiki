@@ -10,9 +10,9 @@ Su objetivo es servir tanto de **lista de comprobación interna del equipo** (*D
 | :--- | :---: | :--- | :--- |
 | **1. Historias de Usuario (INVEST)** | **CUMPLE** | **38 historias** documentadas (33 en `Done` y 5 en `Sin iniciar`) + PDF recopilatorio | [Ver HU](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Historias-de-Usuario) · [Tablero](https://github.com/users/Alvaro1331/projects/2) |
 | **2. Arquitectura y Código (DoD)** | **CUMPLE** | Backend **Java 17 + Spring Boot 3**, BD **MySQL 8** y Frontend **HTML/CSS/JS** sincronizados | [Ver Repositorio](https://github.com/Alvaro1331/Proyecto-IS1) |
-| **3. Seguridad y Roles (RBAC)** | **CUMPLE** | Control de acceso por rol (`ADMIN`, `RECEPCIONISTA`, `MECANICO`, `CLIENTE`) y localizador de 8 caracteres | [Ver Pruebas RBAC](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Pruebas-Unitarias) |
+| **3. Seguridad y Roles (RBAC)** | **PARCIAL** | RBAC y localizador de 8 caracteres verificados; pendiente cifrado de contraseñas (`HU #64` en `Sin iniciar`) | [Ver Pruebas RBAC](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Pruebas-Unitarias) |
 | **4. Pruebas Unitarias y TDD** | **CUMPLE** | **43/43 pruebas unitarias en verde** (0 fallos, 0 errores) con JUnit 5, Mockito y patrón AAA | [Ver Pruebas](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Pruebas-Unitarias) |
-| **5. Plan de Gestión de Riesgos** | **CUMPLE** | **24 riesgos** analizados y **13 riesgos relevantes** priorizados (Pareto $\ge 10$ ptos) con contingencia | [Ver Riesgos](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Plan-de-Gestión-de-Riesgos) |
+| **5. Plan de Gestión de Riesgos** | **CUMPLE** | **34 riesgos** analizados y **13 riesgos relevantes** priorizados (Pareto $\ge 10$ ptos) con contingencia | [Ver Riesgos](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Plan-de-Gestión-de-Riesgos) |
 | **6. Seguimiento Scrum y Despliegue** | **CUMPLE** | Actas de **Sprints 1–5**, documentación unificada y despliegue CI/CD activo en **Microsoft Azure** | [Ver Home](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Home) · [App Azure](https://motorflow-app-haagege7guh4fva4.swedencentral-01.azurewebsites.net) |
 
 ---
@@ -31,7 +31,7 @@ Lista de verificación aplicada a cada Historia de Usuario antes de darla por v�
 - [x] **N — Negociable (*Negotiable*):** El enunciado describe el *qué* y el *para qué*, dejando explícitamente documentado qué detalles de interfaz o flujo son acordables entre el equipo y el Product Owner.
 - [x] **V — Valiosa (*Valuable*):** Aporta un beneficio real y directo al cliente del taller, al recepcionista, al mecánico o al administrador/mecánico jefe.
 - [x] **E — Estimable (*Estimable*):** El equipo conoce las entidades, servicios y pantallas afectadas, pudiendo dimensionar con precisión el esfuerzo de desarrollo.
-- [x] **S — Pequeña (*Small*):** La historia cabe dentro de un único Sprint. Cuando una historia resultó demasiado amplia (como la **Épica `HU #14` — *Actualizaciones en tiempo real***), se aplicó ***Splitting*** dividiéndola en historias más pequeñas y manejables (`HU #29` y `HU #30`).
+- [ ] **S — Pequeña (*Small*):** La historia cabe dentro de un único Sprint. Cuando una historia resultó demasiado amplia (como la **Épica `HU #14` — *Actualizaciones en tiempo real***), se aplicó ***Splitting*** dividiéndola en `HU #29` y `HU #30` (pendiente retirar `HU #14` del conteo de `Done` para evitar doble conteo y revisar historias `GRANDE` como `#4`, `#29`, `#30` y `#36`).
 - [x] **T — Testeable (*Testable*):** Puede comprobarse de forma objetiva tanto desde la interfaz web como mediante pruebas unitarias automatizadas en JUnit 5.
 
 ### 1.3. Criterios de Aceptación, Prioridad, Tamaño y Estado en el Tablero
@@ -101,7 +101,7 @@ Comprobaciones de seguridad aplicadas bajo el principio de *Security by Design*:
   - [x] Bloqueo de inicio de sesión web sobre fichas de clientes presenciales que aún no han registrado cuenta con contraseña (`Prueba 19`).
   - [x] Auto-vinculación segura de reparaciones por teléfono al registrarse un cliente que ya había acudido presencialmente al taller (`Prueba 38`).
   - [x] Verificación de contraseña del cliente antes de confirmar la aceptación o rechazo online de un presupuesto (`HU #17`).
-  - [x] Flujo antifraude en la recuperación de contraseñas mediante código temporal de 6 dígitos, rechazando verificaciones sin solicitud activa previa (`Prueba 20`).
+  - [ ] Cifrado seguro de contraseñas con BCrypt (`HU #64` — actualmente en `Sin iniciar`, pendiente de implementación).
 
 ---
 
@@ -128,13 +128,13 @@ Lista de control del aseguramiento de calidad automatizado del proyecto (documen
 
 Comprobación del proceso de gestión proactiva de riesgos (documentado en [Plan de Gestión de Riesgos](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Plan-de-Gestión-de-Riesgos)):
 
-- [x] **Identificación amplia de riesgos:** Se han identificado y listado **24 riesgos potenciales** que abarcan problemas técnicos (espacio en RAM con H2, migración de BD, integración frontend-backend, uso excesivo de IA, errores en código subido por compañeros), de gestión/Scrum (estimaciones, enfoque, uso de Git/GitHub) y externos/personales (indisponibilidad, caídas eléctricas, huelgas).
+- [x] **Identificación amplia de riesgos:** Se han identificado y listado **34 riesgos potenciales** que abarcan problemas técnicos (espacio en RAM con H2, migración de BD, integración frontend-backend, uso excesivo de IA, errores en código subido por compañeros), de gestión/Scrum (estimaciones, enfoque, uso de Git/GitHub) y externos/personales (indisponibilidad, caídas eléctricas, huelgas).
 - [x] **Matriz de evaluación cuantitativa (Tabla 1 y Tabla 2):**
   - Escala de **Repercusión** (1 *Insignificante* a 5 *Catastrófica*) y **Probabilidad** (1 *Improbable* a 5 *Frecuente*).
   - Cálculo riguroso del nivel de exposición: $\text{Puntos de Importancia} = \text{Repercusión} \times \text{Probabilidad}$.
 - [x] **Priorización mediante Pareto 80/20:**
   - Línea de corte fijada en una **exposición $\ge 10$ puntos** (riesgos de importancia *Alta* e *Intolerable*).
-  - Selección de los **13 riesgos más relevantes** (riesgos **1, 4, 5, 6, 9, 14, 16, 17, 23** y demás destacados en negrita).
+  - Selección de los **13 riesgos más relevantes**: **R1, R4, R5, R6, R9, R14, R16, R17, R23, R27, R31, R32 y R33**.
 - [x] **Fichas detalladas de tratamiento para cada uno de los 13 riesgos relevantes:**
   - [x] Explicación detallada del riesgo en el contexto de MotorFlow.
   - [x] Factores que influyen en su aparición.
