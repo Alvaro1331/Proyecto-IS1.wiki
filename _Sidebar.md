@@ -3,7 +3,7 @@
 [Historias de Usuario](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Historias-de-Usuario) <br>
 [Plan de Gestión de Riesgos](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Plan-de-Gestión-de-Riesgos) <br>
 [Pruebas Unitarias y de Seguridad](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Pruebas-Unitarias) <br>
-[Checklist de Calidad y RRTTFF](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Checklist) <br>
+[Checklist](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Checklist) <br>
 
 <details>
 <summary> Sprints </summary>
