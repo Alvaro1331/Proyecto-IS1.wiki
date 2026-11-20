@@ -2,9 +2,9 @@
 
 En esta wiki documentamos todo el proceso de desarrollo de **MotorFlow**, la información técnica y metodológica del proyecto (preparada para las **Revisiones Técnicas Formales — RRTTFF**) y una guía detallada sobre el funcionamiento real del software según cada rol.
 
-* 🌐 **Aplicación web desplegada en vivo (Microsoft Azure):** **[https://motorflow-app-haagege7guh4fva4.swedencentral-01.azurewebsites.net](https://motorflow-app-haagege7guh4fva4.swedencentral-01.azurewebsites.net)**
-* 📂 **Repositorio principal en GitHub:** **[Alvaro1331/Proyecto-IS1](https://github.com/Alvaro1331/Proyecto-IS1)**
-* 👥 **Equipo de desarrollo:** Marta Barbero Fuentes · Nicolás Rodríguez Torrevejano · Marcos Arévalo Garrido · Marcos Martín Clemente · Álvaro Sánchez Camacho
+**Aplicación web desplegada en vivo (Microsoft Azure):** **[https://motorflow-app-haagege7guh4fva4.swedencentral-01.azurewebsites.net](https://motorflow-app-haagege7guh4fva4.swedencentral-01.azurewebsites.net)**
+**Repositorio principal en GitHub:** **[Alvaro1331/Proyecto-IS1](https://github.com/Alvaro1331/Proyecto-IS1)**
+**Equipo de desarrollo:** Marta Barbero Fuentes · Nicolás Rodríguez Torrevejano · Marcos Arévalo Garrido · Marcos Martín Clemente · Álvaro Sánchez Camacho
 
 ---
 
@@ -26,18 +26,18 @@ En esta sección se encuentran centralizados los documentos principales de ingen
 
 * #### [Historias de Usuario (Criterio INVEST, Criterios de Aceptación, Tamaño y Prioridad)](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Historias-de-Usuario)
   * Catálogo completo de las **38 Historias de Usuario** del proyecto (**33 en estado `Done`** verificadas en el código y **5 en `Sin iniciar`** para evolutivos futuros).
-  * 📄 **[Abrir / Descargar PDF de Historias de Usuario (GitHub)](https://raw.githubusercontent.com/Alvaro1331/Proyecto-IS1/main/Historias_de_usuario/DOCUMENTO_HISTORIAS_DE_USUARIO.pdf)** · **[Descargar PDF desde la Wiki](https://github.com/Alvaro1331/Proyecto-IS1/wiki/DOCUMENTO_HISTORIAS_DE_USUARIO.pdf)**
-  * 📋 **[Ver Tablero del Proyecto `HISTORIAS DE USUARIO` en GitHub Projects](https://github.com/users/Alvaro1331/projects/2)**
+  **[Abrir / Descargar PDF de Historias de Usuario (GitHub)](https://raw.githubusercontent.com/Alvaro1331/Proyecto-IS1/main/Historias_de_usuario/DOCUMENTO_HISTORIAS_DE_USUARIO.pdf)** · **[Descargar PDF desde la Wiki](https://github.com/Alvaro1331/Proyecto-IS1/wiki/DOCUMENTO_HISTORIAS_DE_USUARIO.pdf)**
+  **[Ver Tablero del Proyecto `HISTORIAS DE USUARIO` en GitHub Projects](https://github.com/users/Alvaro1331/projects/2)**
 
 * #### [Plan de Gestión de Riesgos](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Plan-de-Gestión-de-Riesgos)
   * Identificación y clasificación de **24 riesgos del proyecto**, priorización de los **13 riesgos más relevantes** aplicando Pareto 80/20 (línea de corte $\ge 10$ puntos) y fichas individuales de mitigación y contingencia.
-  * 📂 **[Ver carpeta `Gestión_de_riesgos/` en el repositorio](https://github.com/Alvaro1331/Proyecto-IS1/tree/main/Gesti%C3%B3n_de_riesgos)**
+  **[Ver carpeta `Gestión_de_riesgos/` en el repositorio](https://github.com/Alvaro1331/Proyecto-IS1/tree/main/Gesti%C3%B3n_de_riesgos)**
 
 * #### [Pruebas Unitarias y de Seguridad (JUnit 5 + Mockito)](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Pruebas-Unitarias)
   * Documentación metodológica (patrón AAA, aislamiento con Mocks y catálogo de aserciones) y desglose de las **43 pruebas unitarias automatizadas** (**43/43 superadas con 0 fallos**).
-  * 📄 **[Abrir / Descargar PDF de Pruebas Unitarias](https://raw.githubusercontent.com/Alvaro1331/Proyecto-IS1/main/Pruebas_unitarias/DOCUMENTO_CAMBIOS_Y_PRUEBAS.pdf)** · 📂 **[Ver carpeta `Pruebas_unitarias/`](https://github.com/Alvaro1331/Proyecto-IS1/tree/main/Pruebas_unitarias)**
+  **[Abrir / Descargar PDF de Pruebas Unitarias](https://raw.githubusercontent.com/Alvaro1331/Proyecto-IS1/main/Pruebas_unitarias/DOCUMENTO_CAMBIOS_Y_PRUEBAS.pdf)** · **[Ver carpeta `Pruebas_unitarias/`](https://github.com/Alvaro1331/Proyecto-IS1/tree/main/Pruebas_unitarias)**
 
-* #### [Checklist de Calidad, Desarrollo y Revisiones Técnicas Formales (RRTTFF)](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Checklist)
+* #### [Checklist, Desarrollo y Revisiones Técnicas Formales (RRTTFF)](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Checklist)
   * Lista de comprobación integral para las **RRTTFF** y *Definition of Done* del proyecto, estructurada en 6 bloques: Historias de Usuario (INVEST), Arquitectura y Código, Ciberseguridad y RBAC, Pruebas Unitarias (TDD / AAA), Gestión de Riesgos y Control de Versiones / Despliegue en Azure.
 
 ---
