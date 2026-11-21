@@ -3,7 +3,7 @@ Esta es la página dedicada a la documentación, diseño, catálogo y ejecución
 
 ## 1. Metodología y Arquitectura de Pruebas
 
-Para garantizar la fiabilidad de la lógica de negocio, los cálculos contables y la seguridad de los distintos roles del taller, hemos implementado una suite completa de **43 pruebas unitarias automatizadas** ubicadas en:
+Para garantizar la fiabilidad de la lógica de negocio, los cálculos contables y la seguridad de los distintos roles del taller, hemos implementado una suite completa de **51 pruebas unitarias automatizadas** ubicadas en:
 * **Código ejecutable (Maven / JUnit 5):** `backend/src/test/java/com/taller/PruebasUnitariasTest.java`
 * **Documentación y código de respaldo en el repositorio:** Carpeta [`Pruebas_unitarias/`](https://github.com/Alvaro1331/Proyecto-IS1/tree/main/Pruebas_unitarias) (`DOCUMENTO_CAMBIOS_Y_PRUEBAS.pdf` y `CODIGO_PRUEBAS_UNITARIAS.txt`).
 
@@ -38,9 +38,9 @@ Todas las pruebas del proyecto siguen de forma estricta el patrón estándar **A
 
 ---
 
-## 2. Catálogo Completo de las 43 Pruebas Unitarias Implementadas
+## 2. Catálogo Completo de las 51 Pruebas Unitarias Implementadas
 
-Actualmente la suite cuenta con **43 pruebas unitarias (43/43 pasadas con 0 fallos y 0 errores)**, divididas en cinco grandes bloques funcionales:
+Actualmente la suite cuenta con **51 pruebas unitarias (51/51 pasadas con 0 fallos y 0 errores)**, divididas en cinco grandes bloques funcionales:
 
 ### Bloque A: Lógica Contable, Modelos y Validaciones Base (Pruebas 1 – 15)
 
@@ -103,7 +103,7 @@ Actualmente la suite cuenta con **43 pruebas unitarias (43/43 pasadas con 0 fall
 
 <br>
 
-### Bloque E: Citas, Presupuestos, Cancelación y Nuevas Historias (Pruebas 34 – 43)
+### Bloque E: Citas, Presupuestos, Cancelación, Nuevas Historias y Seguridad BCrypt (Pruebas 34 – 51)
 
 | Nº | Clase y Método Probado | Objetivo y Regla de Negocio Verificada | Aserciones Principales |
 |:---:|---|---|---|
@@ -116,7 +116,14 @@ Actualmente la suite cuenta con **43 pruebas unitarias (43/43 pasadas con 0 fall
 | **40** | `ReparacionService`<br>`Registro cronológico` | **Cola cronológica de espera (HU #8):** Lista únicamente los vehículos en estado `PENDIENTE` ordenados del más antiguo al más reciente, excluyendo `EN_PROCESO`, y calcula la estancia en días y horas. | `assertEquals(2, cola.size())`<br>`assertEquals(11L, primero.getId())`<br>`assertTrue(estancia.contains("días"))` |
 | **41** | `ReparacionService`<br>`iniciarTemporizador()`<br>`pausarTemporizador()` | **Temporizador de mano de obra (HU #19):** Verifica el ciclo `EN_MARCHA`, `PAUSADO` y `DETENIDO`, el cálculo de horas acumuladas y el bloqueo si el mecánico ya tiene otro cronómetro activo. | `assertEquals("EN_MARCHA", estado)`<br>`assertThrows(IllegalStateException.class)`<br>`assertEquals(0.50, horas, 0.02)` |
 | **42** | `ReparacionService`<br>`Supervisión de tiempos` | **Seguridad RBAC y supervisión (HU #20):** Bloquea el acceso a `MECANICO` y `CLIENTE`, calcula el tiempo total (`2 h 30 min`) y el desglose por vehículo para `ADMIN`, e indica cuando no hay registros. | `assertThrows(SecurityException.class)`<br>`assertEquals("2 h 30 min", total)`<br>`assertTrue(sinRegistros)` |
-| **43** | `ReparacionService`<br>`Historial para mecánico` | **Historial técnico en solo lectura (HU #21):** Devuelve solo las reparaciones concluidas ordenadas de más reciente a más antigua y bloquea modificar horas o incidencias pasadas. | `assertEquals(2, historial.size())`<br>`assertEquals(2L, reciente.getId())`<br>`assertThrows(IllegalArgumentException.class)` |
+| **43** | `ReparacionService`<br>`Historial para mecánico` | **Historial técnico en solo lectura (HU #21):** Devuelve solo las reparaciones concluidas ordenadas de más reciente a más antigua y bloquea modificar horas o incidencias pasadas. | `assertEquals(2, historial.size())`<br>`assertEquals(2L, reciente.getId())`<br>`assertThrows(IllegalArgumentException.class)` || **44** | `PasswordSecurityService`<br>`hashear()` / `coincide()` | **Hash BCrypt con salt único (HU #64):** Verifica que la contraseña nunca se guarda en texto plano, usa formato BCrypt (`$2a$/$2b$/$2y$`), genera hashes distintos para claves iguales y valida correctamente. | `assertNotEquals("Segura2026", hash1)`<br>`assertNotEquals(hash1, hash2)`<br>`assertTrue(coincide(...))` |
+| **45** | `PasswordSecurityService`<br>`validarFortaleza()` | **Política mínima de contraseñas (HU #64):** Rechaza claves vacías, menores de 8 caracteres, solo letras o solo números, y acepta claves válidas con letras y números. | `assertThrows(IllegalArgumentException.class)`<br>`assertTrue(msg.contains("8 caracteres"))`<br>`assertDoesNotThrow(...)` |
+| **46** | `UsuarioService`<br>`crearUsuario()` / `login()` | **Alta y login seguro de empleados (HU #64):** Rechaza claves débiles al crear usuario, guarda hash BCrypt (`$2...`) y autentica comparando frente al hash. | `assertThrows(IllegalArgumentException.class)`<br>`assertTrue(pwd.startsWith("$2"))`<br>`assertEquals("MECANICO", ok.getRol())` |
+| **47** | `ClienteService`<br>`registrarCliente()` / `loginCliente()` | **Registro y login seguro de clientes (HU #64):** Exige política mínima al registrarse, persiste hash BCrypt y valida login por correo o teléfono contra el hash. | `assertThrows(IllegalArgumentException.class)`<br>`assertTrue(pwd.startsWith("$2"))`<br>`assertNotNull(loginCliente(...))` |
+| **48** | `RecuperacionPasswordService`<br>`restablecerPassword()` | **Restablecimiento seguro de contraseña (HU #64):** Exige al menos 8 caracteres con letras y números tras validar el código de 6 dígitos y guarda el nuevo hash BCrypt. | `assertThrows(IllegalArgumentException.class)`<br>`assertTrue(estaHasheada(pwd))`<br>`assertTrue(coincide("NuevaClave2026", pwd))` |
+| **49** | `ReparacionService`<br>`responderPresupuestoCliente()` | **Confirmación de presupuesto contra hash (HU #64):** Verifica que aceptar/rechazar un presupuesto formal con contraseña valida frente al hash BCrypt y rechaza claves erróneas con `SecurityException`. | `assertThrows(SecurityException.class)`<br>`assertEquals("ACEPTADO", estado)` |
+| **50** | `DatosPrueba` y `UsuarioService`<br>`migrarPasswordsTextoPlano()` | **Migración sin pérdida de acceso (HU #64):** Migra cuentas heredadas (`admin123`, `juan123`) a hash BCrypt sin romper su login ni tocar cuentas sin clave o ya hasheadas, y re-hashea en login si quedara alguna. | `assertEquals(2, migradas)`<br>`assertTrue(coincide("juan123", pwd))`<br>`verify(usuarioRepo, times(1)).save(...)` |
+| **51** | `Usuario` y `Cliente`<br>Serialización JSON (`@JsonIgnore`) | **Privacidad en respuestas API (HU #64):** Comprueba con `ObjectMapper` que el JSON devuelto por la API nunca incluye ni contraseñas en texto plano ni hashes BCrypt. | `assertFalse(json.contains("password"))`<br>`assertFalse(json.contains(hash))`<br>`assertFalse(json.contains("Segura2026"))` |
 
 <br>
 
@@ -128,7 +135,7 @@ Actualmente la suite cuenta con **43 pruebas unitarias (43/43 pasadas con 0 fall
 1. En el árbol lateral del proyecto, desplegar la ruta: `backend > src > test > java > com.taller`.
 2. Hacer clic derecho sobre el archivo **`PruebasUnitariasTest.java`**.
 3. Seleccionar **Run 'PruebasUnitariasTest'** (o pulsar `Mayús + F10`).
-4. En el panel inferior aparecerán las **43 pruebas en verde** (100% pasadas).
+4. En el panel inferior aparecerán las **51 pruebas en verde** (100% pasadas).
 
 ### Opción B: Por consola con Maven
 Situándose en la carpeta `backend/`, ejecutar el siguiente comando en PowerShell:
@@ -143,11 +150,11 @@ Resultado de la ejecución:
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
 [INFO] Running com.taller.PruebasUnitariasTest
-[INFO] Tests run: 43, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.835 s -- in com.taller.PruebasUnitariasTest
+[INFO] [INFO] Tests run: 51, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.603 s -- in com.taller.PruebasUnitariasTest
 [INFO] 
 [INFO] Results:
 [INFO] 
-[INFO] Tests run: 43, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 51, Failures: 0, Errors: 0, Skipped: 0
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESS
 [INFO] ------------------------------------------------------------------------
@@ -160,7 +167,7 @@ Resultado de la ejecución:
 ## 4. Código Fuente Completo (`PruebasUnitariasTest.java`)
 
 <details>
-<summary><strong>📂 Haz clic aquí para desplegar el código fuente completo de las 43 pruebas unitarias (JUnit 5 + Mockito)</strong></summary>
+<summary><strong>📂 Haz clic aquí para desplegar el código fuente completo de las 51 pruebas unitarias (JUnit 5 + Mockito)</strong></summary>
 
 ```java
 package com.taller;
@@ -1571,6 +1578,314 @@ public class PruebasUnitariasTest {
                 service.actualizarHorasTrabajo(1L, 5.0)
         );
         assertTrue(exHoras.getMessage().contains("ENTREGADA"));
+    }
+
+    // =========================================================================
+    //  HU #64 — SEGURIDAD EN CONTRASEÑAS (BCrypt + política mínima) — PRUEBAS 44 – 51
+    //  Escritas siguiendo TDD (Red → Green → Refactor) antes de la implementación.
+    // =========================================================================
+
+    /**
+     * PRUEBA 44 (PasswordSecurityService - Hash BCrypt irreversible con salt):
+     * Verifica que la contraseña nunca se guarda en texto plano, que el hash tiene formato BCrypt,
+     * que la verificación funciona y que dos contraseñas iguales producen hashes distintos (salt único).
+     */
+    @Test
+    @DisplayName("Prueba 44 (HU #64): Hash BCrypt irreversible con salt único y verificación segura")
+    void test44_HashBCryptConSaltUnicoYVerificacion() {
+        PasswordSecurityService seguridad = new PasswordSecurityService();
+
+        String hash1 = seguridad.hashear("Segura2026");
+        String hash2 = seguridad.hashear("Segura2026");
+
+        assertNotEquals("Segura2026", hash1, "La contraseña nunca debe almacenarse en texto plano");
+        assertTrue(seguridad.estaHasheada(hash1), "El valor almacenado debe tener formato BCrypt ($2a$/$2b$/$2y$)");
+        assertNotEquals(hash1, hash2, "Dos contraseñas iguales deben generar hashes distintos gracias al salt");
+        assertTrue(seguridad.coincide("Segura2026", hash1));
+        assertTrue(seguridad.coincide("Segura2026", hash2));
+        assertFalse(seguridad.coincide("Incorrecta99", hash1));
+        assertFalse(seguridad.coincide(null, hash1));
+        assertFalse(seguridad.coincide("Segura2026", null));
+    }
+
+    /**
+     * PRUEBA 45 (PasswordSecurityService - Política mínima de fortaleza):
+     * Verifica que se rechazan contraseñas vacías, de menos de 8 caracteres, sin números o sin letras,
+     * y que se acepta una contraseña que cumple la política.
+     */
+    @Test
+    @DisplayName("Prueba 45 (HU #64): Política mínima de contraseña (8 caracteres, letras y números)")
+    void test45_PoliticaMinimaFortalezaContrasena() {
+        PasswordSecurityService seguridad = new PasswordSecurityService();
+
+        assertThrows(IllegalArgumentException.class, () -> seguridad.validarFortaleza(null));
+        assertThrows(IllegalArgumentException.class, () -> seguridad.validarFortaleza("   "));
+        IllegalArgumentException corta = assertThrows(IllegalArgumentException.class,
+                () -> seguridad.validarFortaleza("abc12"));
+        assertTrue(corta.getMessage().contains("8 caracteres"));
+        assertThrows(IllegalArgumentException.class, () -> seguridad.validarFortaleza("soloLetras"));
+        assertThrows(IllegalArgumentException.class, () -> seguridad.validarFortaleza("12345678"));
+
+        assertDoesNotThrow(() -> seguridad.validarFortaleza("Segura2026"));
+    }
+
+    /**
+     * PRUEBA 46 (UsuarioService - Alta de empleado con hash y login contra el hash):
+     * Verifica que al crear un empleado la contraseña se persiste como hash BCrypt, que se rechazan
+     * contraseñas débiles y que el login valida correctamente contra el hash almacenado.
+     */
+    @Test
+    @DisplayName("Prueba 46 (HU #64): Alta de empleado guarda hash BCrypt y login valida contra el hash")
+    void test46_CrearEmpleadoGuardaHashYLoginContraHash() {
+        UsuarioRepository usuarioRepository = mock(UsuarioRepository.class);
+        UsuarioService usuarioService = new UsuarioService();
+        ReflectionTestUtils.setField(usuarioService, "usuarioRepository", usuarioRepository);
+        ReflectionTestUtils.setField(usuarioService, "passwordSecurityService", new PasswordSecurityService());
+
+        when(usuarioRepository.existsByEmail(anyString())).thenReturn(false);
+        when(usuarioRepository.save(any(Usuario.class))).thenAnswer(inv -> inv.getArgument(0));
+
+        // Contraseña débil -> rechazada
+        com.taller.dtos.UsuarioRequestDTO debil = new com.taller.dtos.UsuarioRequestDTO();
+        debil.setNombre("Nuevo Mecánico");
+        debil.setEmail("nuevo@taller.com");
+        debil.setPassword("1234");
+        debil.setTelefono("600999999");
+        debil.setRol("MECANICO");
+        assertThrows(IllegalArgumentException.class, () -> usuarioService.crearUsuario(debil));
+        verify(usuarioRepository, never()).save(any(Usuario.class));
+
+        // Contraseña robusta -> guardada como hash
+        com.taller.dtos.UsuarioRequestDTO dto = new com.taller.dtos.UsuarioRequestDTO();
+        dto.setNombre("Nuevo Mecánico");
+        dto.setEmail("nuevo@taller.com");
+        dto.setPassword("Taller2026");
+        dto.setTelefono("600999999");
+        dto.setRol("MECANICO");
+        usuarioService.crearUsuario(dto);
+
+        org.mockito.ArgumentCaptor<Usuario> captor = org.mockito.ArgumentCaptor.forClass(Usuario.class);
+        verify(usuarioRepository, times(1)).save(captor.capture());
+        Usuario guardado = captor.getValue();
+        assertNotEquals("Taller2026", guardado.getPassword(), "La contraseña no puede guardarse en texto plano");
+        assertTrue(guardado.getPassword().startsWith("$2"), "Debe almacenarse como hash BCrypt");
+
+        // Login contra el hash almacenado
+        when(usuarioRepository.findByEmail("nuevo@taller.com")).thenReturn(Optional.of(guardado));
+        UsuarioResponseDTO ok = usuarioService.login("nuevo@taller.com", "Taller2026");
+        assertEquals("MECANICO", ok.getRol());
+        IllegalArgumentException ex = assertThrows(IllegalArgumentException.class,
+                () -> usuarioService.login("nuevo@taller.com", "Otra2026"));
+        assertEquals("Contraseña incorrecta.", ex.getMessage());
+    }
+
+    /**
+     * PRUEBA 47 (ClienteService - Registro de cliente con hash y login por email/teléfono):
+     * Verifica que el registro de un cliente guarda la contraseña hasheada, rechaza contraseñas débiles
+     * y permite iniciar sesión por correo o teléfono comparando contra el hash.
+     */
+    @Test
+    @DisplayName("Prueba 47 (HU #64): Registro de cliente guarda hash BCrypt y login por email/teléfono")
+    void test47_RegistroClienteGuardaHashYLogin() {
+        ClienteRepository clienteRepo = mock(ClienteRepository.class);
+        ReparacionRepository reparacionRepo = mock(ReparacionRepository.class);
+        ClienteService clienteService = new ClienteService();
+        ReflectionTestUtils.setField(clienteService, "clienteRepository", clienteRepo);
+        ReflectionTestUtils.setField(clienteService, "reparacionRepository", reparacionRepo);
+        ReflectionTestUtils.setField(clienteService, "reparacionService", mock(ReparacionService.class));
+        ReflectionTestUtils.setField(clienteService, "passwordSecurityService", new PasswordSecurityService());
+
+        when(clienteRepo.findByEmail("lucia@email.com")).thenReturn(Optional.empty());
+        when(clienteRepo.findByTelefono("677000111")).thenReturn(Optional.empty());
+        when(clienteRepo.save(any(Cliente.class))).thenAnswer(inv -> {
+            Cliente c = inv.getArgument(0);
+            if (c.getId() == null) c.setId(99L);
+            return c;
+        });
+
+        // Contraseña débil -> rechazada
+        IllegalArgumentException exDebil = assertThrows(IllegalArgumentException.class, () ->
+                clienteService.registrarCliente("Lucía Gómez", "677000111", "lucia@email.com", "lucia")
+        );
+        assertTrue(exDebil.getMessage().contains("8 caracteres"));
+
+        clienteService.registrarCliente("Lucía Gómez", "677000111", "lucia@email.com", "Lucia2026");
+
+        org.mockito.ArgumentCaptor<Cliente> captor = org.mockito.ArgumentCaptor.forClass(Cliente.class);
+        verify(clienteRepo, atLeastOnce()).save(captor.capture());
+        Cliente guardado = captor.getValue();
+        assertNotEquals("Lucia2026", guardado.getPassword());
+        assertTrue(guardado.getPassword().startsWith("$2"));
+
+        when(clienteRepo.findByEmail("lucia@email.com")).thenReturn(Optional.of(guardado));
+        when(clienteRepo.findByTelefono("677000111")).thenReturn(Optional.of(guardado));
+        assertNotNull(clienteService.loginCliente("lucia@email.com", "Lucia2026"));
+        assertNotNull(clienteService.loginCliente("677000111", "Lucia2026"));
+        IllegalArgumentException exMal = assertThrows(IllegalArgumentException.class,
+                () -> clienteService.loginCliente("lucia@email.com", "Erronea2026"));
+        assertEquals("Contraseña incorrecta.", exMal.getMessage());
+    }
+
+    /**
+     * PRUEBA 48 (RecuperacionPasswordService - Restablecimiento con política y hash):
+     * Verifica que la nueva contraseña del flujo de recuperación con código de 6 dígitos
+     * debe cumplir la política mínima y se persiste hasheada con BCrypt.
+     */
+    @Test
+    @DisplayName("Prueba 48 (HU #64): Restablecer contraseña exige política mínima y guarda hash BCrypt")
+    @SuppressWarnings("unchecked")
+    void test48_RestablecerPasswordConPoliticaYHash() {
+        ClienteRepository clienteRepo = mock(ClienteRepository.class);
+        RecuperacionPasswordService recuperacion = new RecuperacionPasswordService();
+        ReflectionTestUtils.setField(recuperacion, "clienteRepository", clienteRepo);
+        ReflectionTestUtils.setField(recuperacion, "passwordSecurityService", new PasswordSecurityService());
+
+        PasswordSecurityService seguridad = new PasswordSecurityService();
+        Cliente cliente = new Cliente("Juan Pérez", "611111111", "juan@email.com", seguridad.hashear("juan123"));
+        when(clienteRepo.findByEmail("juan@email.com")).thenReturn(Optional.of(cliente));
+
+        recuperacion.solicitarCodigo("juan@email.com");
+        Map<String, Object> pendientes = (Map<String, Object>) ReflectionTestUtils.getField(recuperacion, "codigosPendientes");
+        String codigo = (String) ReflectionTestUtils.invokeMethod(pendientes.get("juan@email.com"), "getCodigo");
+
+        // Contraseña débil (antes bastaban 4 caracteres) -> rechazada
+        assertThrows(IllegalArgumentException.class, () ->
+                recuperacion.restablecerPassword("juan@email.com", codigo, "abcd", "abcd")
+        );
+
+        recuperacion.restablecerPassword("juan@email.com", codigo, "NuevaClave2026", "NuevaClave2026");
+
+        assertNotEquals("NuevaClave2026", cliente.getPassword());
+        assertTrue(seguridad.estaHasheada(cliente.getPassword()));
+        assertTrue(seguridad.coincide("NuevaClave2026", cliente.getPassword()));
+        verify(clienteRepo, times(1)).save(cliente);
+    }
+
+    /**
+     * PRUEBA 49 (ReparacionService - Confirmación de presupuesto validando contra el hash):
+     * Verifica que la aceptación/rechazo de un presupuesto por el cliente valida la contraseña
+     * contra el hash BCrypt almacenado, rechazando contraseñas incorrectas.
+     */
+    @Test
+    @DisplayName("Prueba 49 (HU #64): Confirmar presupuesto con contraseña valida contra el hash BCrypt")
+    void test49_ConfirmarPresupuestoValidaContraHash() {
+        ReparacionRepository reparacionRepo = mock(ReparacionRepository.class);
+        PresupuestoReparacionRepository presupuestoRepo = mock(PresupuestoReparacionRepository.class);
+        ClienteRepository clienteRepo = mock(ClienteRepository.class);
+        IncidenciaReparacionRepository incidenciaRepo = mock(IncidenciaReparacionRepository.class);
+
+        ReparacionService service = new ReparacionService();
+        ReflectionTestUtils.setField(service, "reparacionRepository", reparacionRepo);
+        ReflectionTestUtils.setField(service, "presupuestoRepository", presupuestoRepo);
+        ReflectionTestUtils.setField(service, "clienteRepository", clienteRepo);
+        ReflectionTestUtils.setField(service, "incidenciaRepository", incidenciaRepo);
+        ReflectionTestUtils.setField(service, "eventPublisher", mock(ApplicationEventPublisher.class));
+        ReflectionTestUtils.setField(service, "passwordSecurityService", new PasswordSecurityService());
+
+        PasswordSecurityService seguridad = new PasswordSecurityService();
+        Cliente cliente = new Cliente("Juan Pérez", "611111111", "juan@email.com", seguridad.hashear("Juan2026"));
+        Vehiculo vehiculo = new Vehiculo("1234ABC", "Toyota", "Corolla", 2019, cliente);
+        Usuario recep = new Usuario("Laura", "laura@taller.com", "x", "600", Rol.RECEPCIONISTA);
+        Reparacion reparacion = new Reparacion(vehiculo, recep, "Ruido motor", 200.0, 3);
+        reparacion.setId(30L);
+
+        PresupuestoReparacion presupuesto = new PresupuestoReparacion(
+                "PRES-2026-030", reparacion, "Distribución", LocalDate.now().plusDays(10), 15.0, 21.0
+        );
+        presupuesto.getLineas().add(new LineaPresupuesto(presupuesto, "PIEZA", "Kit correa", 1.0, 120.0, null));
+        presupuesto.recalcularTotales();
+
+        when(reparacionRepo.findById(30L)).thenReturn(Optional.of(reparacion));
+        when(presupuestoRepo.findByReparacionId(30L)).thenReturn(Optional.of(presupuesto));
+        when(clienteRepo.findAll()).thenReturn(List.of(cliente));
+
+        // Contraseña incorrecta -> bloqueado, presupuesto sin cambios
+        assertThrows(SecurityException.class, () ->
+                service.responderPresupuestoCliente(30L, "ACEPTAR", "Juan2025", null)
+        );
+        assertEquals("PENDIENTE_ACEPTACION", presupuesto.getEstado());
+
+        // Contraseña correcta comparada contra el hash -> ACEPTADO
+        Map<String, Object> res = service.responderPresupuestoCliente(30L, "ACEPTAR", "Juan2026", null);
+        assertEquals("ACEPTADO", res.get("estado"));
+    }
+
+    /**
+     * PRUEBA 50 (Migración de contraseñas heredadas en texto plano):
+     * Verifica que las cuentas antiguas (p. ej. juan123 / admin123) se migran a hash BCrypt al arrancar
+     * sin dejar de ser válidas, y que un login con contraseña heredada la re-hashea de forma transparente.
+     */
+    @Test
+    @DisplayName("Prueba 50 (HU #64): Migración de contraseñas heredadas a BCrypt sin perder el acceso")
+    void test50_MigracionPasswordsHeredadasSinPerderAcceso() {
+        UsuarioRepository usuarioRepo = mock(UsuarioRepository.class);
+        ClienteRepository clienteRepo = mock(ClienteRepository.class);
+        PasswordSecurityService seguridad = new PasswordSecurityService();
+
+        Usuario admin = new Usuario("Antonio", "admin@taller.com", "admin123", "600000001", Rol.ADMIN);
+        Cliente juan = new Cliente("Juan Pérez", "611111111", "juan@email.com", "juan123");
+        Cliente sinCuenta = new Cliente("María", "622222222");
+        Cliente yaHasheado = new Cliente("Carlos", "633333333", "carlos@email.com", seguridad.hashear("carlos123"));
+        String hashPrevioCarlos = yaHasheado.getPassword();
+
+        when(usuarioRepo.findAll()).thenReturn(List.of(admin));
+        when(clienteRepo.findAll()).thenReturn(List.of(juan, sinCuenta, yaHasheado));
+
+        com.taller.config.DatosPrueba datos = new com.taller.config.DatosPrueba();
+        ReflectionTestUtils.setField(datos, "usuarioRepository", usuarioRepo);
+        ReflectionTestUtils.setField(datos, "clienteRepository", clienteRepo);
+        ReflectionTestUtils.setField(datos, "passwordSecurityService", seguridad);
+
+        int migradas = datos.migrarPasswordsTextoPlano();
+
+        assertEquals(2, migradas, "Solo deben migrarse las 2 contraseñas que estaban en texto plano");
+        assertTrue(seguridad.estaHasheada(admin.getPassword()));
+        assertTrue(seguridad.estaHasheada(juan.getPassword()));
+        assertTrue(seguridad.coincide("admin123", admin.getPassword()), "admin123 debe seguir siendo válida");
+        assertTrue(seguridad.coincide("juan123", juan.getPassword()), "juan123 debe seguir siendo válida");
+        assertNull(sinCuenta.getPassword(), "Los clientes sin cuenta no deben recibir contraseña");
+        assertEquals(hashPrevioCarlos, yaHasheado.getPassword(), "Un hash existente no debe re-hashearse");
+        verify(usuarioRepo, times(1)).save(admin);
+        verify(clienteRepo, times(1)).save(juan);
+        verify(clienteRepo, never()).save(yaHasheado);
+
+        // Login transparente de una cuenta heredada aún en texto plano: entra y queda re-hasheada
+        UsuarioRepository repoLogin = mock(UsuarioRepository.class);
+        UsuarioService usuarioService = new UsuarioService();
+        ReflectionTestUtils.setField(usuarioService, "usuarioRepository", repoLogin);
+        ReflectionTestUtils.setField(usuarioService, "passwordSecurityService", seguridad);
+        Usuario pedro = new Usuario("Pedro", "pedro@taller.com", "pedro123", "600000003", Rol.MECANICO);
+        when(repoLogin.findByEmail("pedro@taller.com")).thenReturn(Optional.of(pedro));
+
+        assertNotNull(usuarioService.login("pedro@taller.com", "pedro123"));
+        assertTrue(seguridad.estaHasheada(pedro.getPassword()), "Tras el login la contraseña heredada queda hasheada");
+        verify(repoLogin, times(1)).save(pedro);
+    }
+
+    /**
+     * PRUEBA 51 (Privacidad en la API - JSON sin contraseñas ni hashes):
+     * Verifica que al serializar a JSON las entidades Usuario y Cliente (respuestas de la API),
+     * nunca se incluye la contraseña en texto plano ni su hash almacenado.
+     */
+    @Test
+    @DisplayName("Prueba 51 (HU #64): Las respuestas JSON nunca exponen contraseñas ni hashes")
+    void test51_JsonNoExponePasswordNiHash() throws Exception {
+        PasswordSecurityService seguridad = new PasswordSecurityService();
+        String hash = seguridad.hashear("Segura2026");
+
+        Usuario usuario = new Usuario("Antonio", "admin@taller.com", hash, "600000001", Rol.ADMIN);
+        Cliente cliente = new Cliente("Juan Pérez", "611111111", "juan@email.com", hash);
+
+        com.fasterxml.jackson.databind.ObjectMapper mapper = new com.fasterxml.jackson.databind.ObjectMapper();
+        mapper.findAndRegisterModules();
+        String jsonUsuario = mapper.writeValueAsString(usuario);
+        String jsonCliente = mapper.writeValueAsString(cliente);
+
+        assertFalse(jsonUsuario.contains("password"), "El JSON del empleado no debe incluir el campo password");
+        assertFalse(jsonUsuario.contains(hash), "El JSON del empleado no debe incluir el hash");
+        assertFalse(jsonCliente.contains("password"), "El JSON del cliente no debe incluir el campo password");
+        assertFalse(jsonCliente.contains(hash), "El JSON del cliente no debe incluir el hash");
+        assertFalse(jsonCliente.contains("Segura2026"));
     }
 }
 ```
