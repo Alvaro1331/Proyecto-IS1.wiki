@@ -15,44 +15,51 @@ Marta Barbero Fuentes · Nicolás Rodríguez Torrevejano · Marcos Arévalo Garr
 
 A lo largo de los distintos sprints hemos ido documentando la planificación (*Sprint Planning*), el seguimiento del trabajo, las revisiones (*Sprint Review*) y las retrospectivas (*Sprint Retrospective*) aplicando la metodología Scrum:
 
-* #### [Sprint 1](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Sprint-1) — Toma de contacto, definición inicial de historias de usuario y arranque de la arquitectura base.
-* #### [Sprint 2](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Sprint-2) — Desarrollo del núcleo del taller (clientes, vehículos, reparaciones, almacén y vistas principales por rol).
-* #### [Sprint 3](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Sprint-3) — Migración a base de datos persistente MySQL (`tallerdb`), presupuestos desglosados, facturación, citas previas e incidencias con fotos.
-* #### [Sprint 4](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Sprint-4) — Aplicación de TDD con la suite de pruebas unitarias y de seguridad, notificaciones por correo, rediseño de interfaz (modo claro/oscuro), revisión INVEST/riesgos y despliegue en Azure.
-* #### [Sprint 5](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Sprint-5) — Cierre de historias pendientes del backlog (`HU #7`, `#8`, `#19`, `#20` y `#21`), ampliación de la suite a 43 pruebas unitarias y consolidación documental para las RRTTFF.
+## 2. Índice Rápido de Historias de Usuario
 
+| ID | Título | Rol Principal | Prioridad | Tamaño | Estado | Issue |
+| :---: | :--- | :--- | :---: | :---: | :---: | :---: |
+| **HU #2** | Vista del cliente | Cliente | **ALTA** | GRANDE | **Done** | [#2](https://github.com/Alvaro1331/Proyecto-IS1/issues/2) |
+| **HU #3** | Notificaciones a clientes | Cliente | **MEDIA** | MEDIA | **Done** | [#3](https://github.com/Alvaro1331/Proyecto-IS1/issues/3) |
+| **HU #4** | Inicio de sesión de clientes | Cliente | **ALTA** | GRANDE | **Done** | [#4](https://github.com/Alvaro1331/Proyecto-IS1/issues/4) |
+| **HU #5** | Registro de vehículos | Recepcionista | **ALTA** | MEDIA | **Done** | [#5](https://github.com/Alvaro1331/Proyecto-IS1/issues/5) |
+| **HU #6** | Informe de los vehículos | Recepcionista | **ALTA** | PEQUEÑO | **Done** | [#6](https://github.com/Alvaro1331/Proyecto-IS1/issues/6) |
+| **HU #7** | Ordenación de prioridad de vehículos según categorías | Administrador | **BAJA** | PEQUEÑO | **Done** | [#7](https://github.com/Alvaro1331/Proyecto-IS1/issues/7) |
+| **HU #8** | Registro cronológico | Mecánico Jefe | **MEDIA** | PEQUEÑO | **Done** | [#8](https://github.com/Alvaro1331/Proyecto-IS1/issues/8) |
+| **HU #9** | Informar cuando se termina una fase de reparación | Mecánico | **MEDIA** | PEQUEÑO | **Done** | [#9](https://github.com/Alvaro1331/Proyecto-IS1/issues/9) |
+| **HU #10** | Orden según estado de reparación | Mecánico Jefe | **MEDIA** | PEQUEÑO | **Done** | [#10](https://github.com/Alvaro1331/Proyecto-IS1/issues/10) |
+| **HU #12** | Visualizar gasto de piezas diario | Mecánico Jefe | **MEDIA** | PEQUEÑO | **Done** | [#12](https://github.com/Alvaro1331/Proyecto-IS1/issues/12) |
+| **HU #13** | Registro de clientes | Recepcionista | **ALTA** | MEDIA | **Done** | [#13](https://github.com/Alvaro1331/Proyecto-IS1/issues/13) |
+| **HU #14** | Actualizaciones en tiempo real *(Épica)* | Sistema (Épica) | **ALTA** | GRANDE | **Done** | [#14](https://github.com/Alvaro1331/Proyecto-IS1/issues/14) |
+| **HU #15** | Acceder a datos de clientes | Recepcionista | **MEDIA** | MEDIA | **Done** | [#15](https://github.com/Alvaro1331/Proyecto-IS1/issues/15) |
+| **HU #16** | Elaboración de presupuestos | Administrador | **MEDIA** | MEDIA | **Done** | [#16](https://github.com/Alvaro1331/Proyecto-IS1/issues/16) |
+| **HU #17** | Aceptar o rechazar presupuestos | Cliente | **BAJA** | PEQUEÑO | **Done** | [#17](https://github.com/Alvaro1331/Proyecto-IS1/issues/17) |
+| **HU #18** | Añadir pruebas gráficas | Mecánico | **BAJA** | MEDIA | **Done** | [#18](https://github.com/Alvaro1331/Proyecto-IS1/issues/18) |
+| **HU #19** | Tiempo invertido en mano de obra | Mecánico | **MEDIA** | MEDIA | **Done** | [#19](https://github.com/Alvaro1331/Proyecto-IS1/issues/19) |
+| **HU #20** | Supervisión del trabajo de los mecánicos | Administrador | **MEDIA** | MEDIA | **Done** | [#20](https://github.com/Alvaro1331/Proyecto-IS1/issues/20) |
+| **HU #21** | Historial de reparaciones para mecánicos | Mecánico | **MEDIA** | MEDIA | **Done** | [#21](https://github.com/Alvaro1331/Proyecto-IS1/issues/21) |
+| **HU #22** | Historial de reparaciones para clientes | Cliente | **MEDIA** | MEDIA | **Done** | [#22](https://github.com/Alvaro1331/Proyecto-IS1/issues/22) |
+| **HU #23** | Solicitudes de cita | Cliente | **MEDIA** | MEDIA | **Done** | [#23](https://github.com/Alvaro1331/Proyecto-IS1/issues/23) |
+| **HU #24** | Calendario organizado | Recepcionista | **MEDIA** | MEDIA | **Done** | [#24](https://github.com/Alvaro1331/Proyecto-IS1/issues/24) |
+| **HU #25** | Generar facturas | Recepcionista | **BAJA** | MEDIA | **Done** | [#25](https://github.com/Alvaro1331/Proyecto-IS1/issues/25) |
+| **HU #26** | Terminar y archivar | Recepcionista | **MEDIA** | PEQUEÑO | **Done** | [#26](https://github.com/Alvaro1331/Proyecto-IS1/issues/26) |
+| **HU #27** | Alertas por stock bajo | Administrador | **BAJA** | PEQUEÑO | **Done** | [#27](https://github.com/Alvaro1331/Proyecto-IS1/issues/27) |
+| **HU #29** | Registro de datos y actividad | Personal del Taller | **ALTA** | GRANDE | **Done** | [#29](https://github.com/Alvaro1331/Proyecto-IS1/issues/29) |
+| **HU #30** | Muestra de datos y actividad | Cliente | **ALTA** | GRANDE | **Done** | [#30](https://github.com/Alvaro1331/Proyecto-IS1/issues/30) |
+| **HU #32** | Registro de piezas | Mecánico / Admin | **MEDIA** | MEDIA | **Done** | [#32](https://github.com/Alvaro1331/Proyecto-IS1/issues/32) |
+| **HU #34** | Informar de piezas utilizadas | Mecánico | **MEDIA** | MEDIA | **Done** | [#34](https://github.com/Alvaro1331/Proyecto-IS1/issues/34) |
+| **HU #35** | Asignación de mecánicos | Administrador | **MEDIA** | PEQUEÑO | **Done** | [#35](https://github.com/Alvaro1331/Proyecto-IS1/issues/35) |
+| **HU #36** | Log-In | Todos los Roles | **ALTA** | GRANDE | **Done** | [#36](https://github.com/Alvaro1331/Proyecto-IS1/issues/36) |
+| **HU #58** | Recepción de un vehículo con cita previa y apertura automática de orden de reparación | Recepcionista | **MEDIA** | PEQUEÑO | **Sin iniciar** | [#58](https://github.com/Alvaro1331/Proyecto-IS1/issues/58) |
+| **HU #59** | Edición de datos, cambio de rol y baja de empleados del taller | Administrador | **MEDIA** | PEQUEÑO | **Sin iniciar** | [#59](https://github.com/Alvaro1331/Proyecto-IS1/issues/59) |
+| **HU #60** | Edición de datos comerciales y baja de materiales en el inventario del almacén | Administrador | **MEDIA** | PEQUEÑO | **Sin iniciar** | [#60](https://github.com/Alvaro1331/Proyecto-IS1/issues/60) |
+| **HU #61** | Edición de datos y baja de fichas de clientes y vehículos registrados | Recepcionista | **MEDIA** | MEDIA | **Sin iniciar** | [#61](https://github.com/Alvaro1331/Proyecto-IS1/issues/61) |
+| **HU #62** | Cancelación de reparación tras rechazo de presupuesto y retirada del vehículo | Cliente / Recepción | **ALTA** | MEDIA | **Done** | [#62](https://github.com/Alvaro1331/Proyecto-IS1/issues/62) |
+| **HU #63** | Gestión presencial o telefónica de presupuestos para clientes sin cuenta | Recepción / Admin | **ALTA** | PEQUEÑO | **Done** | [#63](https://github.com/Alvaro1331/Proyecto-IS1/issues/63) |
+| **HU #64** | Seguridad en contraseñas | Todos los Roles | **ALTA** | MEDIA | **Sin iniciar** | [#64](https://github.com/Alvaro1331/Proyecto-IS1/issues/64) |
+| **HU #65** | Autenticación y control de accesos en el servidor | Todos los Roles | **ALTA** | GRANDE | **Sin iniciar** | [#65](https://github.com/Alvaro1331/Proyecto-IS1/issues/65) |
+| **HU #66** | Almacenamiento permanente de fotos de incidencias en despliegue | Mecánico / Recepción / Cliente | **MEDIA** | MEDIA | **Sin iniciar** | [#66](https://github.com/Alvaro1331/Proyecto-IS1/issues/66) |
 ---
-
-## 2. Información sobre el Proyecto y Documentación para RRTTFF
-
-En esta sección se encuentran centralizados los documentos principales de ingeniería del software y aseguramiento de la calidad del proyecto:
-
-* #### [Historias de Usuario (Criterio INVEST, Criterios de Aceptación, Tamaño y Prioridad)](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Historias-de-Usuario)
-  * Catálogo completo de las **38 Historias de Usuario** del proyecto (**33 en estado `Done`** verificadas en el código y **5 en `Sin iniciar`** para evolutivos futuros).
-
-  - **[Abrir / Descargar PDF de Historias de Usuario (GitHub)](https://raw.githubusercontent.com/Alvaro1331/Proyecto-IS1/main/Historias_de_usuario/DOCUMENTO_HISTORIAS_DE_USUARIO.pdf)** 
-
-  - **[Descargar PDF desde la Wiki](https://github.com/Alvaro1331/Proyecto-IS1/wiki/DOCUMENTO_HISTORIAS_DE_USUARIO.pdf)**
-
-  - **[Ver Tablero del Proyecto `HISTORIAS DE USUARIO` en GitHub Projects](https://github.com/users/Alvaro1331/projects/2)**
-
-* #### [Plan de Gestión de Riesgos](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Plan-de-Gestión-de-Riesgos)
-  * Identificación y clasificación de **24 riesgos del proyecto**, priorización de los **13 riesgos más relevantes** aplicando Pareto 80/20 (línea de corte $\ge 10$ puntos) y fichas individuales de mitigación y contingencia.
-  
-  - **[Ver carpeta `Gestión_de_riesgos/` en el repositorio](https://github.com/Alvaro1331/Proyecto-IS1/tree/main/Gesti%C3%B3n_de_riesgos)**
-
-* #### [Pruebas Unitarias y de Seguridad (JUnit 5 + Mockito)](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Pruebas-Unitarias)
-  * Documentación metodológica (patrón AAA, aislamiento con Mocks y catálogo de aserciones) y desglose de las **43 pruebas unitarias automatizadas** (**43/43 superadas con 0 fallos**).
-  
-  - **[Abrir / Descargar PDF de Pruebas Unitarias](https://raw.githubusercontent.com/Alvaro1331/Proyecto-IS1/main/Pruebas_unitarias/DOCUMENTO_CAMBIOS_Y_PRUEBAS.pdf)** · 
-
-  - **[Ver carpeta `Pruebas_unitarias/`](https://github.com/Alvaro1331/Proyecto-IS1/tree/main/Pruebas_unitarias)**
-
-* #### [Checklist, Desarrollo y Revisiones Técnicas Formales (RRTTFF)](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Checklist)
-  * Lista de comprobación integral para las **RRTTFF** y *Definition of Done* del proyecto, estructurada en 6 bloques: Historias de Usuario (INVEST), Arquitectura y Código, Ciberseguridad y RBAC, Pruebas Unitarias (TDD / AAA), Gestión de Riesgos y Control de Versiones / Despliegue en Azure.
-
----
-
 ## 3. Funcionamiento del Software (MotorFlow)
 
 ### Descripción General y Flujo de Trabajo
