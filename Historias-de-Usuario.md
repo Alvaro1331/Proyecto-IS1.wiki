@@ -9,10 +9,10 @@ Esta es la página recopilatoria oficial con **todas las Historias de Usuario** 
 
 ## 1. Resumen del Tablero HISTORIAS DE USUARIO
 
-* **Total de Historias de Usuario:** **38** (37 Historias ejecutables + 1 Épica #14 dividida en #29 y #30).
-* **Estado actual verificado frente al código fuente:** **33 en `Done`** · **5 en `Sin iniciar`** (`#58`, `#59`, `#60`, `#61`, `#64`) · 0 en `Planning` / `In Progress` / `In review`.
-* **Distribución por Prioridad:** **12 Alta** · **21 Media** · **5 Baja**.
-* **Distribución por Tamaño:** **6 Grande (+3 días)** · **18 Media (2–3 días)** · **14 Pequeño (1 día)**.
+* **Total de Historias de Usuario:** **40** (39 Historias ejecutables + 1 Épica #14 dividida en #29 y #30).
+* **Estado actual verificado frente al código fuente:** **34 en `Done`** · **6 pendientes / `Sin iniciar`** (`#58`, `#59`, `#60`, `#61`, `#65`, `#66`) · 0 en `Planning` / `In Progress` / `In review`.
+* **Distribución por Prioridad:** **13 Alta** · **22 Media** · **5 Baja**.
+* **Distribución por Tamaño:** **7 Grande (+3 días)** · **19 Media (2–3 días)** · **14 Pequeño (1 día)**.
 ---
 
 ## 2. Índice Rápido de Historias de Usuario
@@ -56,7 +56,9 @@ Esta es la página recopilatoria oficial con **todas las Historias de Usuario** 
 | **HU #61** | Edición de datos y baja de fichas de clientes y vehículos registrados | Recepcionista | **MEDIA** | MEDIA | **Sin iniciar** | [#61](https://github.com/Alvaro1331/Proyecto-IS1/issues/61) |
 | **HU #62** | Cancelación de reparación tras rechazo de presupuesto y retirada del vehículo | Cliente / Recepción | **ALTA** | MEDIA | **Done** | [#62](https://github.com/Alvaro1331/Proyecto-IS1/issues/62) |
 | **HU #63** | Gestión presencial o telefónica de presupuestos para clientes sin cuenta | Recepción / Admin | **ALTA** | PEQUEÑO | **Done** | [#63](https://github.com/Alvaro1331/Proyecto-IS1/issues/63) |
-| **HU #64** | Seguridad en contraseñas | Todos los Roles | **ALTA** | MEDIA | **Sin iniciar** | [#64](https://github.com/Alvaro1331/Proyecto-IS1/issues/64) |
+| **HU #64** | Seguridad en contraseñas | Todos los Roles | **ALTA** | MEDIA | **Done** | [#64](https://github.com/Alvaro1331/Proyecto-IS1/issues/64) |
+| **HU #65** | Autenticación y control de accesos en el servidor | Todos los Roles | **ALTA** | GRANDE | **Sin iniciar** | [#65](https://github.com/Alvaro1331/Proyecto-IS1/issues/65) |
+| **HU #66** | Almacenamiento permanente de fotos de incidencias en despliegue | Mecánico / Recepción | **MEDIA** | MEDIA | **Sin iniciar** | [#66](https://github.com/Alvaro1331/Proyecto-IS1/issues/66) |
 
 ---
 
@@ -963,7 +965,7 @@ Esta historia cumple íntegramente con el criterio INVEST:
 - **Tamaño (Pequeño):** Requiere un endpoint específico con validación de rol en `ReparacionService`, un modal reutilizable en `app.js` y la exposición de ambos botones en los paneles de Recepción y Administración.
 ---
 ### HU #64 — Seguridad en contraseñas
-**Estado:** `Sin iniciar` · **Prioridad:** `ALTA` · **Tamaño:** `MEDIA` · **Enlace:** [Issue #64](https://github.com/Alvaro1331/Proyecto-IS1/issues/64)
+**Estado:** `Done` · **Prioridad:** `ALTA` · **Tamaño:** `MEDIA` · **Enlace:** [Issue #64](https://github.com/Alvaro1331/Proyecto-IS1/issues/64)
 > Como usuario de la plataforma (cliente, mecánico, recepcionista o administrador), quiero que mi contraseña cumpla unos requisitos mínimos de seguridad y se almacene protegida mediante un algoritmo criptográfico irreversible (hash con salt, como BCrypt) sin exponerse nunca en texto plano, para garantizar la privacidad de mi cuenta y evitar que un acceso no autorizado a la base de datos comprometa mis credenciales.
 #### Justificación como Historia de Usuario
 Esta historia cumple íntegramente con el criterio INVEST adaptado a nuestro proyecto:
