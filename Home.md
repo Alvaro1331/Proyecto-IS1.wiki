@@ -1,4 +1,4 @@
-#¡Bienvenido a la Wiki de MotorFlow (Software de Gestión de un Taller Mecánico)!
+##¡Bienvenido a la Wiki de MotorFlow (Software de Gestión de un Taller Mecánico)!
 
 En esta wiki documentamos todo el proceso de desarrollo de **MotorFlow**, la información técnica y metodológica del proyecto (preparada para las **Revisiones Técnicas Formales — RRTTFF**) y una guía detallada sobre el funcionamiento real del software según cada rol.
 
