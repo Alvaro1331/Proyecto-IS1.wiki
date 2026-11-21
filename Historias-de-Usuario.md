@@ -1007,3 +1007,57 @@ Esta historia cumple íntegramente con el criterio INVEST con un lenguaje cercan
 
 * **Tamaño (Grande):** Abarca incorporar el filtro/interceptor de seguridad en el backend, blindar los endpoints sensibles (clientes, facturas y reparaciones/gastos) y adaptar la comunicación desde el frontend para transmitir las credenciales de sesión.
 
+
+### HU #66 — Almacenamiento permanente de fotos de incidencias en despliegue
+
+
+
+**Estado:** `Sin iniciar` · **Prioridad:** `MEDIA` · **Tamaño:** `MEDIA` · **Enlace:** [[Issue #66](https://www.google.com/search?q=https://github.com/Alvaro1331/Proyecto-IS1/issues/66)](https://www.google.com/search?q=https://github.com/Alvaro1331/Proyecto-IS1/issues/66)
+
+> Como usuario del taller (mecánico, recepcionista o cliente), quiero que las fotografías de averías e incidencias subidas a la aplicación se guarden de forma duradera y permanente (y no solo en una carpeta temporal del servidor), para que las imágenes nunca se pierdan tras actualizar la aplicación o reiniciarse el servicio en la nube en Azure App Service.
+> 
+> 
+
+#### Justificación como Historia de Usuario
+
+
+
+Esta historia de usuario cumple de forma completa y práctica con los criterios INVEST:
+
+* Independiente (I): Aísla por completo la forma de guardar y recuperar las imágenes de averías respecto a los demás flujos y procesos del taller.
+
+
+* Negociable (N): Permite acordar con el equipo la mejor estrategia de conservación (como usar un servicio de almacenamiento en la nube permanente o guardar las imágenes optimizadas en la base de datos, valorando costes y tamaño) y ajustar la configuración del servidor según convenga.
+
+
+* Valiosa (V): Evita la pérdida inadvertida de las pruebas fotográficas de averías: en plataformas como Azure App Service, cada vez que se publica una actualización o se reinicia el contenedor, las carpetas locales temporales se eliminan. Con esta historia aseguramos que las evidencias visuales sigan existiendo siempre.
+
+
+* Estimable (E): Su alcance está claramente acotado: revisar cómo se guardan y sirven actualmente las fotos en el código, cambiar el destino a un almacenamiento permanente y garantizar que las imágenes se muestren correctamente en la pantalla.
+
+
+* Pequeña (S): Se puede completar y probar en uno o dos días dentro de un Sprint sin necesidad de alterar los módulos principales del taller.
+
+
+* Testeable (T): Se comprueba de manera rápida y directa: subimos una foto de avería, forzamos un reinicio o redespliegue de la aplicación en el entorno de pruebas y verificamos que la imagen sigue intacta y visible en la ficha de la reparación.
+
+
+
+#### Criterios de Aceptación
+
+
+
+1. Si un usuario sube una fotografía asociada a una avería o incidencia en la aplicación en producción, entonces la imagen queda guardada en un almacenamiento permanente y seguro que no depende del disco temporal del contenedor.
+
+
+2. Si se produce un redespliegue, actualización o reinicio de la aplicación en Azure App Service, entonces todas las fotografías subidas anteriormente continúan estando disponibles y se muestran correctamente al abrir la consulta de la incidencia.
+
+
+3. Si se solicita una imagen que no existe o a la que el usuario no tiene permiso para acceder, entonces la aplicación responde con un aviso controlado y limpio, sin mostrar errores internos ni destapar rutas privadas del servidor.
+
+
+
+* **Prioridad (Media):** Garantiza la fiabilidad del servicio en internet: asegura que las pruebas gráficas de averías, fundamentales para la aceptación de presupuestos y la transparencia con el cliente, no desaparezcan con el mantenimiento técnico de la nube.
+
+
+* **Tamaño (Pequeño / Medio):** Requiere adaptar la configuración de almacenamiento en el backend (`WebConfig` / servicio de subidas) para dirigir las fotos al medio persistente elegido y verificar que la lectura se realice de forma fluida.
