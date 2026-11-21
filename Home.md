@@ -56,7 +56,7 @@ A lo largo de los distintos sprints hemos ido documentando la planificación (*S
 | **HU #61** | Edición de datos y baja de fichas de clientes y vehículos registrados | Recepcionista | **MEDIA** | MEDIA | **Sin iniciar** | [#61](https://github.com/Alvaro1331/Proyecto-IS1/issues/61) |
 | **HU #62** | Cancelación de reparación tras rechazo de presupuesto y retirada del vehículo | Cliente / Recepción | **ALTA** | MEDIA | **Done** | [#62](https://github.com/Alvaro1331/Proyecto-IS1/issues/62) |
 | **HU #63** | Gestión presencial o telefónica de presupuestos para clientes sin cuenta | Recepción / Admin | **ALTA** | PEQUEÑO | **Done** | [#63](https://github.com/Alvaro1331/Proyecto-IS1/issues/63) |
-| **HU #64** | Seguridad en contraseñas | Todos los Roles | **ALTA** | MEDIA | **Sin iniciar** | [#64](https://github.com/Alvaro1331/Proyecto-IS1/issues/64) |
+| **HU #64** | Seguridad en contraseñas | Todos los Roles | **ALTA** | MEDIA | **Done** | [#64](https://github.com/Alvaro1331/Proyecto-IS1/issues/64) |
 | **HU #65** | Autenticación y control de accesos en el servidor | Todos los Roles | **ALTA** | GRANDE | **Sin iniciar** | [#65](https://github.com/Alvaro1331/Proyecto-IS1/issues/65) |
 | **HU #66** | Almacenamiento permanente de fotos de incidencias en despliegue | Mecánico / Recepción / Cliente | **MEDIA** | MEDIA | **Sin iniciar** | [#66](https://github.com/Alvaro1331/Proyecto-IS1/issues/66) |
 ---
@@ -110,7 +110,7 @@ A lo largo de los distintos sprints hemos ido documentando la planificación (*S
 * **Backend:** Java 17 (LTS) con **Spring Boot 3** (Spring Web, Spring Data JPA, Jakarta Validation).
 * **Base de Datos:** **MySQL 8** (`tallerdb`) en producción/desarrollo local y **Azure Database for MySQL** en el entorno desplegado (con soporte H2 en memoria para pruebas rápidas).
 * **Frontend:** **HTML5, CSS3 y JavaScript nativo (Vanilla JS)** con soporte de tema claro y oscuro, servido estáticamente por Spring Boot e integrado mediante API REST JSON.
-* **Calidad y Pruebas:** **JUnit 5 + Mockito** (43 pruebas unitarias y de seguridad RBAC en total aislamiento).
+* **Calidad y Pruebas:** **JUnit 5 + Mockito** (51 pruebas unitarias y de seguridad RBAC/BCrypt en total aislamiento).
 * **Control de Versiones y Despliegue:** **Git + GitHub** y despliegue continuo (**CI/CD con GitHub Actions**) hacia **Microsoft Azure App Service**.
 
 ### Cuentas de Demostración para Pruebas
