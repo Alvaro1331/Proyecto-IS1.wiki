@@ -984,4 +984,26 @@ Esta historia cumple íntegramente con el criterio INVEST adaptado a nuestro pro
 - **Prioridad (Alta):** Es un requisito crítico de seguridad y privacidad: almacenar contraseñas en texto plano supone un riesgo grave ante cualquier fuga de base de datos o acceso indebido, afectando directamente a todas las cuentas de clientes y personal del taller.
 - **Tamaño (Medio):** Supone un esfuerzo moderado (2–3 días) que incluye añadir la librería de codificación BCrypt en el backend (`spring-security-crypto`), adaptar los servicios de alta, login, recuperación de clave y confirmación de presupuestos (`UsuarioService`, `ClienteService`, `RecuperacionPasswordService`, `ReparacionService` y `DatosPrueba`), añadir la validación de fortaleza mínima y cubrir todos los casos con pruebas unitarias.
 ---
+### HU #65 — Autenticación y control de accesos en el servidor
+**Estado:** `Sin iniciar` · **Prioridad:** `ALTA` · **Tamaño:** `GRANDE` · **Enlace:** [[Issue #65](https://www.google.com/search?q=https://github.com/Alvaro1331/Proyecto-IS1/issues/65)](https://www.google.com/search?q=https://github.com/Alvaro1331/Proyecto-IS1/issues/65)
+> Como usuario autenticado del taller (recepcionista, mecánico, cliente o administrador), quiero que el servidor compruebe mi identidad y mis permisos en cada consulta o cambio que solicito (a través de una sesión segura o clave digital temporal), y no solo fiándose de lo que muestra el navegador, para impedir que personas no autorizadas puedan espiar, descargar o borrar datos confidenciales (como fichas de clientes, facturas o gastos de reparaciones) saltándose la página web.
+> 
+> 
+#### Justificación como Historia de Usuario
+Esta historia cumple íntegramente con el criterio INVEST con un lenguaje cercano y accesible para todo el equipo:
+* Independiente (I): Se centra en colocar un control de seguridad con llave en el servidor sobre las funciones que ya tenemos operativas, sin necesidad de rehacer la lógica de trabajo de los módulos de taller, facturación ni clientes.
+* Negociable (N): Permite acordar con el equipo la solución más práctica y cómoda para identificar al usuario (como sesiones de usuario o tokens de acceso tipo JWT) y acordar con claridad qué zonas son de entrada libre (como iniciar sesión o registrarse) frente a las que requieren permiso estricto.
+* Valiosa (V): Resuelve un riesgo prioritario detectado en la auditoría: hasta ahora el control se apoyaba sobre todo en el navegador o en comprobaciones puntuales de identificador en las peticiones, lo que permitía que alguien con conocimientos técnicos pudiera saltarse la interfaz web y pedir directamente datos privados (clientes, facturas) o borrar gastos usando herramientas externas como Postman o curl. Con esta mejora blindamos la privacidad del taller y de los clientes.
+* Estimable (E): Tiene un trabajo técnico muy bien delimitado en el servidor: añadir un filtro vigilante de seguridad que revise el rol del usuario antes de darle paso, entregar una credencial o sesión válida al entrar y adaptar la web para que la envíe automáticamente en cada acción.
+* Pequeña (S): Está perfectamente acotada para completarse en un Sprint protegiendo las rutas principales de lectura, modificación y borrado, sin necesidad de montar complicados proveedores externos ni sistemas de identificación empresarial innecesarios.
+* Testeable (T): Es muy fácil de verificar con pruebas de integración: intentamos solicitar datos protegidos sin haber iniciado sesión o con un perfil que no tiene permisos suficientes y comprobamos que el servidor rechaza la acción con un código de acceso denegado (401 o 403), y comprobamos que cuando entramos con una cuenta autorizada todo funciona con normalidad.
+#### Criterios de Aceptación
+1. Si una persona o petición sin sesión válida ni identificación intenta acceder a apartados protegidos (como consultar clientes, ver facturas o borrar gastos y reparaciones), entonces el servidor rechaza la operación al instante con un código de acceso no autorizado o prohibido (401/403) y no devuelve ni modifica ningún dato.
+2. Si un usuario inicia sesión correctamente con sus credenciales, entonces el servidor genera una sesión segura o clave digital vinculada a su identidad y a su rol, que la aplicación web envía de forma transparente en las siguientes operaciones.
+3. Si un usuario autenticado intenta realizar una operación fuera de sus funciones permitidas (por ejemplo, un perfil sin permiso de borrado o intentando manipular la información de otro usuario), entonces el servidor valida sus permisos reales en el backend y deniega la operación.
+4. Si el usuario cierra sesión voluntariamente o su tiempo de conexión caduca, entonces cualquier llamada posterior a zonas protegidas es rechazada de inmediato por el servidor hasta que vuelva a identificarse.
+
+* **Prioridad (Alta):** Es indispensable para la seguridad y privacidad: impide que cualquier usuario o herramienta externa pueda extraer datos sensibles o alterar registros del taller directamente a través de la API sin autorización.
+
+* **Tamaño (Grande):** Abarca incorporar el filtro/interceptor de seguridad en el backend, blindar los endpoints sensibles (clientes, facturas y reparaciones/gastos) y adaptar la comunicación desde el frontend para transmitir las credenciales de sesión.
 
