@@ -8,10 +8,10 @@ Su objetivo es servir tanto de **lista de comprobación interna del equipo** (*D
 
 | Área Auditada en las RRTTFF | Estado | Métrica / Evidencia Principal Verificada | Enlace Directo |
 | :--- | :---: | :--- | :--- |
-| **1. Historias de Usuario (INVEST)** | **CUMPLE** | **38 historias** documentadas (33 en `Done` y 5 en `Sin iniciar`) + PDF recopilatorio | [Ver HU](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Historias-de-Usuario) · [Tablero](https://github.com/users/Alvaro1331/projects/2) |
+| **1. Historias de Usuario (INVEST)** | **CUMPLE** | **40 historias** documentadas (34 en `Done` y 6 en `Sin iniciar`) + PDF recopilatorio | [Ver HU](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Historias-de-Usuario) · [Tablero](https://github.com/users/Alvaro1331/projects/2) |
 | **2. Arquitectura y Código (DoD)** | **CUMPLE** | Backend **Java 17 + Spring Boot 3**, BD **MySQL 8** y Frontend **HTML/CSS/JS** sincronizados | [Ver Repositorio](https://github.com/Alvaro1331/Proyecto-IS1) |
-| **3. Seguridad y Roles (RBAC)** | **PARCIAL** | RBAC y localizador de 8 caracteres verificados; pendiente cifrado de contraseñas (`HU #64` en `Sin iniciar`) | [Ver Pruebas RBAC](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Pruebas-Unitarias) |
-| **4. Pruebas Unitarias y TDD** | **CUMPLE** | **43/43 pruebas unitarias en verde** (0 fallos, 0 errores) con JUnit 5, Mockito y patrón AAA | [Ver Pruebas](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Pruebas-Unitarias) |
+| **3. Seguridad y Roles (RBAC / BCrypt)** | **CUMPLE** | RBAC, localizador de 8 caracteres y cifrado BCrypt de contraseñas (`HU #64`) verificados | [Ver Pruebas](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Pruebas-Unitarias) |
+| **4. Pruebas Unitarias y TDD** | **CUMPLE** | **51/51 pruebas unitarias en verde** (0 fallos, 0 errores) con JUnit 5, Mockito y patrón AAA | [Ver Pruebas](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Pruebas-Unitarias) |
 | **5. Plan de Gestión de Riesgos** | **CUMPLE** | **34 riesgos** analizados y **13 riesgos relevantes** priorizados (Pareto $\ge 10$ ptos) con contingencia | [Ver Riesgos](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Plan-de-Gestión-de-Riesgos) |
 | **6. Seguimiento Scrum y Despliegue** | **CUMPLE** | Actas de **Sprints 1–5**, documentación unificada y despliegue CI/CD activo en **Microsoft Azure** | [Ver Home](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Home) · [App Azure](https://motorflow-app-haagege7guh4fva4.swedencentral-01.azurewebsites.net) |
 
@@ -39,8 +39,8 @@ Lista de verificación aplicada a cada Historia de Usuario antes de darla por v�
 - [x] **Prioridad asignada y justificada:** Clasificada en **`ALTA`** (12 historias críticas para el núcleo y la seguridad), **`MEDIA`** (21 historias importantes para la operativa diaria) o **`BAJA`** (5 mejoras complementarias), con su explicación en el cuerpo de la historia.
 - [x] **Tamaño asignado y justificado:** Dimensionado en **`PEQUEÑO`** (~1 día, 14 historias), **`MEDIA`** (2–3 días, 18 historias) o **`GRANDE`** (+3 días dentro del sprint, 6 historias), detallando el alcance técnico en backend y frontend.
 - [x] **Sincronización real del estado en GitHub Projects:** Se ha verificado cada historia frente al código fuente real del repositorio:
-  - [x] **33 historias en `Done`:** Implementadas en `backend/` y `frontend/`, probadas y con su *Issue* cerrada (`#2`–`#36` más `#62` y `#63`).
-  - [x] **5 historias en `Sin iniciar`:** Recientemente añadidas al Product Backlog para futuros sprints evolutivos (`#58`, `#59`, `#60`, `#61` y `#64`).
+  - [x] **34 historias en `Done`:** Implementadas en `backend/` y `frontend/`, probadas y con su *Issue* cerrada (`#2`–`#36` más `#62` , `#63` y `#64`).
+  - [x] **5 historias en `Sin iniciar`:** Recientemente añadidas al Product Backlog para futuros sprints evolutivos (`#58`, `#59`, `#60`, `#61` ,`#64`, `#65` y `#66`).
 - [x] **Documento PDF para RRTTFF:** Catálogo completo compilado en [`Historias_de_usuario/DOCUMENTO_HISTORIAS_DE_USUARIO.pdf`](https://raw.githubusercontent.com/Alvaro1331/Proyecto-IS1/main/Historias_de_usuario/DOCUMENTO_HISTORIAS_DE_USUARIO.pdf) y sincronizado con la página [Historias de Usuario](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Historias-de-Usuario) de la Wiki.
 
 ---
@@ -101,7 +101,7 @@ Comprobaciones de seguridad aplicadas bajo el principio de *Security by Design*:
   - [x] Bloqueo de inicio de sesión web sobre fichas de clientes presenciales que aún no han registrado cuenta con contraseña (`Prueba 19`).
   - [x] Auto-vinculación segura de reparaciones por teléfono al registrarse un cliente que ya había acudido presencialmente al taller (`Prueba 38`).
   - [x] Verificación de contraseña del cliente antes de confirmar la aceptación o rechazo online de un presupuesto (`HU #17`).
-  - [ ] Cifrado seguro de contraseñas con BCrypt (`HU #64` — actualmente en `Sin iniciar`, pendiente de implementación).
+  - [x] Cifrado seguro de contraseñas con BCrypt (`spring-security-crypto`), política mínima de fortaleza (8 caracteres, letras y números) y migración automática de claves heredadas (`HU #64`, `Pruebas 44–51`).
 
 ---
 
@@ -113,14 +113,14 @@ Lista de control del aseguramiento de calidad automatizado del proyecto (documen
 - [x] **Aislamiento 100% en memoria con Mockito:** Los repositorios JPA (`ReparacionRepository`, `UsuarioRepository`, `ClienteRepository`, `MaterialRepository`, `VehiculoRepository`, `CitaPreviaRepository`, etc.) se simulan con `mock(...)` y `when(...).thenReturn(...)`, inyectándose con `ReflectionTestUtils` para que la suite se ejecute en ~1,8 segundos sin requerir conexión a MySQL.
 - [x] **Ejecución al 100% de éxito verificada con Maven:**
   - Comando: `.\backend\apache-maven-3.9.6\bin\mvn.cmd -f .\backend\pom.xml test -Dtest=PruebasUnitariasTest`
-  - Resultado verificado: **`Tests run: 43, Failures: 0, Errors: 0, Skipped: 0 — BUILD SUCCESS`**.
-- [x] **Cobertura completa de los 5 bloques del sistema (43 pruebas):**
+  - Resultado verificado: **`Tests run: 51, Failures: 0, Errors: 0, Skipped: 0 — BUILD SUCCESS`**.
+- [x] **Cobertura completa de los 5 bloques del sistema (51 pruebas):**
   - [x] **Bloque A (Pruebas 1 – 15):** Cálculos de `Factura`, `PresupuestoReparacion`, vigencia temporal, `generarLocalizador()`, `Material`, `login()`, `Cliente.tieneCuenta()`, `generarCodigoCita()`, bloqueo de stock negativo, emails duplicados, constructor de `Reparacion`, `Vehiculo` y `ConfiguracionTaller`.
   - [x] **Bloque B (Pruebas 16 – 20):** Auditoría de seguridad y RBAC en login, apertura de reparaciones, asignación de mecánico, cuentas presenciales y recuperación de contraseña.
   - [x] **Bloque C (Pruebas 21 – 22):** Creación, lectura y persistencia en `NotificacionCliente` y `NotificacionService`.
   - [x] **Bloque D (Pruebas 23 – 33):** Validaciones de `VehiculoService` (matrícula vacía, duplicada, año inválido), calendario en `CitaPreviaService` (fines de semana, festivos nacionales y días laborables), `MaterialService` (stock insuficiente y bloqueo sin presupuesto aceptado) y máquina de estados en `ReparacionService`.
-  - [x] **Bloque E (Pruebas 34 – 43):** Citas sin sesión (`Prueba 34`), notificación al cancelar cita (`Prueba 35`), presupuesto presencial y RBAC (`Prueba 36`), cancelación por rechazo (`Prueba 37`), auto-vinculación por teléfono (`Prueba 38`), ordenación de prioridad `HU #7` (`Prueba 39`), registro cronológico `HU #8` (`Prueba 40`), temporizador de mano de obra `HU #19` (`Prueba 41`), supervisión de mecánicos y RBAC `HU #20` (`Prueba 42`) e historial técnico de solo lectura `HU #21` (`Prueba 43`).
-- [x] **Documentación y respaldo sincronizados:** Archivos [`Pruebas_unitarias/DOCUMENTO_CAMBIOS_Y_PRUEBAS.pdf`](https://raw.githubusercontent.com/Alvaro1331/Proyecto-IS1/main/Pruebas_unitarias/DOCUMENTO_CAMBIOS_Y_PRUEBAS.pdf), `DOCUMENTO_CAMBIOS_Y_PRUEBAS.html`, `CODIGO_PRUEBAS_UNITARIAS.txt` y página de la Wiki actualizados con las 43 pruebas.
+  - [x] **Bloque E (Pruebas 34 – 43):** Citas sin sesión (`Prueba 34`), notificación al cancelar cita (`Prueba 35`), presupuesto presencial y RBAC (`Prueba 36`), cancelación por rechazo (`Prueba 37`), auto-vinculación por teléfono (`Prueba 38`), ordenación de prioridad `HU #7` (`Prueba 39`), registro cronológico `HU #8` (`Prueba 40`), temporizador de mano de obra `HU #19` (`Prueba 41`), supervisión de mecánicos , RBAC `HU #20` (`Prueba 42`) e historial técnico de solo lectura `HU #21` (`Prueba 43`) y seguridad y cifrado BCrypt de contraseñas HU #64 (Pruebas 44–51).
+- [x] **Documentación y respaldo sincronizados:** Archivos [`Pruebas_unitarias/DOCUMENTO_CAMBIOS_Y_PRUEBAS.pdf`](https://raw.githubusercontent.com/Alvaro1331/Proyecto-IS1/main/Pruebas_unitarias/DOCUMENTO_CAMBIOS_Y_PRUEBAS.pdf), `DOCUMENTO_CAMBIOS_Y_PRUEBAS.html`, `CODIGO_PRUEBAS_UNITARIAS.txt` y página de la Wiki actualizados con las 51 pruebas.
 
 ---
 
@@ -152,7 +152,7 @@ Comprobaciones de configuración, trazabilidad y entrega continua antes de cada 
   - [x] Archivo `.gitignore` configurado para evitar subir carpetas locales de compilación o entorno (`target/`, `.idea/`, archivos temporales).
   - [x] Repositorio principal (`origin/main`) y repositorio de la Wiki (`origin/master`) limpios (`working tree clean`) y sincronizados.
 - [x] **Coherencia documental completa:**
-  - [x] [`README.md`](https://github.com/Alvaro1331/Proyecto-IS1/blob/main/README.md) actualizado con enlace a Azure, guía de instalación en 3 pasos, explicación de arquitectura, suite de 43 pruebas unitarias y tabla de cuentas de demostración.
+  - [x] [`README.md`](https://github.com/Alvaro1331/Proyecto-IS1/blob/main/README.md) actualizado con enlace a Azure, guía de instalación en 3 pasos, explicación de arquitectura, suite de 51 pruebas unitarias y tabla de cuentas de demostración.
   - [x] Portada de la Wiki ([`Home`](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Home)) y menú lateral (`_Sidebar.md`) con enlaces directos a todas las secciones y PDFs para las RRTTFF.
   - [x] Diarios de [`Sprint 1`](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Sprint-1), [`Sprint 2`](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Sprint-2), [`Sprint 3`](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Sprint-3), [`Sprint 4`](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Sprint-4) y [`Sprint 5`](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Sprint-5) organizados en páginas individuales con sus 4 ceremonias (*Sprint Planning*, *Sprint*, *Sprint Review* y *Sprint Retrospective*).
 - [x] **Despliegue en producción (CI/CD en Microsoft Azure):**
