@@ -9,10 +9,10 @@ Esta es la página recopilatoria oficial con **todas las Historias de Usuario** 
 
 ## 1. Resumen del Tablero HISTORIAS DE USUARIO
 
-* **Total de Historias de Usuario:** **40** (39 Historias ejecutables + 1 Épica #14 dividida en #29 y #30).
-* **Estado actual verificado frente al código fuente:** **34 en `Done`** · **6 pendientes / `Sin iniciar`** (`#58`, `#59`, `#60`, `#61`, `#65`, `#66`) · 0 en `Planning` / `In Progress` / `In review`.
-* **Distribución por Prioridad:** **13 Alta** · **22 Media** · **5 Baja**.
-* **Distribución por Tamaño:** **7 Grande (+3 días)** · **19 Media (2–3 días)** · **14 Pequeño (1 día)**.
+* **Total de Historias de Usuario:** **41** (40 Historias ejecutables + 1 Épica #14 dividida en #29 y #30).
+* **Estado actual verificado frente al código fuente:** **34 en `Done`** · **7 pendientes / `Sin iniciar`** (`#58`, `#59`, `#60`, `#61`, `#65`, `#66`, `#67`) · 0 en `Planning` / `In Progress` / `In review`.
+* **Distribución por Prioridad:** **13 Alta** · **23 Media** · **5 Baja**.
+* **Distribución por Tamaño:** **7 Grande (+3 días)** · **19 Media (2–3 días)** · **15 Pequeño (1 día)**.
 ---
 
 ## 2. Índice Rápido de Historias de Usuario
@@ -59,6 +59,7 @@ Esta es la página recopilatoria oficial con **todas las Historias de Usuario** 
 | **HU #64** | Seguridad en contraseñas | Todos los Roles | **ALTA** | MEDIA | **Done** | [#64](https://github.com/Alvaro1331/Proyecto-IS1/issues/64) |
 | **HU #65** | Autenticación y control de accesos en el servidor | Todos los Roles | **ALTA** | GRANDE | **Sin iniciar** | [#65](https://github.com/Alvaro1331/Proyecto-IS1/issues/65) |
 | **HU #66** | Almacenamiento permanente de fotos de incidencias en despliegue | Mecánico / Recepción | **MEDIA** | MEDIA | **Sin iniciar** | [#66](https://github.com/Alvaro1331/Proyecto-IS1/issues/66) |
+| **HU #67** | Edición del perfil personal, contraseña y datos fiscales desde el área de cliente | Cliente | **MEDIA** | PEQUEÑO | **Sin iniciar** | [#67](https://github.com/Alvaro1331/Proyecto-IS1/issues/67) |
 
 ---
 
@@ -1063,3 +1064,31 @@ Esta historia de usuario cumple de forma completa y práctica con los criterios 
 
 
 * **Tamaño (Pequeño / Medio):** Requiere adaptar la configuración de almacenamiento en el backend (`WebConfig` / servicio de subidas) para dirigir las fotos al medio persistente elegido y verificar que la lectura se realice de forma fluida.
+
+---
+
+### HU #67 — Edición del perfil personal, contraseña y datos fiscales desde el área de cliente
+**Estado:** `Sin iniciar` · **Prioridad:** `MEDIA` · **Tamaño:** `PEQUEÑO` · **Enlace:** [Issue #67](https://github.com/Alvaro1331/Proyecto-IS1/issues/67)
+
+> Como cliente registrado del taller, quiero poder editar mis datos de contacto (nombre, correo y teléfono), cambiar mi contraseña de acceso y completar mi DNI/CIF y dirección fiscal desde mi panel personal, para mantener mi información al día sin depender de recepción y dejar preparados mis datos fiscales por adelantado para agilizar la emisión de mis facturas cuando recoja el vehículo.
+
+#### Justificación como Historia de Usuario
+Esta historia cumple íntegramente con el criterio INVEST:
+
+- Independiente (I): Se desarrolla íntegramente sobre el perfil del propio cliente (`Cliente`, `ClienteService`, `ClienteController` y `dashboard-cliente.html`). Los campos `dniCif` y `direccionFiscal` ya existen en la tabla `clientes`, por lo que no depende de cambios en facturación, inventario ni citas previas.
+- Negociable (N): Es flexible en cuanto a su diseño visual y alcance: se puede implementar como una nueva pestaña "Mi Perfil y Datos Fiscales" o mediante un botón "Editar Perfil" en la cabecera de bienvenida de `dashboard-cliente.html`, y se puede acordar si el cambio de contraseña se hace en el mismo formulario o en un apartado separado exigiendo la contraseña actual.
+- Valiosa (V): Aporta valor tanto al cliente (autonomía para gestionar su cuenta, contraseña y datos de facturación en cualquier momento) como al recepcionista (cuando la reparación termina, los datos fiscales obligatorios para generar la factura oficial ya están rellenos y listos, evitando esperas en mostrador).
+- Estimable (E): La entidad `Cliente` ya dispone de todos los atributos necesarios (`nombre`, `telefono`, `email`, `password`, `dniCif`, `direccionFiscal`) y el equipo ya ha implementado validaciones similares en el registro y recuperación de contraseña, lo que permite estimar el esfuerzo sin incertidumbre.
+- Pequeña (S): Consiste únicamente en añadir un endpoint de actualización de perfil y cambio de contraseña en `ClienteController` y su formulario correspondiente en `dashboard-cliente.html`, completándose en pocas horas dentro de un mismo Sprint.
+- Testeable (T): Se puede verificar de forma directa con pruebas unitarias en JUnit 5 (comprobar actualización de datos fiscales, bloqueo si se intenta usar un email/teléfono de otro cliente y exigencia de la contraseña actual para cambiar de clave) y probando el formulario en el navegador.
+
+#### Criterios de Aceptación
+1. **Acceso a la edición del perfil en el panel de cliente:** En `dashboard-cliente.html`, el cliente debe disponer de un botón o pestaña "Mi Perfil / Datos Fiscales" que muestre un formulario precargado con su `nombre`, `email`, `telefono`, `dniCif` y `direccionFiscal` actuales.
+2. **Actualización de datos de contacto y fiscales:** Al guardar los cambios del perfil, el sistema debe persistir en la base de datos los nuevos valores de contacto y facturación (`dniCif` en mayúsculas y `direccionFiscal`), de modo que aparezcan precargados automáticamente cuando recepción o administración emitan una factura para ese cliente.
+3. **Validación de correo y teléfono únicos:** Si el cliente intenta cambiar su correo electrónico o su teléfono por uno que ya pertenece a otro cliente registrado en el sistema, el backend debe rechazar la actualización y mostrar un mensaje de error.
+4. **Validación de campos obligatorios:** El sistema no debe permitir guardar el perfil si el nombre, el teléfono o el correo electrónico quedan vacíos o si el formato del correo no es válido.
+5. **Cambio seguro de contraseña:** El cliente debe poder actualizar su contraseña desde su perfil introduciendo obligatoriamente su `passwordActual`, la `nuevaPassword` (cumpliendo la política mínima de seguridad de 8 caracteres con letras y números y almacenándola con hash BCrypt) y su confirmación; si la contraseña actual no es correcta o las nuevas no coinciden, la operación debe bloquearse con un aviso de error.
+6. **Sincronización de la sesión activa:** Tras actualizar el perfil correctamente, el sistema debe actualizar los datos guardados en `sessionStorage` y refrescar de inmediato la cabecera de bienvenida (Nombre, Email y Tel) de `dashboard-cliente.html` sin obligar al cliente a cerrar sesión.
+
+- **Prioridad (Media):** El cliente ya puede registrarse, iniciar sesión y recuperar su contraseña por correo si la olvida, pero poder gestionar sus propios datos personales y rellenar su DNI/CIF y dirección fiscal desde casa completa la experiencia del área privada y agiliza directamente el proceso de facturación en el taller.
+- **Tamaño (Pequeño):** No requiere cambios en el modelo de base de datos porque `Cliente` ya tiene `dniCif` y `direccionFiscal`: añadir `PUT /api/clientes/{id}/perfil` y `PUT /api/clientes/{id}/password` en `ClienteController` / `ClienteService` con validaciones de unicidad y contraseña actual, más el formulario de perfil en `dashboard-cliente.html`.

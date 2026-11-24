@@ -3,7 +3,7 @@ Esta es la página dedicada a la documentación, diseño, catálogo y ejecución
 
 ## 1. Metodología y Arquitectura de Pruebas
 
-Para garantizar la fiabilidad de la lógica de negocio, los cálculos contables y la seguridad de los distintos roles del taller, hemos implementado una suite completa de **51 pruebas unitarias automatizadas** ubicadas en:
+Para garantizar la fiabilidad de la lógica de negocio, los cálculos contables y la seguridad de los distintos roles del taller, hemos implementado una suite completa de **52 pruebas unitarias automatizadas** ubicadas en:
 * **Código ejecutable (Maven / JUnit 5):** `backend/src/test/java/com/taller/PruebasUnitariasTest.java`
 * **Documentación y código de respaldo en el repositorio:** Carpeta [`Pruebas_unitarias/`](https://github.com/Alvaro1331/Proyecto-IS1/tree/main/Pruebas_unitarias) (`DOCUMENTO_CAMBIOS_Y_PRUEBAS.pdf` y `CODIGO_PRUEBAS_UNITARIAS.txt`).
 
@@ -38,9 +38,9 @@ Todas las pruebas del proyecto siguen de forma estricta el patrón estándar **A
 
 ---
 
-## 2. Catálogo Completo de las 51 Pruebas Unitarias Implementadas
+## 2. Catálogo Completo de las 52 Pruebas Unitarias Implementadas
 
-Actualmente la suite cuenta con **51 pruebas unitarias (51/51 pasadas con 0 fallos y 0 errores)**, divididas en cinco grandes bloques funcionales:
+Actualmente la suite cuenta con **52 pruebas unitarias (52/52 pasadas con 0 fallos y 0 errores)**, divididas en cinco grandes bloques funcionales:
 
 ### Bloque A: Lógica Contable, Modelos y Validaciones Base (Pruebas 1 – 15)
 
@@ -103,7 +103,7 @@ Actualmente la suite cuenta con **51 pruebas unitarias (51/51 pasadas con 0 fall
 
 <br>
 
-### Bloque E: Citas, Presupuestos, Cancelación, Nuevas Historias y Seguridad BCrypt (Pruebas 34 – 51)
+### Bloque E: Citas, Presupuestos, Cancelación, Nuevas Historias, Seguridad BCrypt y Tesorería (Pruebas 34 – 52)
 
 | Nº | Clase y Método Probado | Objetivo y Regla de Negocio Verificada | Aserciones Principales |
 |:---:|---|---|---|
@@ -116,7 +116,8 @@ Actualmente la suite cuenta con **51 pruebas unitarias (51/51 pasadas con 0 fall
 | **40** | `ReparacionService`<br>`Registro cronológico` | **Cola cronológica de espera (HU #8):** Lista únicamente los vehículos en estado `PENDIENTE` ordenados del más antiguo al más reciente, excluyendo `EN_PROCESO`, y calcula la estancia en días y horas. | `assertEquals(2, cola.size())`<br>`assertEquals(11L, primero.getId())`<br>`assertTrue(estancia.contains("días"))` |
 | **41** | `ReparacionService`<br>`iniciarTemporizador()`<br>`pausarTemporizador()` | **Temporizador de mano de obra (HU #19):** Verifica el ciclo `EN_MARCHA`, `PAUSADO` y `DETENIDO`, el cálculo de horas acumuladas y el bloqueo si el mecánico ya tiene otro cronómetro activo. | `assertEquals("EN_MARCHA", estado)`<br>`assertThrows(IllegalStateException.class)`<br>`assertEquals(0.50, horas, 0.02)` |
 | **42** | `ReparacionService`<br>`Supervisión de tiempos` | **Seguridad RBAC y supervisión (HU #20):** Bloquea el acceso a `MECANICO` y `CLIENTE`, calcula el tiempo total (`2 h 30 min`) y el desglose por vehículo para `ADMIN`, e indica cuando no hay registros. | `assertThrows(SecurityException.class)`<br>`assertEquals("2 h 30 min", total)`<br>`assertTrue(sinRegistros)` |
-| **43** | `ReparacionService`<br>`Historial para mecánico` | **Historial técnico en solo lectura (HU #21):** Devuelve solo las reparaciones concluidas ordenadas de más reciente a más antigua y bloquea modificar horas o incidencias pasadas. | `assertEquals(2, historial.size())`<br>`assertEquals(2L, reciente.getId())`<br>`assertThrows(IllegalArgumentException.class)` || **44** | `PasswordSecurityService`<br>`hashear()` / `coincide()` | **Hash BCrypt con salt único (HU #64):** Verifica que la contraseña nunca se guarda en texto plano, usa formato BCrypt (`$2a$/$2b$/$2y$`), genera hashes distintos para claves iguales y valida correctamente. | `assertNotEquals("Segura2026", hash1)`<br>`assertNotEquals(hash1, hash2)`<br>`assertTrue(coincide(...))` |
+| **43** | `ReparacionService`<br>`Historial para mecánico` | **Historial técnico en solo lectura (HU #21):** Devuelve solo las reparaciones concluidas ordenadas de más reciente a más antigua y bloquea modificar horas o incidencias pasadas. | `assertEquals(2, historial.size())`<br>`assertEquals(2L, reciente.getId())`<br>`assertThrows(IllegalArgumentException.class)` |
+| **44** | `PasswordSecurityService`<br>`hashear()` / `coincide()` | **Hash BCrypt con salt único (HU #64):** Verifica que la contraseña nunca se guarda en texto plano, usa formato BCrypt (`$2a$/$2b$/$2y$`), genera hashes distintos para claves iguales y valida correctamente. | `assertNotEquals("Segura2026", hash1)`<br>`assertNotEquals(hash1, hash2)`<br>`assertTrue(coincide(...))` |
 | **45** | `PasswordSecurityService`<br>`validarFortaleza()` | **Política mínima de contraseñas (HU #64):** Rechaza claves vacías, menores de 8 caracteres, solo letras o solo números, y acepta claves válidas con letras y números. | `assertThrows(IllegalArgumentException.class)`<br>`assertTrue(msg.contains("8 caracteres"))`<br>`assertDoesNotThrow(...)` |
 | **46** | `UsuarioService`<br>`crearUsuario()` / `login()` | **Alta y login seguro de empleados (HU #64):** Rechaza claves débiles al crear usuario, guarda hash BCrypt (`$2...`) y autentica comparando frente al hash. | `assertThrows(IllegalArgumentException.class)`<br>`assertTrue(pwd.startsWith("$2"))`<br>`assertEquals("MECANICO", ok.getRol())` |
 | **47** | `ClienteService`<br>`registrarCliente()` / `loginCliente()` | **Registro y login seguro de clientes (HU #64):** Exige política mínima al registrarse, persiste hash BCrypt y valida login por correo o teléfono contra el hash. | `assertThrows(IllegalArgumentException.class)`<br>`assertTrue(pwd.startsWith("$2"))`<br>`assertNotNull(loginCliente(...))` |
@@ -124,6 +125,7 @@ Actualmente la suite cuenta con **51 pruebas unitarias (51/51 pasadas con 0 fall
 | **49** | `ReparacionService`<br>`responderPresupuestoCliente()` | **Confirmación de presupuesto contra hash (HU #64):** Verifica que aceptar/rechazar un presupuesto formal con contraseña valida frente al hash BCrypt y rechaza claves erróneas con `SecurityException`. | `assertThrows(SecurityException.class)`<br>`assertEquals("ACEPTADO", estado)` |
 | **50** | `DatosPrueba` y `UsuarioService`<br>`migrarPasswordsTextoPlano()` | **Migración sin pérdida de acceso (HU #64):** Migra cuentas heredadas (`admin123`, `juan123`) a hash BCrypt sin romper su login ni tocar cuentas sin clave o ya hasheadas, y re-hashea en login si quedara alguna. | `assertEquals(2, migradas)`<br>`assertTrue(coincide("juan123", pwd))`<br>`verify(usuarioRepo, times(1)).save(...)` |
 | **51** | `Usuario` y `Cliente`<br>Serialización JSON (`@JsonIgnore`) | **Privacidad en respuestas API (HU #64):** Comprueba con `ObjectMapper` que el JSON devuelto por la API nunca incluye ni contraseñas en texto plano ni hashes BCrypt. | `assertFalse(json.contains("password"))`<br>`assertFalse(json.contains(hash))`<br>`assertFalse(json.contains("Segura2026"))` |
+| **52** | `ReparacionService`<br>`obtenerCuentaTaller()` | **Prevención de doble contabilidad en Tesorería (Bug 2.1):** Verifica que el saldo de caja descuenta únicamente las compras de stock (`gastosComprasStock`) y no vuelve a restar el coste de las piezas del almacén instaladas en reparaciones (`gastosPiezasUsadas`). | `assertEquals(100.00, gastosMateriales, 0.001)`<br>`assertEquals(1900.00, saldoActual, 0.001)` |
 
 <br>
 
@@ -135,7 +137,7 @@ Actualmente la suite cuenta con **51 pruebas unitarias (51/51 pasadas con 0 fall
 1. En el árbol lateral del proyecto, desplegar la ruta: `backend > src > test > java > com.taller`.
 2. Hacer clic derecho sobre el archivo **`PruebasUnitariasTest.java`**.
 3. Seleccionar **Run 'PruebasUnitariasTest'** (o pulsar `Mayús + F10`).
-4. En el panel inferior aparecerán las **51 pruebas en verde** (100% pasadas).
+4. En el panel inferior aparecerán las **52 pruebas en verde** (100% pasadas).
 
 ### Opción B: Por consola con Maven
 Situándose en la carpeta `backend/`, ejecutar el siguiente comando en PowerShell:
@@ -150,11 +152,11 @@ Resultado de la ejecución:
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
 [INFO] Running com.taller.PruebasUnitariasTest
-[INFO] [INFO] Tests run: 51, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.603 s -- in com.taller.PruebasUnitariasTest
+[INFO] [INFO] Tests run: 52, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.603 s -- in com.taller.PruebasUnitariasTest
 [INFO] 
 [INFO] Results:
 [INFO] 
-[INFO] Tests run: 51, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 52, Failures: 0, Errors: 0, Skipped: 0
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESS
 [INFO] ------------------------------------------------------------------------
@@ -167,7 +169,7 @@ Resultado de la ejecución:
 ## 4. Código Fuente Completo (`PruebasUnitariasTest.java`)
 
 <details>
-<summary><strong>📂 Haz clic aquí para desplegar el código fuente completo de las 51 pruebas unitarias (JUnit 5 + Mockito)</strong></summary>
+<summary><strong>📂 Haz clic aquí para desplegar el código fuente completo de las 52 pruebas unitarias (JUnit 5 + Mockito)</strong></summary>
 
 ```java
 package com.taller;
@@ -1886,6 +1888,51 @@ public class PruebasUnitariasTest {
         assertFalse(jsonCliente.contains("password"), "El JSON del cliente no debe incluir el campo password");
         assertFalse(jsonCliente.contains(hash), "El JSON del cliente no debe incluir el hash");
         assertFalse(jsonCliente.contains("Segura2026"));
+    }
+
+    /**
+     * PRUEBA 52 (Tesorería - Prevención de doble contabilidad de piezas en caja):
+     * Verifica que obtenerCuentaTaller() descuenta del saldo de caja únicamente las compras
+     * de stock del almacén (gastosComprasStock) y no vuelve a restar de la caja el coste de
+     * las piezas del almacén instaladas en reparaciones (gastosPiezasUsadas).
+     */
+    @Test
+    @DisplayName("Prueba 52: El saldo de Tesorería solo descuenta compras de stock y no cobra dos veces las piezas usadas")
+    void test52_TesoreriaNoDescuentaDobleLasPiezasUsadasEnReparaciones() {
+        ReparacionRepository reparacionRepo = mock(ReparacionRepository.class);
+        ReparacionMaterialRepository repMatRepo = mock(ReparacionMaterialRepository.class);
+        FacturaRepository facturaRepo = mock(FacturaRepository.class);
+        ConfiguracionTallerService configService = mock(ConfiguracionTallerService.class);
+
+        ReparacionService service = new ReparacionService();
+        ReflectionTestUtils.setField(service, "reparacionRepository", reparacionRepo);
+        ReflectionTestUtils.setField(service, "reparacionMaterialRepository", repMatRepo);
+        ReflectionTestUtils.setField(service, "facturaRepository", facturaRepo);
+        ReflectionTestUtils.setField(service, "configuracionService", configService);
+
+        when(configService.obtenerConfiguracion()).thenReturn(new ConfiguracionTaller(15.0, 35.0, 2000.0));
+        when(reparacionRepo.findAll()).thenReturn(Collections.emptyList());
+        when(facturaRepo.findAll()).thenReturn(Collections.emptyList());
+
+        // 1) El administrador compra 10 filtros a 10.00 € = 100.00 € de salida real de caja
+        service.registrarGastoCompraStock(1L, "Filtro de aceite", 10, 10.00, 0, "COMPRA_STOCK");
+
+        // 2) El mecánico instala 2 de esos filtros del almacén (20.00 €) en una reparación
+        Material filtro = new Material("Filtro de aceite", "Filtro motor", 8, 10.00);
+        filtro.setId(1L);
+        Reparacion rep = new Reparacion();
+        rep.setId(1L);
+        ReparacionMaterial uso = new ReparacionMaterial(rep, filtro, 2);
+        uso.setId(1L);
+        when(repMatRepo.findAll()).thenReturn(List.of(uso));
+
+        Map<String, Object> cuenta = service.obtenerCuentaTaller();
+
+        assertEquals(2000.00, (Double) cuenta.get("fondoInicial"), 0.001);
+        assertEquals(100.00, (Double) cuenta.get("gastosComprasStock"), 0.001, "Las compras de stock son 100.00 €");
+        assertEquals(20.00, (Double) cuenta.get("gastosPiezasUsadas"), 0.001, "El coste analítico de piezas usadas es 20.00 €");
+        assertEquals(100.00, (Double) cuenta.get("gastosMateriales"), 0.001, "El gasto de caja en materiales solo debe ser la compra de stock (100.00 €)");
+        assertEquals(1900.00, (Double) cuenta.get("saldoActual"), 0.001, "El saldo de caja debe ser 2000 - 100 = 1900.00 € (sin restar otra vez los 20 €)");
     }
 }
 ```
