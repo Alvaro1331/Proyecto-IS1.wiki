@@ -11,7 +11,7 @@ Su objetivo es servir tanto de **lista de comprobación interna del equipo** (*D
 | **1. Historias de Usuario (INVEST)** | **CUMPLE** | **40 historias** documentadas (34 en `Done` y 6 en `Sin iniciar`) + PDF recopilatorio | [Ver HU](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Historias-de-Usuario) · [Tablero](https://github.com/users/Alvaro1331/projects/2) |
 | **2. Arquitectura y Código (DoD)** | **CUMPLE** | Backend **Java 17 + Spring Boot 3**, BD **MySQL 8** y Frontend **HTML/CSS/JS** sincronizados | [Ver Repositorio](https://github.com/Alvaro1331/Proyecto-IS1) |
 | **3. Seguridad y Roles (RBAC / BCrypt)** | **CUMPLE** | RBAC, localizador de 8 caracteres y cifrado BCrypt de contraseñas (`HU #64`) verificados | [Ver Pruebas](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Pruebas-Unitarias) |
-| **4. Pruebas Unitarias y TDD** | **CUMPLE** | **51/51 pruebas unitarias en verde** (0 fallos, 0 errores) con JUnit 5, Mockito y patrón AAA | [Ver Pruebas](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Pruebas-Unitarias) |
+| **4. Pruebas Unitarias y TDD** | **CUMPLE** | **60/60 pruebas unitarias en verde** (0 fallos, 0 errores) con JUnit 5, Mockito y patrón AAA | [Ver Pruebas](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Pruebas-Unitarias) |
 | **5. Plan de Gestión de Riesgos** | **CUMPLE** | **34 riesgos** analizados y **13 riesgos relevantes** priorizados (Pareto $\ge 10$ ptos) con contingencia | [Ver Riesgos](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Plan-de-Gestión-de-Riesgos) |
 | **6. Seguimiento Scrum y Despliegue** | **CUMPLE** | Actas de **Sprints 1–5**, documentación unificada y despliegue CI/CD activo en **Microsoft Azure** | [Ver Home](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Home) · [App Azure](https://motorflow-app-haagege7guh4fva4.swedencentral-01.azurewebsites.net) |
 
@@ -81,7 +81,7 @@ Para que una Historia de Usuario pueda moverse a la columna **`Done`**, el equip
 
 ### 2.3. Frontend y Sincronización de Archivos Estáticos
 - [x] **Interfaz adaptada por rol:** Pantallas independientes y coherentes para portada (`index.html`), consulta pública (`consulta-estado.html`), citas (`cita-previa.html`), acceso (`login.html`), cliente (`dashboard-cliente.html`), recepcionista (`dashboard-recepcionista.html`), mecánico (`dashboard-mecanico.html`) y administrador (`dashboard-admin.html`).
-- [x] **Usabilidad y diseño visual:** Identidad visual unificada, soporte completo de **modo claro y modo oscuro**, modales de confirmación en acciones críticas y actualización dinámica sin recargar toda la página.
+- [x] **Usabilidad y diseño visual:** Identidad visual unificada (con color principal azul), soporte completo de **modo claro y modo oscuro**, modales de confirmación en acciones críticas y actualización dinámica sin recargar toda la página.
 - [x] **Sincronización obligatoria `frontend/` ➔ `static/`:** Todo cambio realizado en `frontend/` se copia y sincroniza en `backend/src/main/resources/static/` para que el servidor Spring Boot y el despliegue en Azure sirvan siempre la última versión.
 
 ---
@@ -113,13 +113,14 @@ Lista de control del aseguramiento de calidad automatizado del proyecto (documen
 - [x] **Aislamiento 100% en memoria con Mockito:** Los repositorios JPA (`ReparacionRepository`, `UsuarioRepository`, `ClienteRepository`, `MaterialRepository`, `VehiculoRepository`, `CitaPreviaRepository`, etc.) se simulan con `mock(...)` y `when(...).thenReturn(...)`, inyectándose con `ReflectionTestUtils` para que la suite se ejecute en ~1,8 segundos sin requerir conexión a MySQL.
 - [x] **Ejecución al 100% de éxito verificada con Maven:**
   - Comando: `.\backend\apache-maven-3.9.6\bin\mvn.cmd -f .\backend\pom.xml test -Dtest=PruebasUnitariasTest`
-  - Resultado verificado: **`Tests run: 51, Failures: 0, Errors: 0, Skipped: 0 — BUILD SUCCESS`**.
-- [x] **Cobertura completa de los 5 bloques del sistema (51 pruebas):**
+  - Resultado verificado: **`Tests run: 60, Failures: 0, Errors: 0, Skipped: 0 — BUILD SUCCESS`**.
+- [x] **Cobertura completa de los 6 bloques del sistema (60 pruebas):**
   - [x] **Bloque A (Pruebas 1 – 15):** Cálculos de `Factura`, `PresupuestoReparacion`, vigencia temporal, `generarLocalizador()`, `Material`, `login()`, `Cliente.tieneCuenta()`, `generarCodigoCita()`, bloqueo de stock negativo, emails duplicados, constructor de `Reparacion`, `Vehiculo` y `ConfiguracionTaller`.
   - [x] **Bloque B (Pruebas 16 – 20):** Auditoría de seguridad y RBAC en login, apertura de reparaciones, asignación de mecánico, cuentas presenciales y recuperación de contraseña.
   - [x] **Bloque C (Pruebas 21 – 22):** Creación, lectura y persistencia en `NotificacionCliente` y `NotificacionService`.
   - [x] **Bloque D (Pruebas 23 – 33):** Validaciones de `VehiculoService` (matrícula vacía, duplicada, año inválido), calendario en `CitaPreviaService` (fines de semana, festivos nacionales y días laborables), `MaterialService` (stock insuficiente y bloqueo sin presupuesto aceptado) y máquina de estados en `ReparacionService`.
-  - [x] **Bloque E (Pruebas 34 – 43):** Citas sin sesión (`Prueba 34`), notificación al cancelar cita (`Prueba 35`), presupuesto presencial y RBAC (`Prueba 36`), cancelación por rechazo (`Prueba 37`), auto-vinculación por teléfono (`Prueba 38`), ordenación de prioridad `HU #7` (`Prueba 39`), registro cronológico `HU #8` (`Prueba 40`), temporizador de mano de obra `HU #19` (`Prueba 41`), supervisión de mecánicos , RBAC `HU #20` (`Prueba 42`) e historial técnico de solo lectura `HU #21` (`Prueba 43`) y seguridad y cifrado BCrypt de contraseñas HU #64 (Pruebas 44–51).
+  - [x] **Bloque E (Pruebas 34 – 51):** Citas sin sesión (`Prueba 34`), notificación al cancelar cita (`Prueba 35`), presupuesto presencial y RBAC (`Prueba 36`), cancelación por rechazo (`Prueba 37`), auto-vinculación por teléfono (`Prueba 38`), ordenación de prioridad `HU #7` (`Prueba 39`), registro cronológico `HU #8` (`Prueba 40`), temporizador de mano de obra `HU #19` (`Prueba 41`), supervisión de mecánicos , RBAC `HU #20` (`Prueba 42`) e historial técnico de solo lectura `HU #21` (`Prueba 43`) y seguridad y cifrado BCrypt de contraseñas HU #64 (Pruebas 44–51).
+- [x] **Bloque F (Pruebas 59 – 60):** Despliegue web, URLs de notificación (`Prueba 59`) y configuración estática (`Prueba 60`).
 - [x] **Documentación y respaldo sincronizados:** Archivos [`Pruebas_unitarias/DOCUMENTO_CAMBIOS_Y_PRUEBAS.pdf`](https://raw.githubusercontent.com/Alvaro1331/Proyecto-IS1/main/Pruebas_unitarias/DOCUMENTO_CAMBIOS_Y_PRUEBAS.pdf), `DOCUMENTO_CAMBIOS_Y_PRUEBAS.html`, `CODIGO_PRUEBAS_UNITARIAS.txt` y página de la Wiki actualizados con las 51 pruebas.
 
 ---
