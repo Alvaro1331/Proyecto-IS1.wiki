@@ -53,7 +53,12 @@ Para empezar, consideramos los diferentes posibles riesgos que podríamos tener 
 | **32** | **Mal aprovechamiento del potencial de las distintas tecnologías** | Seria | 3 | Probable | 4 | Alta | **12** |
 | **33** | **No acabar el proyecto para la entrega final** | Catastrófica | 5 | Remota | 2 | Media | **10** |
 | 34 | Pandemia repentina | Seria | 3 | Improbable | 1 | Tolerable | 3 |
-
+| **35** | **Pérdida de imágenes de incidencias por reinicio o despliegue en la nube (Azure)** | Seria | 3 | Probable | 4 | Alta | **12** |
+| **36** | **Acceso no autorizado a datos sensibles por falta de control en endpoints del servidor** | Crítica | 4 | Ocasional | 3 | Alta | **12** |
+| 37 | Tener la base de datos alojada en una región lejana (ej. Polonia / Norte de Europa) generando ligera latencia de red | Menor | 2 | Ocasional | 3 | Baja | 6 |
+| 38 | Extensiones del navegador (adblockers o traductores) bloqueando peticiones o alterando textos en pruebas locales | Menor | 2 | Remota | 2 | Baja | 4 |
+| 39 | Desajuste de zona horaria (UTC vs CEST) en la visualización de fechas y horas de citas | Insignificante | 1 | Ocasional | 3 | Tolerable | 3 |
+| 40 | Límite diario de envíos o filtro de spam en el servidor de correo en pruebas de recuperación de contraseña | Menor | 2 | Ocasional | 3 | Baja | 6 |
 <br>
 
 ## 2.	Reducción, Supervisión y Gestión del Riesgo (RSGR)
