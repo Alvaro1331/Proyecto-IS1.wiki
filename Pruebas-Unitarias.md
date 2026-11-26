@@ -38,9 +38,9 @@ Todas las pruebas del proyecto siguen de forma estricta el patrón estándar **A
 
 ---
 
-## 2. Catálogo Completo de las 58 Pruebas Unitarias Implementadas
+## 2. Catálogo Completo de las 60 Pruebas Unitarias Implementadas
 
-Actualmente la suite cuenta con **58 pruebas unitarias implementadas**, divididas en cinco grandes bloques funcionales:
+Actualmente la suite cuenta con **60 pruebas unitarias implementadas**, divididas en seis grandes bloques funcionales:
 
 ### Bloque A: Lógica Contable, Modelos y Validaciones Base (Pruebas 1 – 15)
 
@@ -134,6 +134,13 @@ Actualmente la suite cuenta con **58 pruebas unitarias implementadas**, dividida
 | **58** | `ClienteService`<br>`actualizarPerfilCliente()` / `cambiarPasswordCliente()` | **Perfil fiscal y cambio seguro de contraseña (HU #67):** Actualiza contacto y datos fiscales (`dniCif` en mayúsculas) validando unicidad, y exige `passwordActual`, confirmación coincidente y fortaleza BCrypt al cambiar clave. | `assertEquals("45678912A", dniCif)`<br>`assertThrows(IllegalArgumentException.class)`<br>`assertTrue(coincide("NuevaSegura2026", ...))` |
 
 <br>
+
+### Bloque F: Despliegue web, URLs de notificación y configuración estática (Pruebas 59 – 60)
+
+| Nº | Clase y Método Probado | Objetivo y Comprobación de Negocio | Aserciones Principales |
+|:---:|---|---|---|
+| **59** |  `NotificacionService`<br>`getBaseUrl()` / `construirUrlCompleta()` | **[Despliegue Web / URLs de Notificación]** Resolución dinámica de URLs en correos (Producción/Azure sin `localhost`): Comprueba que los enlaces enviados por correo no quedan fijados a `localhost:8080`. Resuelve la URL base mediante `app.base-url` o `APP_BASE_URL`, normaliza barras finales, detecta la URL pública en Azure (`WEBSITE_HOSTNAME` / `DEFAULT_PROD_URL`) al enviar correos reales por SMTP y mantiene `localhost` solo en desarrollo local sin envío SMTP. | `assertEquals("https://motorflow.midominio.com", getBaseUrl())`<br>`assertEquals(DEFAULT_PROD_URL, getBaseUrl())`<br>`assertEquals(DEFAULT_LOCAL_URL, getBaseUrl())` |
+| **60** | `WebConfig`<br>`addCorsMappings()` / `addViewControllers()` / `addResourceHandlers()` | **[Despliegue Web / Configuración Estática]** Configuración global CORS, redirección y recursos estáticos: Verifica mediante Mockito que `WebConfig` registra el mapeo CORS global (`/**`) con `allowedOriginPatterns("*")`, métodos `GET/POST/PUT/DELETE/PATCH/OPTIONS`, cabeceras permitidas y `allowCredentials(true)`; redirige `/` a `/index.html`; y configura los manejadores de recursos para `/uploads/**` y `/**` apuntando al directorio `frontend` y al `classpath`. | `verify(corsRegistryMock, times(1)).addMapping("/**")`<br>`verify(corsRegistrationMock, times(1)).allowedOriginPatterns("*")`<br>`verify(corsRegistrationMock, times(1)).allowCredentials(true)`<br>`verify(viewControllerRegistryMock, times(1)).addViewController("/")`<br>`verify(resourceHandlerRegistryMock, times(1)).addResourceHandler("/uploads/**")` |
 
 ---
 
