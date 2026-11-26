@@ -3,13 +3,13 @@ Esta es la página dedicada a la documentación, diseño, catálogo y ejecución
 
 ## 1. Metodología y Arquitectura de Pruebas
 
-Para garantizar la fiabilidad de la lógica de negocio, los cálculos contables y la seguridad de los distintos roles del taller, hemos implementado una suite completa de **58 pruebas unitarias automatizadas** ubicadas en:
+Para garantizar la fiabilidad de la lógica de negocio, los cálculos contables y la seguridad de los distintos roles del taller, hemos implementado una suite completa de **60 pruebas unitarias automatizadas** ubicadas en:
 * **Código ejecutable (Maven / JUnit 5):** `backend/src/test/java/com/taller/PruebasUnitariasTest.java`
 * **Documentación y código de respaldo en el repositorio:** Carpeta [`Pruebas_unitarias/`](https://github.com/Alvaro1331/Proyecto-IS1/tree/main/Pruebas_unitarias) (`DOCUMENTO_CAMBIOS_Y_PRUEBAS.pdf` y `CODIGO_PRUEBAS_UNITARIAS.txt`).
 
 ### 1.1. Herramientas y Aislamiento (JUnit 5 + Mockito)
 * **JUnit 5 (Jupiter API):** Framework principal para la estructuración y ejecución de los casos de prueba (`@Test`, `@DisplayName`) y verificación de resultados mediante aserciones.
-* **Mockito (`mock`, `when`, `verify`):** Empleado para crear **dobles de prueba (Mocks)** de los repositorios JPA (`UsuarioRepository`, `ClienteRepository`, `ReparacionRepository`, `MaterialRepository`, `VehiculoRepository`, `NotificacionClienteRepository`). Esto permite evaluar cada servicio de forma **100% aislada en memoria RAM**, sin depender de que el servidor MySQL esté encendido ni alterar los datos reales del taller.
+* **Mockito (`mock`, `when`, `verify`):** Empleado para crear **dobles de prueba (Mocks)** de los repositorios JPA (`UsuarioRepository`, `ClienteRepository`, `ReparacionRepository`, `MaterialRepository`, `VehiculoRepository`, `NotificacionClienteRepository`) y componentes de configuración web (`CorsRegistry`, `ViewControllerRegistry`, `ResourceHandlerRegistry`). Esto permite evaluar cada servicio de forma **100% aislada en memoria RAM**, sin depender de que el servidor MySQL esté encendido ni alterar los datos reales del taller.
 * **`ReflectionTestUtils` (Spring Test):** Utilizado para inyectar limpiamente los repositorios simulados en los servicios durante la fase de preparación de cada test.
 
 ### 1.2. El Patrón AAA (*Arrange - Act - Assert*)
@@ -143,7 +143,7 @@ Actualmente la suite cuenta con **58 pruebas unitarias implementadas**, dividida
 1. En el árbol lateral del proyecto, desplegar la ruta: `backend > src > test > java > com.taller`.
 2. Hacer clic derecho sobre el archivo **`PruebasUnitariasTest.java`**.
 3. Seleccionar **Run 'PruebasUnitariasTest'** (o pulsar `Mayús + F10`).
-4. En el panel inferior aparecerán las **58 pruebas en verde** (100% pasadas).
+4. En el panel inferior aparecerán las **60 pruebas en verde** (100% pasadas).
 
 ### Opción B: Por consola con Maven
 Situándose en la carpeta `backend/`, ejecutar el siguiente comando en PowerShell:
@@ -158,11 +158,11 @@ Resultado esperado de la ejecución:
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
 [INFO] Running com.taller.PruebasUnitariasTest
-[INFO] Tests run: 58, Failures: 0, Errors: 0, Skipped: 0 -- in com.taller.PruebasUnitariasTest
+[INFO] Tests run: 60, Failures: 0, Errors: 0, Skipped: 0 -- in com.taller.PruebasUnitariasTest
 [INFO] 
 [INFO] Results:
 [INFO] 
-[INFO] Tests run: 58, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 60, Failures: 0, Errors: 0, Skipped: 0
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESS
 [INFO] ------------------------------------------------------------------------
@@ -175,7 +175,7 @@ Resultado esperado de la ejecución:
 ## 4. Código Fuente Completo (`PruebasUnitariasTest.java`)
 
 <details>
-<summary><strong>📂 Haz clic aquí para desplegar el código fuente completo de las 58 pruebas unitarias (JUnit 5 + Mockito)</strong></summary>
+<summary><strong>📂 Haz clic aquí para desplegar el código fuente completo de las 60 pruebas unitarias (JUnit 5 + Mockito)</strong></summary>
 
 ```java
 package com.taller;
