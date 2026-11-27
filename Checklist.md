@@ -12,7 +12,7 @@ Su objetivo es servir tanto de **lista de comprobación interna del equipo** (*D
 | **2. Arquitectura y Código (DoD)** | **CUMPLE** | Backend **Java 17 + Spring Boot 3**, BD **MySQL 8** y Frontend **HTML/CSS/JS** sincronizados | [Ver Repositorio](https://github.com/Alvaro1331/Proyecto-IS1) |
 | **3. Seguridad y Roles (RBAC / BCrypt)** | **CUMPLE** | RBAC, localizador de 8 caracteres y cifrado BCrypt de contraseñas (`HU #64`) verificados | [Ver Pruebas](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Pruebas-Unitarias) |
 | **4. Pruebas Unitarias y TDD** | **CUMPLE** | **60/60 pruebas unitarias en verde** (0 fallos, 0 errores) con JUnit 5, Mockito y patrón AAA | [Ver Pruebas](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Pruebas-Unitarias) |
-| **5. Plan de Gestión de Riesgos** | **CUMPLE** | **34 riesgos** analizados y **13 riesgos relevantes** priorizados (Pareto $\ge 10$ ptos) con contingencia | [Ver Riesgos](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Plan-de-Gestión-de-Riesgos) |
+| **5. Plan de Gestión de Riesgos** | **CUMPLE** | **40 riesgos** analizados y **15 riesgos relevantes** priorizados (Pareto $\ge 10$ ptos) con contingencia | [Ver Riesgos](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Plan-de-Gestión-de-Riesgos) |
 | **6. Seguimiento Scrum y Despliegue** | **CUMPLE** | Actas de **Sprints 1–5**, documentación unificada y despliegue CI/CD activo en **Microsoft Azure** | [Ver Home](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Home) · [App Azure](https://motorflow-app-haagege7guh4fva4.swedencentral-01.azurewebsites.net) |
 
 ---
@@ -129,13 +129,13 @@ Lista de control del aseguramiento de calidad automatizado del proyecto (documen
 
 Comprobación del proceso de gestión proactiva de riesgos (documentado en [Plan de Gestión de Riesgos](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Plan-de-Gestión-de-Riesgos)):
 
-- [x] **Identificación amplia de riesgos:** Se han identificado y listado **34 riesgos potenciales** que abarcan problemas técnicos (espacio en RAM con H2, migración de BD, integración frontend-backend, uso excesivo de IA, errores en código subido por compañeros), de gestión/Scrum (estimaciones, enfoque, uso de Git/GitHub) y externos/personales (indisponibilidad, caídas eléctricas, huelgas).
+- [x] **Identificación amplia de riesgos:** Se han identificado y listado **40 riesgos potenciales** que abarcan problemas técnicos (espacio en RAM con H2, migración de BD, integración frontend-backend, uso excesivo de IA, errores en código subido por compañeros), de gestión/Scrum (estimaciones, enfoque, uso de Git/GitHub) y externos/personales (indisponibilidad, caídas eléctricas, huelgas).
 - [x] **Matriz de evaluación cuantitativa (Tabla 1 y Tabla 2):**
   - Escala de **Repercusión** (1 *Insignificante* a 5 *Catastrófica*) y **Probabilidad** (1 *Improbable* a 5 *Frecuente*).
   - Cálculo riguroso del nivel de exposición: $\text{Puntos de Importancia} = \text{Repercusión} \times \text{Probabilidad}$.
 - [x] **Priorización mediante Pareto 80/20:**
   - Línea de corte fijada en una **exposición $\ge 10$ puntos** (riesgos de importancia *Alta* e *Intolerable*).
-  - Selección de los **13 riesgos más relevantes**: **R1, R4, R5, R6, R9, R14, R16, R17, R23, R27, R31, R32 y R33**.
+  - Selección de los **15 riesgos más relevantes**: **R1, R4, R5, R6, R9, R14, R16, R17, R23, R27, R31, R32, R33, R35 y R36**.
 - [x] **Fichas detalladas de tratamiento para cada uno de los 13 riesgos relevantes:**
   - [x] Explicación detallada del riesgo en el contexto de MotorFlow.
   - [x] Factores que influyen en su aparición.
