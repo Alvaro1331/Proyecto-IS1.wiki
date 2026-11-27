@@ -9,7 +9,7 @@ Esta es la página recopilatoria oficial con **todas las Historias de Usuario** 
 
 ## 1. Resumen del Tablero HISTORIAS DE USUARIO
 
-* **Total de Historias de Usuario:** **44** (42 Historias ejecutables + 2 Épicas: `#14` dividida en `#29` y `#30`, y `#36` dividida en `#36.1`, `#36.2`, `#36.3` y `#4`).
+* **Total de Historias de Usuario:** **44** (42 Historias ejecutables + 2 Épicas: `#14` dividida en `#29` y `#30`, y `#36` dividida en `#68`, `#69`, `#70` y `#4`).
 * **Estado actual verificado frente al código fuente:** **37 en `Done`** · **7 pendientes / `Sin iniciar`** (`#58`, `#59`, `#60`, `#61`, `#65`, `#66`, `#67`) · 0 en `Planning` / `In Progress` / `In review`.
 * **Distribución por Prioridad:** **16 Alta** · **23 Media** · **5 Baja**.
 * **Distribución por Tamaño:** **7 Grande (+3 días)** · **19 Media (2–3 días)** · **18 Pequeño (1 día)**.
@@ -50,9 +50,9 @@ Esta es la página recopilatoria oficial con **todas las Historias de Usuario** 
 | **HU #34** | Informar de piezas utilizadas | Mecánico | **MEDIA** | MEDIA | **Done** | [#34](https://github.com/Alvaro1331/Proyecto-IS1/issues/34) |
 | **HU #35** | Asignación de mecánicos | Administrador | **MEDIA** | PEQUEÑO | **Done** | [#35](https://github.com/Alvaro1331/Proyecto-IS1/issues/35) |
 | **HU #36** | Log-In *(Épica)* | Sistema (Épica) | **ALTA** | GRANDE | **Done** | [#36](https://github.com/Alvaro1331/Proyecto-IS1/issues/36) |
-| **HU #36.1** | Inicio de sesión de administrador *(Hija de Épica #36)* | Administrador | **ALTA** | PEQUEÑO | **Done** | [#36](https://github.com/Alvaro1331/Proyecto-IS1/issues/36) *(sub-HU)* |
-| **HU #36.2** | Inicio de sesión de recepcionista *(Hija de Épica #36)* | Recepcionista | **ALTA** | PEQUEÑO | **Done** | [#36](https://github.com/Alvaro1331/Proyecto-IS1/issues/36) *(sub-HU)* |
-| **HU #36.3** | Inicio de sesión de mecánico *(Hija de Épica #36)* | Mecánico | **ALTA** | PEQUEÑO | **Done** | [#36](https://github.com/Alvaro1331/Proyecto-IS1/issues/36) *(sub-HU)* |
+| **HU #68** | Inicio de sesión de administrador *(Hija de Épica #36)* | Administrador | **ALTA** | PEQUEÑO | **Done** | [#68](https://github.com/Alvaro1331/Proyecto-IS1/issues/68) |
+| **HU #69** | Inicio de sesión de recepcionista *(Hija de Épica #36)* | Recepcionista | **ALTA** | PEQUEÑO | **Done** | [#69](https://github.com/Alvaro1331/Proyecto-IS1/issues/69) |
+| **HU #70** | Inicio de sesión de mecánico *(Hija de Épica #36)* | Mecánico | **ALTA** | PEQUEÑO | **Done** | [#70](https://github.com/Alvaro1331/Proyecto-IS1/issues/70) |
 | **HU #58** | Recepción de un vehículo con cita previa y apertura automática de orden de reparación | Recepcionista | **MEDIA** | PEQUEÑO | **Sin iniciar** | [#58](https://github.com/Alvaro1331/Proyecto-IS1/issues/58) |
 | **HU #59** | Edición de datos, cambio de rol y baja de empleados del taller | Administrador | **MEDIA** | PEQUEÑO | **Sin iniciar** | [#59](https://github.com/Alvaro1331/Proyecto-IS1/issues/59) |
 | **HU #60** | Edición de datos comerciales y baja de materiales en el inventario del almacén | Administrador | **MEDIA** | PEQUEÑO | **Sin iniciar** | [#60](https://github.com/Alvaro1331/Proyecto-IS1/issues/60) |
@@ -127,7 +127,7 @@ Esta historia de usuario cumple íntegramente con el criterio INVEST:
 #### Justificación como Historia de Usuario
 Esta historia de usuario cumple íntegramente con el criterio INVEST:
 
-- **Independiente (I):** Constituye la historia hija para el rol **Cliente** resultante de dividir la **Épica `HU #36` (Log-In)**, separada del acceso interno del personal del taller (`HU #36.1`, `HU #36.2` y `HU #36.3`). Sienta las bases de identidad y gestión de cuenta del cliente sin bloquear el modelado interno de las órdenes de reparación en el taller.
+- **Independiente (I):** Constituye la historia hija para el rol **Cliente** resultante de dividir la **Épica `HU #36` (Log-In)**, separada del acceso interno del personal del taller (`HU #68`, `HU #69` y `HU #70`). Sienta las bases de identidad y gestión de cuenta del cliente sin bloquear el modelado interno de las órdenes de reparación en el taller.
 - **Negociable (N):** Permite acordar los campos de registro del cliente, el inicio de sesión tanto por correo electrónico como por teléfono y el mecanismo de recuperación de contraseña (mediante código de verificación de 6 dígitos enviado al correo electrónico).
 - **Valiosa (V):** Garantiza la privacidad de datos sensibles del cliente (matrículas, presupuestos y facturas) y le permite gestionar su acceso de forma autónoma sin llamar al taller si olvida su clave.
 - **Estimable (E) y Testeable (T):** Es verificable mediante pruebas de registro, autenticación, recuperación de clave, aislamiento estricto de datos por identificador de cliente y bloqueo de acceso a las vistas internas de empleados.
@@ -821,18 +821,18 @@ Esta funcionalidad originalmente agrupaba a los cuatro perfiles del sistema (adm
 
 Para garantizar historias pequeñas, independientes y verificables por perfil, se clasifica la `HU #36` como **Épica** y se descompone en **4 Historias de Usuario hijas** (una por cada rol del taller):
 
-- **HU #36.1 (Inicio de sesión de administrador):** Acceso del perfil `ADMIN` desde la pestaña *Personal del Taller* hacia `dashboard-admin.html` con guarda exclusiva `requireAuth(['ADMIN'])`.
-- **HU #36.2 (Inicio de sesión de recepcionista):** Acceso del perfil `RECEPCIONISTA` desde la pestaña *Personal del Taller* hacia `dashboard-recepcionista.html` con guarda `requireAuth(['RECEPCIONISTA', 'ADMIN'])` y bloqueo de vistas administrativas y mecánicas.
-- **HU #36.3 (Inicio de sesión de mecánico):** Acceso del perfil `MECANICO` desde la pestaña *Personal del Taller* hacia `dashboard-mecanico.html` con guarda `requireAuth(['MECANICO', 'ADMIN'])` y bloqueo de vistas administrativas y de recepción.
+- **HU #68 (Inicio de sesión de administrador):** Acceso del perfil `ADMIN` desde la pestaña *Personal del Taller* hacia `dashboard-admin.html` con guarda exclusiva `requireAuth(['ADMIN'])`.
+- **HU #69 (Inicio de sesión de recepcionista):** Acceso del perfil `RECEPCIONISTA` desde la pestaña *Personal del Taller* hacia `dashboard-recepcionista.html` con guarda `requireAuth(['RECEPCIONISTA', 'ADMIN'])` y bloqueo de vistas administrativas y mecánicas.
+- **HU #70 (Inicio de sesión de mecánico):** Acceso del perfil `MECANICO` desde la pestaña *Personal del Taller* hacia `dashboard-mecanico.html` con guarda `requireAuth(['MECANICO', 'ADMIN'])` y bloqueo de vistas administrativas y de recepción.
 - **HU #4 (Inicio de sesión de clientes):** Registro, acceso (por correo o teléfono), recuperación de contraseña con código de 6 dígitos y aislamiento privado del perfil `CLIENTE` desde la pestaña *Área Clientes* hacia `dashboard-cliente.html`.
 
 - **Prioridad (Alta):** Es imprescindible para el arranque seguro del sistema; sin esta puerta de acceso y control de roles no es posible separar las vistas por puestos de trabajo ni proteger la información del taller y de los clientes.
-- **Tamaño (Grande — Épica dividida en HU #36.1, HU #36.2, HU #36.3 y HU #4):** Por abarcar la pantalla unificada de acceso (`login.html`), la autenticación en el servidor y las guardas de seguridad por rol de los cuatro perfiles del sistema, se gestiona, estima y verifica mediante sus cuatro historias hijas independientes.
+- **Tamaño (Grande — Épica dividida en HU #68, HU #69, HU #70 y HU #4):** Por abarcar la pantalla unificada de acceso (`login.html`), la autenticación en el servidor y las guardas de seguridad por rol de los cuatro perfiles del sistema, se gestiona, estima y verifica mediante sus cuatro historias hijas independientes.
 
 ---
 
-### HU #36.1 — Inicio de sesión de administrador *(Hija de Épica HU #36)*
-**Estado:** `Done` · **Prioridad:** `ALTA` · **Tamaño:** `PEQUEÑO` · **Enlace:** [Issue #36](https://github.com/Alvaro1331/Proyecto-IS1/issues/36) *(sub-HU)*
+### HU #68 — Inicio de sesión de administrador *(Hija de Épica HU #36)*
+**Estado:** `Done` · **Prioridad:** `ALTA` · **Tamaño:** `PEQUEÑO` · **Enlace:** [Issue #68](https://github.com/Alvaro1331/Proyecto-IS1/issues/68)
 
 > Como administrador del taller, quiero iniciar sesión con mi correo electrónico y contraseña desde la pestaña de Personal del Taller, para acceder de forma segura al panel de administración (`dashboard-admin.html`) y gestionar empleados, asignaciones, presupuestos, almacén y tesorería impidiendo el acceso a otros roles.
 
@@ -858,8 +858,8 @@ Esta historia cumple el criterio INVEST de forma clara y adaptada a nuestro proy
 
 ---
 
-### HU #36.2 — Inicio de sesión de recepcionista *(Hija de Épica HU #36)*
-**Estado:** `Done` · **Prioridad:** `ALTA` · **Tamaño:** `PEQUEÑO` · **Enlace:** [Issue #36](https://github.com/Alvaro1331/Proyecto-IS1/issues/36) *(sub-HU)*
+### HU #69 — Inicio de sesión de recepcionista *(Hija de Épica HU #36)*
+**Estado:** `Done` · **Prioridad:** `ALTA` · **Tamaño:** `PEQUEÑO` · **Enlace:** [Issue #69](https://github.com/Alvaro1331/Proyecto-IS1/issues/69)
 
 > Como recepcionista del taller, quiero iniciar sesión con mi correo electrónico y contraseña desde la pestaña de Personal del Taller, para acceder a mi panel de recepción (`dashboard-recepcionista.html`) y gestionar clientes, vehículos, citas, órdenes de reparación y facturación según mis permisos.
 
@@ -885,8 +885,8 @@ Esta historia cumple el criterio INVEST de forma clara y adaptada a nuestro proy
 
 ---
 
-### HU #36.3 — Inicio de sesión de mecánico *(Hija de Épica HU #36)*
-**Estado:** `Done` · **Prioridad:** `ALTA` · **Tamaño:** `PEQUEÑO` · **Enlace:** [Issue #36](https://github.com/Alvaro1331/Proyecto-IS1/issues/36) *(sub-HU)*
+### HU #70 — Inicio de sesión de mecánico *(Hija de Épica HU #36)*
+**Estado:** `Done` · **Prioridad:** `ALTA` · **Tamaño:** `PEQUEÑO` · **Enlace:** [Issue #70](https://github.com/Alvaro1331/Proyecto-IS1/issues/70)
 
 > Como mecánico del taller, quiero iniciar sesión con mi correo electrónico y contraseña desde la pestaña de Personal del Taller, para acceder a mi panel de taller (`dashboard-mecanico.html`) y consultar mis reparaciones asignadas, controlar el temporizador de mano de obra, reportar incidencias y registrar piezas utilizadas.
 

@@ -50,9 +50,9 @@ A lo largo de los distintos sprints hemos ido documentando la planificación (*S
 | **HU #34** | Informar de piezas utilizadas | Mecánico | **MEDIA** | MEDIA | **Done** | [#34](https://github.com/Alvaro1331/Proyecto-IS1/issues/34) |
 | **HU #35** | Asignación de mecánicos | Administrador | **MEDIA** | PEQUEÑO | **Done** | [#35](https://github.com/Alvaro1331/Proyecto-IS1/issues/35) |
 | **HU #36** | Log-In *(Épica)* | Sistema (Épica) | **ALTA** | GRANDE | **Done** | [#36](https://github.com/Alvaro1331/Proyecto-IS1/issues/36) |
-| **HU #36.1** | Inicio de sesión de administrador *(Hija de Épica #36)* | Administrador | **ALTA** | PEQUEÑO | **Done** | [#36](https://github.com/Alvaro1331/Proyecto-IS1/issues/36) *(sub-HU)* |
-| **HU #36.2** | Inicio de sesión de recepcionista *(Hija de Épica #36)* | Recepcionista | **ALTA** | PEQUEÑO | **Done** | [#36](https://github.com/Alvaro1331/Proyecto-IS1/issues/36) *(sub-HU)* |
-| **HU #36.3** | Inicio de sesión de mecánico *(Hija de Épica #36)* | Mecánico | **ALTA** | PEQUEÑO | **Done** | [#36](https://github.com/Alvaro1331/Proyecto-IS1/issues/36) *(sub-HU)* |
+| **HU #68** | Inicio de sesión de administrador *(Hija de Épica #36)* | Administrador | **ALTA** | PEQUEÑO | **Done** | [#68](https://github.com/Alvaro1331/Proyecto-IS1/issues/68) |
+| **HU #69** | Inicio de sesión de recepcionista *(Hija de Épica #36)* | Recepcionista | **ALTA** | PEQUEÑO | **Done** | [#69](https://github.com/Alvaro1331/Proyecto-IS1/issues/69) |
+| **HU #70** | Inicio de sesión de mecánico *(Hija de Épica #36)* | Mecánico | **ALTA** | PEQUEÑO | **Done** | [#70](https://github.com/Alvaro1331/Proyecto-IS1/issues/70) |
 | **HU #58** | Recepción de un vehículo con cita previa y apertura automática de orden de reparación | Recepcionista | **MEDIA** | PEQUEÑO | **Sin iniciar** | [#58](https://github.com/Alvaro1331/Proyecto-IS1/issues/58) |
 | **HU #59** | Edición de datos, cambio de rol y baja de empleados del taller | Administrador | **MEDIA** | PEQUEÑO | **Sin iniciar** | [#59](https://github.com/Alvaro1331/Proyecto-IS1/issues/59) |
 | **HU #60** | Edición de datos comerciales y baja de materiales en el inventario del almacén | Administrador | **MEDIA** | PEQUEÑO | **Sin iniciar** | [#60](https://github.com/Alvaro1331/Proyecto-IS1/issues/60) |
