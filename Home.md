@@ -21,7 +21,7 @@ A lo largo de los distintos sprints hemos ido documentando la planificación (*S
 | :---: | :--- | :--- | :---: | :---: | :---: | :---: |
 | **HU #2** | Vista del cliente | Cliente | **ALTA** | GRANDE | **Done** | [#2](https://github.com/Alvaro1331/Proyecto-IS1/issues/2) |
 | **HU #3** | Notificaciones a clientes | Cliente | **MEDIA** | MEDIA | **Done** | [#3](https://github.com/Alvaro1331/Proyecto-IS1/issues/3) |
-| **HU #4** | Inicio de sesión de clientes | Cliente | **ALTA** | GRANDE | **Done** | [#4](https://github.com/Alvaro1331/Proyecto-IS1/issues/4) |
+| **HU #4** | Inicio de sesión de clientes *(Hija de Épica #36)* | Cliente | **ALTA** | GRANDE | **Done** | [#4](https://github.com/Alvaro1331/Proyecto-IS1/issues/4) |
 | **HU #5** | Registro de vehículos | Recepcionista | **ALTA** | MEDIA | **Done** | [#5](https://github.com/Alvaro1331/Proyecto-IS1/issues/5) |
 | **HU #6** | Informe de los vehículos | Recepcionista | **ALTA** | PEQUEÑO | **Done** | [#6](https://github.com/Alvaro1331/Proyecto-IS1/issues/6) |
 | **HU #7** | Ordenación de prioridad de vehículos según categorías | Administrador | **BAJA** | PEQUEÑO | **Done** | [#7](https://github.com/Alvaro1331/Proyecto-IS1/issues/7) |
@@ -49,7 +49,10 @@ A lo largo de los distintos sprints hemos ido documentando la planificación (*S
 | **HU #32** | Registro de piezas | Mecánico / Admin | **MEDIA** | MEDIA | **Done** | [#32](https://github.com/Alvaro1331/Proyecto-IS1/issues/32) |
 | **HU #34** | Informar de piezas utilizadas | Mecánico | **MEDIA** | MEDIA | **Done** | [#34](https://github.com/Alvaro1331/Proyecto-IS1/issues/34) |
 | **HU #35** | Asignación de mecánicos | Administrador | **MEDIA** | PEQUEÑO | **Done** | [#35](https://github.com/Alvaro1331/Proyecto-IS1/issues/35) |
-| **HU #36** | Log-In | Todos los Roles | **ALTA** | GRANDE | **Done** | [#36](https://github.com/Alvaro1331/Proyecto-IS1/issues/36) |
+| **HU #36** | Log-In *(Épica)* | Sistema (Épica) | **ALTA** | GRANDE | **Done** | [#36](https://github.com/Alvaro1331/Proyecto-IS1/issues/36) |
+| **HU #36.1** | Inicio de sesión de administrador *(Hija de Épica #36)* | Administrador | **ALTA** | PEQUEÑO | **Done** | [#36](https://github.com/Alvaro1331/Proyecto-IS1/issues/36) *(sub-HU)* |
+| **HU #36.2** | Inicio de sesión de recepcionista *(Hija de Épica #36)* | Recepcionista | **ALTA** | PEQUEÑO | **Done** | [#36](https://github.com/Alvaro1331/Proyecto-IS1/issues/36) *(sub-HU)* |
+| **HU #36.3** | Inicio de sesión de mecánico *(Hija de Épica #36)* | Mecánico | **ALTA** | PEQUEÑO | **Done** | [#36](https://github.com/Alvaro1331/Proyecto-IS1/issues/36) *(sub-HU)* |
 | **HU #58** | Recepción de un vehículo con cita previa y apertura automática de orden de reparación | Recepcionista | **MEDIA** | PEQUEÑO | **Sin iniciar** | [#58](https://github.com/Alvaro1331/Proyecto-IS1/issues/58) |
 | **HU #59** | Edición de datos, cambio de rol y baja de empleados del taller | Administrador | **MEDIA** | PEQUEÑO | **Sin iniciar** | [#59](https://github.com/Alvaro1331/Proyecto-IS1/issues/59) |
 | **HU #60** | Edición de datos comerciales y baja de materiales en el inventario del almacén | Administrador | **MEDIA** | PEQUEÑO | **Sin iniciar** | [#60](https://github.com/Alvaro1331/Proyecto-IS1/issues/60) |

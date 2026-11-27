@@ -9,10 +9,10 @@ Esta es la página recopilatoria oficial con **todas las Historias de Usuario** 
 
 ## 1. Resumen del Tablero HISTORIAS DE USUARIO
 
-* **Total de Historias de Usuario:** **41** (40 Historias ejecutables + 1 Épica #14 dividida en #29 y #30).
-* **Estado actual verificado frente al código fuente:** **34 en `Done`** · **7 pendientes / `Sin iniciar`** (`#58`, `#59`, `#60`, `#61`, `#65`, `#66`, `#67`) · 0 en `Planning` / `In Progress` / `In review`.
-* **Distribución por Prioridad:** **13 Alta** · **23 Media** · **5 Baja**.
-* **Distribución por Tamaño:** **7 Grande (+3 días)** · **19 Media (2–3 días)** · **15 Pequeño (1 día)**.
+* **Total de Historias de Usuario:** **44** (42 Historias ejecutables + 2 Épicas: `#14` dividida en `#29` y `#30`, y `#36` dividida en `#36.1`, `#36.2`, `#36.3` y `#4`).
+* **Estado actual verificado frente al código fuente:** **37 en `Done`** · **7 pendientes / `Sin iniciar`** (`#58`, `#59`, `#60`, `#61`, `#65`, `#66`, `#67`) · 0 en `Planning` / `In Progress` / `In review`.
+* **Distribución por Prioridad:** **16 Alta** · **23 Media** · **5 Baja**.
+* **Distribución por Tamaño:** **7 Grande (+3 días)** · **19 Media (2–3 días)** · **18 Pequeño (1 día)**.
 ---
 
 ## 2. Índice Rápido de Historias de Usuario
@@ -21,7 +21,7 @@ Esta es la página recopilatoria oficial con **todas las Historias de Usuario** 
 | :---: | :--- | :--- | :---: | :---: | :---: | :---: |
 | **HU #2** | Vista del cliente | Cliente | **ALTA** | GRANDE | **Done** | [#2](https://github.com/Alvaro1331/Proyecto-IS1/issues/2) |
 | **HU #3** | Notificaciones a clientes | Cliente | **MEDIA** | MEDIA | **Done** | [#3](https://github.com/Alvaro1331/Proyecto-IS1/issues/3) |
-| **HU #4** | Inicio de sesión de clientes | Cliente | **ALTA** | GRANDE | **Done** | [#4](https://github.com/Alvaro1331/Proyecto-IS1/issues/4) |
+| **HU #4** | Inicio de sesión de clientes *(Hija de Épica #36)* | Cliente | **ALTA** | GRANDE | **Done** | [#4](https://github.com/Alvaro1331/Proyecto-IS1/issues/4) |
 | **HU #5** | Registro de vehículos | Recepcionista | **ALTA** | MEDIA | **Done** | [#5](https://github.com/Alvaro1331/Proyecto-IS1/issues/5) |
 | **HU #6** | Informe de los vehículos | Recepcionista | **ALTA** | PEQUEÑO | **Done** | [#6](https://github.com/Alvaro1331/Proyecto-IS1/issues/6) |
 | **HU #7** | Ordenación de prioridad de vehículos según categorías | Administrador | **BAJA** | PEQUEÑO | **Done** | [#7](https://github.com/Alvaro1331/Proyecto-IS1/issues/7) |
@@ -49,7 +49,10 @@ Esta es la página recopilatoria oficial con **todas las Historias de Usuario** 
 | **HU #32** | Registro de piezas | Mecánico / Admin | **MEDIA** | MEDIA | **Done** | [#32](https://github.com/Alvaro1331/Proyecto-IS1/issues/32) |
 | **HU #34** | Informar de piezas utilizadas | Mecánico | **MEDIA** | MEDIA | **Done** | [#34](https://github.com/Alvaro1331/Proyecto-IS1/issues/34) |
 | **HU #35** | Asignación de mecánicos | Administrador | **MEDIA** | PEQUEÑO | **Done** | [#35](https://github.com/Alvaro1331/Proyecto-IS1/issues/35) |
-| **HU #36** | Log-In | Todos los Roles | **ALTA** | GRANDE | **Done** | [#36](https://github.com/Alvaro1331/Proyecto-IS1/issues/36) |
+| **HU #36** | Log-In *(Épica)* | Sistema (Épica) | **ALTA** | GRANDE | **Done** | [#36](https://github.com/Alvaro1331/Proyecto-IS1/issues/36) |
+| **HU #36.1** | Inicio de sesión de administrador *(Hija de Épica #36)* | Administrador | **ALTA** | PEQUEÑO | **Done** | [#36](https://github.com/Alvaro1331/Proyecto-IS1/issues/36) *(sub-HU)* |
+| **HU #36.2** | Inicio de sesión de recepcionista *(Hija de Épica #36)* | Recepcionista | **ALTA** | PEQUEÑO | **Done** | [#36](https://github.com/Alvaro1331/Proyecto-IS1/issues/36) *(sub-HU)* |
+| **HU #36.3** | Inicio de sesión de mecánico *(Hija de Épica #36)* | Mecánico | **ALTA** | PEQUEÑO | **Done** | [#36](https://github.com/Alvaro1331/Proyecto-IS1/issues/36) *(sub-HU)* |
 | **HU #58** | Recepción de un vehículo con cita previa y apertura automática de orden de reparación | Recepcionista | **MEDIA** | PEQUEÑO | **Sin iniciar** | [#58](https://github.com/Alvaro1331/Proyecto-IS1/issues/58) |
 | **HU #59** | Edición de datos, cambio de rol y baja de empleados del taller | Administrador | **MEDIA** | PEQUEÑO | **Sin iniciar** | [#59](https://github.com/Alvaro1331/Proyecto-IS1/issues/59) |
 | **HU #60** | Edición de datos comerciales y baja de materiales en el inventario del almacén | Administrador | **MEDIA** | PEQUEÑO | **Sin iniciar** | [#60](https://github.com/Alvaro1331/Proyecto-IS1/issues/60) |
@@ -116,7 +119,7 @@ Esta historia de usuario cumple íntegramente con el criterio INVEST:
 
 ---
 
-### HU #4 — Inicio de sesión de clientes
+### HU #4 — Inicio de sesión de clientes *(Hija de Épica HU #36)*
 **Estado:** `Done` · **Prioridad:** `ALTA` · **Tamaño:** `GRANDE` · **Enlace:** [Issue #4](https://github.com/Alvaro1331/Proyecto-IS1/issues/4)
 
 > Como cliente del taller, quiero poder registrar una cuenta personal protegida, iniciar sesión y recuperar mi contraseña en caso de olvido, para garantizar que solo yo pueda acceder de forma privada a la información de mis vehículos en reparación y a su historial.
@@ -124,23 +127,23 @@ Esta historia de usuario cumple íntegramente con el criterio INVEST:
 #### Justificación como Historia de Usuario
 Esta historia de usuario cumple íntegramente con el criterio INVEST:
 
-- Independiente (I): Sienta las bases de identidad y gestión de cuenta del cliente sin bloquear el modelado interno de las órdenes de reparación en el taller.
-- Negociable (N): Permite acordar los campos de registro del cliente y el mecanismo de recuperación de contraseña (mediante código de verificación de 6 dígitos enviado al correo electrónico).
-- Valiosa (V): Garantiza la privacidad de datos sensibles del cliente (matrículas, presupuestos y facturas) y le permite gestionar su acceso de forma autónoma sin llamar al taller si olvida su clave.
-- Estimable (E) y Testeable (T): Es verificable mediante pruebas de registro, autenticación, recuperación de clave y aislamiento estricto de datos por identificador de cliente.
-- Pequeña (S): Está acotada a la gestión de cuenta y acceso privado del cliente dentro de un único Sprint.
+- **Independiente (I):** Constituye la historia hija para el rol **Cliente** resultante de dividir la **Épica `HU #36` (Log-In)**, separada del acceso interno del personal del taller (`HU #36.1`, `HU #36.2` y `HU #36.3`). Sienta las bases de identidad y gestión de cuenta del cliente sin bloquear el modelado interno de las órdenes de reparación en el taller.
+- **Negociable (N):** Permite acordar los campos de registro del cliente, el inicio de sesión tanto por correo electrónico como por teléfono y el mecanismo de recuperación de contraseña (mediante código de verificación de 6 dígitos enviado al correo electrónico).
+- **Valiosa (V):** Garantiza la privacidad de datos sensibles del cliente (matrículas, presupuestos y facturas) y le permite gestionar su acceso de forma autónoma sin llamar al taller si olvida su clave.
+- **Estimable (E) y Testeable (T):** Es verificable mediante pruebas de registro, autenticación, recuperación de clave, aislamiento estricto de datos por identificador de cliente y bloqueo de acceso a las vistas internas de empleados.
+- **Pequeña (S):** Al desgajarse de la Épica `HU #36` como historia específica del área de clientes, queda acotada al flujo completo de cuenta y acceso privado del cliente dentro de un único Sprint.
 
 #### Criterios de Aceptación
-1. Si me registro como nuevo cliente o introduzco mis credenciales válidas (correo electrónico y contraseña) en la pestaña de Área Clientes, entonces el sistema me autentica correctamente y me redirige a mi panel privado.
+1. Si me registro como nuevo cliente o introduzco mis credenciales válidas (correo electrónico o teléfono y contraseña) en la pestaña de Área Clientes de `login.html`, entonces el servidor valida la contraseña contra el hash BCrypt almacenado (`/api/clientes/login`), guarda la sesión en el navegador y me redirige automáticamente a mi panel privado (`dashboard-cliente.html`).
 2. Si estoy autenticado en la plataforma, entonces el sistema solo me muestra los vehículos y reparaciones asociados a mi identificador de cliente, impidiendo estrictamente el acceso a datos de otros usuarios.
 3. Si olvido mi contraseña y solicito recuperarla introduciendo mi correo electrónico, entonces el sistema genera un código temporal de 6 dígitos con caducidad que me permite restablecer una nueva contraseña de forma segura.
-4. Si intento acceder mediante una URL directa al panel privado de clientes sin haber iniciado sesión previamente, entonces el sistema bloquea el acceso y me redirige a la pantalla de login.
-5. Si introduzco un correo o contraseña incorrectos, entonces el sistema me muestra un mensaje de error claro indicando que las credenciales no son válidas.
-6. Si decido cerrar sesión de forma voluntaria, entonces la sesión activa se elimina de inmediato y se me redirige a la pantalla de inicio de sesión.
+4. Si intento acceder mediante una URL directa al panel privado de clientes (`dashboard-cliente.html`) sin haber iniciado sesión previamente, o si siendo cliente autenticado intento entrar a los paneles internos del personal del taller (`dashboard-admin.html`, `dashboard-recepcionista.html` o `dashboard-mecanico.html`), entonces el sistema bloquea el acceso y me redirige a la pantalla de inicio de sesión (`login.html`).
+5. Si introduzco un correo o teléfono inexistente, una contraseña incorrecta o intento iniciar sesión con una ficha de cliente presencial sin cuenta registrada, entonces el sistema me muestra un mensaje de error claro sin crear sesión ni cambiar de página.
+6. Si decido cerrar sesión de forma voluntaria, entonces la sesión activa se elimina de inmediato de `sessionStorage` y se me redirige a la pantalla de inicio de sesión.
 7. Si me registro como nuevo cliente indicando el mismo número de teléfono con el que el taller ya me había dado de alta en mostrador, entonces el sistema vincula automáticamente a mi cuenta todos mis vehículos y reparaciones previas existentes sin necesidad de introducir manualmente sus códigos localizadores.
 
 - **Prioridad (Alta):** Es un pilar fundamental para la seguridad y privacidad del cliente, además de ser imprescindible para asociar de manera única a cada propietario con sus vehículos, citas, presupuestos y facturas.
-- **Tamaño (Grande):** Dentro del Sprint supone una tarea de envergadura alta (3-4 días) porque abarca el alta de cuenta de cliente, el inicio de sesión, el flujo de recuperación de contraseña por correo con código temporal y la protección de acceso a sus datos privados.
+- **Tamaño (Grande):** Dentro del Sprint supone una tarea de envergadura alta (3-4 días) porque abarca el alta de cuenta de cliente, el inicio de sesión, el flujo de recuperación de contraseña por correo con código temporal y la protección de acceso a sus datos privados. Constituye la historia hija de rol Cliente dentro de las 4 historias en las que se divide la Épica `HU #36`.
 
 ---
 
@@ -808,31 +811,104 @@ Esta historia cumple el criterio INVEST de forma clara y adaptada a nuestro proy
 
 ---
 
-### HU #36 — Log-In
+### HU #36 — Log-In *(Épica)*
 **Estado:** `Done` · **Prioridad:** `ALTA` · **Tamaño:** `GRANDE` · **Enlace:** [Issue #36](https://github.com/Alvaro1331/Proyecto-IS1/issues/36)
 
-> Como usuario del taller (administrador, recepcionista, mecánico o cliente), quiero iniciar sesión con mi usuario y contraseña, para acceder a mi panel correspondiente y gestionar las tareas o consultar los vehículos según mis permisos.
+> [ÉPICA] Como usuario del taller (administrador, recepcionista, mecánico o cliente), quiero iniciar sesión con mis credenciales, para acceder a mi panel correspondiente y gestionar las tareas o consultar los vehículos según mis permisos.
+
+#### Justificación de División (Splitting según criterio INVEST)
+Esta funcionalidad originalmente agrupaba a los cuatro perfiles del sistema (administrador, recepcionista, mecánico y cliente) bajo una única historia de tamaño grande, incumpliendo el criterio **Pequeña (S - Small)** de INVEST al mezclar actores con endpoints de autenticación distintos (`/api/usuarios/login` frente a `/api/clientes/login`), flujos de recuperación propios y guardas de acceso diferenciadas por rol.
+
+Para garantizar historias pequeñas, independientes y verificables por perfil, se clasifica la `HU #36` como **Épica** y se descompone en **4 Historias de Usuario hijas** (una por cada rol del taller):
+
+- **HU #36.1 (Inicio de sesión de administrador):** Acceso del perfil `ADMIN` desde la pestaña *Personal del Taller* hacia `dashboard-admin.html` con guarda exclusiva `requireAuth(['ADMIN'])`.
+- **HU #36.2 (Inicio de sesión de recepcionista):** Acceso del perfil `RECEPCIONISTA` desde la pestaña *Personal del Taller* hacia `dashboard-recepcionista.html` con guarda `requireAuth(['RECEPCIONISTA', 'ADMIN'])` y bloqueo de vistas administrativas y mecánicas.
+- **HU #36.3 (Inicio de sesión de mecánico):** Acceso del perfil `MECANICO` desde la pestaña *Personal del Taller* hacia `dashboard-mecanico.html` con guarda `requireAuth(['MECANICO', 'ADMIN'])` y bloqueo de vistas administrativas y de recepción.
+- **HU #4 (Inicio de sesión de clientes):** Registro, acceso (por correo o teléfono), recuperación de contraseña con código de 6 dígitos y aislamiento privado del perfil `CLIENTE` desde la pestaña *Área Clientes* hacia `dashboard-cliente.html`.
+
+- **Prioridad (Alta):** Es imprescindible para el arranque seguro del sistema; sin esta puerta de acceso y control de roles no es posible separar las vistas por puestos de trabajo ni proteger la información del taller y de los clientes.
+- **Tamaño (Grande — Épica dividida en HU #36.1, HU #36.2, HU #36.3 y HU #4):** Por abarcar la pantalla unificada de acceso (`login.html`), la autenticación en el servidor y las guardas de seguridad por rol de los cuatro perfiles del sistema, se gestiona, estima y verifica mediante sus cuatro historias hijas independientes.
+
+---
+
+### HU #36.1 — Inicio de sesión de administrador *(Hija de Épica HU #36)*
+**Estado:** `Done` · **Prioridad:** `ALTA` · **Tamaño:** `PEQUEÑO` · **Enlace:** [Issue #36](https://github.com/Alvaro1331/Proyecto-IS1/issues/36) *(sub-HU)*
+
+> Como administrador del taller, quiero iniciar sesión con mi correo electrónico y contraseña desde la pestaña de Personal del Taller, para acceder de forma segura al panel de administración (`dashboard-admin.html`) y gestionar empleados, asignaciones, presupuestos, almacén y tesorería impidiendo el acceso a otros roles.
 
 #### Justificación como Historia de Usuario
 Esta historia cumple el criterio INVEST de forma clara y adaptada a nuestro proyecto:
 
-- Independiente (I): Se centra en verificar la identidad de la persona que entra a la web y su rol. Funciona de manera autónoma como puerta de entrada al sistema, sin depender de que existan averías creadas ni de piezas en el almacén.
-- Negociable (N): Podemos acordar entre nosotros si el acceso se realiza mediante nombre de usuario o correo electrónico, y cómo estructurar las pestañas de acceso diferenciado para clientes y personal del taller.
-- Valiosa (V): Es el pilar de la seguridad del taller: garantiza que nadie ajeno acceda a los datos de los clientes, evita que un usuario sin permisos toque el dinero de la caja y asegura que cada empleado vea únicamente las funciones de su puesto (control de acceso basado en roles - RBAC).
-- Estimable (E): Es totalmente medible para el equipo: consiste en crear la pantalla de acceso con sus campos de texto, comprobar los datos introducidos contra el servidor y redirigir a cada persona a su página correspondiente según su rol.
-- Pequeña (S): Aunque es una pieza transversal clave, tiene un alcance bien acotado para completarse en un único sprint: valida las credenciales, guarda la sesión activa y protege el acceso a las rutas de cada rol.
-- Testeable (T): Se comprueba muy fácilmente en las pruebas: probamos a entrar con un usuario de prueba de cada rol (mecánico, recepcionista, admin y cliente) para verificar que cada uno llega a su pantalla, y probamos con contraseñas erróneas o intentando saltar directamente a una página privada para ver el bloqueo.
+- **Independiente (I):** Se centra únicamente en autenticar al perfil `ADMIN` mediante `POST /api/usuarios/login` y proteger `dashboard-admin.html`, sin depender del acceso de clientes ni de otros módulos operativos.
+- **Negociable (N):** Permite acordar con el equipo la disposición de la pestaña *Personal del Taller* en `login.html` y cómo mostrar el nombre y la etiqueta `ADMINISTRADOR` en la cabecera mediante `pintarCabeceraUsuario`.
+- **Valiosa (V):** Protege las funciones más sensibles del negocio (alta de empleados, tesorería y caja, configuración de márgenes/tarifas y supervisión de mecánicos), impidiendo que clientes u otros empleados sin privilegios puedan consultarlas o alterarlas.
+- **Estimable (E):** Alcance técnico bien medido: formulario de acceso en `login.html`, validación de hash BCrypt en `UsuarioController.login` / `UsuarioService.login` sin exponer la clave ni el hash en `UsuarioResponseDTO`, sesión en `sessionStorage` y guarda `requireAuth(['ADMIN'])`.
+- **Pequeña (S):** Al desgajarse de la Épica `HU #36`, queda acotada a un único rol y puede implementarse y probarse en ~1 día dentro de un Sprint.
+- **Testeable (T):** Se verifica fácilmente entrando con una cuenta `ADMIN` para comprobar la redirección a `dashboard-admin.html`, probando credenciales erróneas (`401`), intentando acceder sin sesión o con otro rol para confirmar el bloqueo, y cerrando sesión con `logout()`.
 
 #### Criterios de Aceptación
-1. Si introduzco mis credenciales correctas y tengo rol de administrador, entonces la web me redirige de forma automática al panel de control de administración (`dashboard-admin.html`).
-2. Si introduzco mis credenciales correctas y tengo rol de recepcionista, entonces la web me redirige al panel de recepción (`dashboard-recepcionista.html`) para atender clientes, vehículos y citas.
-3. Si introduzco mis credenciales correctas y tengo rol de mecánico, entonces la web me redirige al panel de taller (`dashboard-mecanico.html`) con mi lista de reparaciones asignadas.
-4. Si introduzco mis credenciales correctas y tengo rol de cliente, entonces la web me redirige a mi panel personal (`dashboard-cliente.html`) con la lista de mis vehículos y presupuestos.
-5. Si escribo un usuario inexistente o una contraseña incorrecta, entonces la pantalla me muestra un aviso de error claro indicando que los datos son incorrectos, sin cambiar de página.
-6. Si intento entrar directamente escribiendo la dirección de cualquier panel privado en el navegador sin haber iniciado sesión previamente o con un rol distinto al requerido, entonces el sistema bloquea el acceso y me redirige a la pantalla de inicio de sesión.
+1. Si introduzco mi correo electrónico y contraseña válidos con rol `ADMIN` en la pestaña **Personal del Taller** de `login.html`, entonces el servidor verifica la credencial contra su hash BCrypt (`POST /api/usuarios/login`), guarda la sesión en `sessionStorage` sin devolver contraseña ni hash y me redirige automáticamente a `dashboard-admin.html` mostrando mi nombre y la etiqueta `ADMINISTRADOR`.
+2. Si escribo un correo inexistente o una contraseña incorrecta, entonces el servidor responde con error de autenticación (`401 Unauthorized`) y la web muestra un aviso claro en `login.html` sin iniciar sesión ni cambiar de página.
+3. Si intento abrir directamente `dashboard-admin.html` en el navegador sin haber iniciado sesión previamente, entonces la guarda `requireAuth(['ADMIN'])` bloquea el acceso y me redirige a `login.html`.
+4. Si un usuario autenticado con rol distinto de `ADMIN` (`RECEPCIONISTA`, `MECANICO` o `CLIENTE`) intenta acceder por URL directa a `dashboard-admin.html`, entonces el sistema bloquea el acceso y lo redirige a `login.html`, protegiendo empleados, tesorería y configuración.
+5. Si pulso «Cerrar Sesión» (`logout()`), entonces el sistema elimina mi sesión de `sessionStorage` y me redirige a `login.html`, impidiendo volver a entrar sin autenticarme de nuevo.
 
-- **Prioridad (Alta):** Es imprescindible para el arranque del sistema; sin esta puerta de acceso y control de roles no es posible separar las vistas por puestos de trabajo ni proteger la información del taller.
-- **Tamaño (Grande):** Dentro del sprint supone un esfuerzo amplio (3-4 días) ya que comprende el diseño de la pantalla unificada de acceso (`login.html`) con pestañas diferenciadas para clientes y personal, la verificación de credenciales en el servidor, la gestión de sesión en el navegador y las guardas de seguridad por rol en todas las pantallas privadas.
+- **Prioridad (Alta):** Imprescindible para habilitar la administración del taller y garantizar que solo el administrador pueda acceder al control económico, la gestión de plantilla y la supervisión global.
+- **Tamaño (Pequeño):** Tarea acotada (~1 día) centrada en el inicio de sesión del rol `ADMIN` en `login.html` (`handleStaffLogin`), la validación en `UsuarioService.login` y la protección exclusiva `requireAuth(['ADMIN'])` en `dashboard-admin.html`.
+
+---
+
+### HU #36.2 — Inicio de sesión de recepcionista *(Hija de Épica HU #36)*
+**Estado:** `Done` · **Prioridad:** `ALTA` · **Tamaño:** `PEQUEÑO` · **Enlace:** [Issue #36](https://github.com/Alvaro1331/Proyecto-IS1/issues/36) *(sub-HU)*
+
+> Como recepcionista del taller, quiero iniciar sesión con mi correo electrónico y contraseña desde la pestaña de Personal del Taller, para acceder a mi panel de recepción (`dashboard-recepcionista.html`) y gestionar clientes, vehículos, citas, órdenes de reparación y facturación según mis permisos.
+
+#### Justificación como Historia de Usuario
+Esta historia cumple el criterio INVEST de forma clara y adaptada a nuestro proyecto:
+
+- **Independiente (I):** Se centra exclusivamente en autenticar al rol `RECEPCIONISTA` y restringir el acceso a `dashboard-recepcionista.html`, sin acoplarse al acceso de mecánicos ni clientes.
+- **Negociable (N):** Permite acordar la presentación de alertas de error en `login.html` y la identificación visual de la cabecera (`RECEPCIONISTA`) al iniciar jornada en mostrador.
+- **Valiosa (V):** Asegura que únicamente el personal de recepción (y el administrador) pueda consultar fichas personales de clientes, gestionar la agenda de citas y emitir facturas, evitando accesos no autorizados.
+- **Estimable (E):** Reutiliza el endpoint `POST /api/usuarios/login` con validación BCrypt en `UsuarioService.login`, almacenamiento de sesión en `sessionStorage`, redirección en `handleStaffLogin` y guarda `requireAuth(['RECEPCIONISTA', 'ADMIN'])`.
+- **Pequeña (S):** Al separarse de la Épica `HU #36`, queda acotada a ~1 día de trabajo dentro de un Sprint para el acceso y control de permisos del puesto de recepción.
+- **Testeable (T):** Verificable iniciando sesión con una cuenta `RECEPCIONISTA`, comprobando la carga de `dashboard-recepcionista.html`, validando el error con contraseña incorrecta y comprobando el bloqueo ante usuarios sin sesión o con rol `MECANICO`/`CLIENTE`, así como el bloqueo del recepcionista al intentar abrir `dashboard-admin.html` o `dashboard-mecanico.html`.
+
+#### Criterios de Aceptación
+1. Si introduzco mi correo electrónico y contraseña válidos con rol `RECEPCIONISTA` en la pestaña **Personal del Taller** de `login.html`, entonces el sistema valida la credencial contra su hash BCrypt (`POST /api/usuarios/login`), guarda la sesión en `sessionStorage` y me redirige automáticamente a `dashboard-recepcionista.html` mostrando mi nombre y la etiqueta `RECEPCIONISTA`.
+2. Si escribo un correo inexistente o una contraseña incorrecta, entonces el sistema muestra un aviso de error claro en `login.html` (`401`) sin crear sesión ni cambiar de página.
+3. Si alguien intenta abrir directamente `dashboard-recepcionista.html` sin haber iniciado sesión o con rol `MECANICO` o `CLIENTE`, entonces la guarda `requireAuth(['RECEPCIONISTA', 'ADMIN'])` bloquea el acceso y redirige a `login.html`.
+4. Si estoy autenticado como `RECEPCIONISTA` e intento entrar por URL directa a `dashboard-admin.html` o `dashboard-mecanico.html`, entonces el sistema bloquea el acceso por rol insuficiente y me redirige a `login.html`.
+5. Si pulso «Cerrar Sesión» (`logout()`), entonces la sesión activa se elimina de `sessionStorage` y el sistema me redirige a `login.html`.
+
+- **Prioridad (Alta):** Es esencial para habilitar el puesto de atención al público y proteger la privacidad de los datos personales de los clientes y de la facturación frente a accesos no autorizados.
+- **Tamaño (Pequeño):** Alcance compacto (~1 día) sobre el flujo de autenticación de `RECEPCIONISTA` en `login.html`, la comprobación en `UsuarioService.login` y la guarda `requireAuth(['RECEPCIONISTA', 'ADMIN'])` en `dashboard-recepcionista.html`.
+
+---
+
+### HU #36.3 — Inicio de sesión de mecánico *(Hija de Épica HU #36)*
+**Estado:** `Done` · **Prioridad:** `ALTA` · **Tamaño:** `PEQUEÑO` · **Enlace:** [Issue #36](https://github.com/Alvaro1331/Proyecto-IS1/issues/36) *(sub-HU)*
+
+> Como mecánico del taller, quiero iniciar sesión con mi correo electrónico y contraseña desde la pestaña de Personal del Taller, para acceder a mi panel de taller (`dashboard-mecanico.html`) y consultar mis reparaciones asignadas, controlar el temporizador de mano de obra, reportar incidencias y registrar piezas utilizadas.
+
+#### Justificación como Historia de Usuario
+Esta historia cumple el criterio INVEST de forma clara y adaptada a nuestro proyecto:
+
+- **Independiente (I):** Se limita a autenticar al operario con rol `MECANICO` mediante `POST /api/usuarios/login` y proteger `dashboard-mecanico.html`, de manera autónoma respecto a las vistas de recepción, administración o clientes.
+- **Negociable (N):** Permite acordar la presentación de la cabecera con la etiqueta `MECÁNICO` y la carga inicial automática de sus reparaciones asignadas tras iniciar sesión.
+- **Valiosa (V):** Permite identificar de forma inequívoca qué mecánico está trabajando para mostrarle solo sus coches asignados y operar su cronómetro personal, al tiempo que le impide acceder a caja o datos administrativos ajenos a su puesto.
+- **Estimable (E):** Sigue un flujo claro y medible: validación BCrypt en `UsuarioService.login`, guardado de sesión en `sessionStorage`, redirección en `handleStaffLogin` a `dashboard-mecanico.html` y guarda `requireAuth(['MECANICO', 'ADMIN'])`.
+- **Pequeña (S):** Al separarse de la Épica `HU #36`, queda perfectamente acotada a ~1 día de desarrollo dentro de un Sprint para el acceso y aislamiento del rol mecánico.
+- **Testeable (T):** Se comprueba iniciando sesión con una cuenta `MECANICO`, verificando el acceso a `dashboard-mecanico.html`, probando contraseñas erróneas (`401`), intentando entrar sin sesión o como `RECEPCIONISTA`/`CLIENTE` y comprobando el bloqueo si el mecánico intenta abrir `dashboard-admin.html` o `dashboard-recepcionista.html`.
+
+#### Criterios de Aceptación
+1. Si introduzco mi correo electrónico y contraseña válidos con rol `MECANICO` en la pestaña **Personal del Taller** de `login.html`, entonces el sistema valida la credencial contra su hash BCrypt (`POST /api/usuarios/login`), guarda la sesión en `sessionStorage` y me redirige automáticamente a `dashboard-mecanico.html` mostrando mi nombre, la etiqueta `MECÁNICO` y mi lista de reparaciones asignadas.
+2. Si escribo un correo inexistente o una contraseña incorrecta, entonces el sistema muestra un aviso de error claro en `login.html` (`401`) sin crear sesión ni cambiar de página.
+3. Si alguien intenta acceder directamente a `dashboard-mecanico.html` sin sesión iniciada o con rol `RECEPCIONISTA` o `CLIENTE`, entonces la guarda `requireAuth(['MECANICO', 'ADMIN'])` bloquea el acceso y redirige a `login.html`.
+4. Si estoy autenticado como `MECANICO` e intento entrar por URL directa a `dashboard-admin.html` o `dashboard-recepcionista.html`, entonces el sistema bloquea el acceso por falta de permisos y me redirige a `login.html`.
+5. Si pulso «Cerrar Sesión» (`logout()`), entonces la sesión activa se elimina de `sessionStorage` y el sistema me redirige a `login.html`.
+
+- **Prioridad (Alta):** Es imprescindible para que cada operario acceda a sus órdenes de reparación asignadas y registre su trabajo técnico bajo su propia identidad verificada.
+- **Tamaño (Pequeño):** Alcance compacto (~1 día) sobre el inicio de sesión del rol `MECANICO` en `login.html`, la validación en `UsuarioService.login` y la guarda `requireAuth(['MECANICO', 'ADMIN'])` en `dashboard-mecanico.html`.
 
 ---
 

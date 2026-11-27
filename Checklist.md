@@ -8,7 +8,7 @@ Su objetivo es servir tanto de **lista de comprobación interna del equipo** (*D
 
 | Área Auditada en las RRTTFF | Estado | Métrica / Evidencia Principal Verificada | Enlace Directo |
 | :--- | :---: | :--- | :--- |
-| **1. Historias de Usuario (INVEST)** | **CUMPLE** | **40 historias** documentadas (34 en `Done` y 6 en `Sin iniciar`) + PDF recopilatorio | [Ver HU](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Historias-de-Usuario) · [Tablero](https://github.com/users/Alvaro1331/projects/2) |
+| **1. Historias de Usuario (INVEST)** | **CUMPLE** | **44 entradas** documentadas (42 HU + 2 Épicas: 37 en `Done` y 7 en `Sin iniciar`) + PDF recopilatorio | [Ver HU](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Historias-de-Usuario) · [Tablero](https://github.com/users/Alvaro1331/projects/2) |
 | **2. Arquitectura y Código (DoD)** | **CUMPLE** | Backend **Java 17 + Spring Boot 3**, BD **MySQL 8** y Frontend **HTML/CSS/JS** sincronizados | [Ver Repositorio](https://github.com/Alvaro1331/Proyecto-IS1) |
 | **3. Seguridad y Roles (RBAC / BCrypt)** | **CUMPLE** | RBAC, localizador de 8 caracteres y cifrado BCrypt de contraseñas (`HU #64`) verificados | [Ver Pruebas](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Pruebas-Unitarias) |
 | **4. Pruebas Unitarias y TDD** | **CUMPLE** | **60/60 pruebas unitarias en verde** (0 fallos, 0 errores) con JUnit 5, Mockito y patrón AAA | [Ver Pruebas](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Pruebas-Unitarias) |
@@ -24,23 +24,23 @@ Lista de verificación aplicada a cada Historia de Usuario antes de darla por v�
 ### 1.1. Estructura y Formato de Redacción
 - [x] **Título claro y conciso:** Identifica de forma inequívoca la funcionalidad sin tecnicismos innecesarios.
 - [x] **Enunciado estándar de 3 partes:** Todas las historias siguen la plantilla oficial *«Como **[rol concreto del taller]**, quiero **[funcionalidad o acción]**, para **[beneficio o valor de negocio]**»*.
-- [x] **Identificación única:** Cada historia tiene asignado su número de *Issue* en GitHub (`HU #2` a `HU #64`) y está vinculada al tablero del proyecto [`HISTORIAS DE USUARIO`](https://github.com/users/Alvaro1331/projects/2).
+- [x] **Identificación única:** Cada historia tiene asignado su número de *Issue* en GitHub (`HU #2` a `HU #67`, con desglose `HU #36.1`–`#36.3` + `#4` para la Épica `#36`) y está vinculada al tablero del proyecto [`HISTORIAS DE USUARIO`](https://github.com/users/Alvaro1331/projects/2).
 
 ### 1.2. Justificación Completa según el Criterio INVEST
 - [x] **I — Independiente (*Independent*):** Se justifica cómo la historia puede implementarse y probarse sin bloqueos circulares con otras historias pendientes.
 - [x] **N — Negociable (*Negotiable*):** El enunciado describe el *qué* y el *para qué*, dejando explícitamente documentado qué detalles de interfaz o flujo son acordables entre el equipo y el Product Owner.
 - [x] **V — Valiosa (*Valuable*):** Aporta un beneficio real y directo al cliente del taller, al recepcionista, al mecánico o al administrador/mecánico jefe.
 - [x] **E — Estimable (*Estimable*):** El equipo conoce las entidades, servicios y pantallas afectadas, pudiendo dimensionar con precisión el esfuerzo de desarrollo.
-- [ ] **S — Pequeña (*Small*):** La historia cabe dentro de un único Sprint. Cuando una historia resultó demasiado amplia (como la **Épica `HU #14` — *Actualizaciones en tiempo real***), se aplicó ***Splitting*** dividiéndola en `HU #29` y `HU #30` (pendiente retirar `HU #14` del conteo de `Done` para evitar doble conteo y revisar historias `GRANDE` como `#4`, `#29`, `#30` y `#36`).
+- [ ] **S — Pequeña (*Small*):** La historia cabe dentro de un único Sprint. Cuando una historia resultó demasiado amplia (como la **Épica `HU #14` — *Actualizaciones en tiempo real***, dividida en `HU #29` y `HU #30`, o la **Épica `HU #36` — *Log-In***, dividida por rol en `HU #36.1` [Admin], `HU #36.2` [Recepcionista], `HU #36.3` [Mecánico] y `HU #4` [Cliente]), se aplicó ***Splitting*** (pendiente retirar las Épicas `HU #14` y `HU #36` del conteo de `Done` para evitar doble conteo y revisar el resto de historias `GRANDE` como `#4`, `#29` y `#30`).
 - [x] **T — Testeable (*Testable*):** Puede comprobarse de forma objetiva tanto desde la interfaz web como mediante pruebas unitarias automatizadas en JUnit 5.
 
 ### 1.3. Criterios de Aceptación, Prioridad, Tamaño y Estado en el Tablero
 - [x] **Criterios de aceptación verificables:** Redactados en formato condicional (*«Si [condición/acción], entonces [respuesta esperada del sistema]»*), cubriendo tanto el flujo principal como los casos de error o bloqueo (stock insuficiente, presupuesto no aceptado, acceso sin permisos, etc.).
-- [x] **Prioridad asignada y justificada:** Clasificada en **`ALTA`** (12 historias críticas para el núcleo y la seguridad), **`MEDIA`** (21 historias importantes para la operativa diaria) o **`BAJA`** (5 mejoras complementarias), con su explicación en el cuerpo de la historia.
-- [x] **Tamaño asignado y justificado:** Dimensionado en **`PEQUEÑO`** (~1 día, 14 historias), **`MEDIA`** (2–3 días, 18 historias) o **`GRANDE`** (+3 días dentro del sprint, 6 historias), detallando el alcance técnico en backend y frontend.
+- [x] **Prioridad asignada y justificada:** Clasificada en **`ALTA`** (16 historias críticas para el núcleo y la seguridad), **`MEDIA`** (23 historias importantes para la operativa diaria) o **`BAJA`** (5 mejoras complementarias), con su explicación en el cuerpo de la historia.
+- [x] **Tamaño asignado y justificado:** Dimensionado en **`PEQUEÑO`** (~1 día, 18 historias), **`MEDIA`** (2–3 días, 19 historias) o **`GRANDE`** (+3 días dentro del sprint, 7 entradas incluidas las 2 Épicas `#14` y `#36`), detallando el alcance técnico en backend y frontend.
 - [x] **Sincronización real del estado en GitHub Projects:** Se ha verificado cada historia frente al código fuente real del repositorio:
-  - [x] **34 historias en `Done`:** Implementadas en `backend/` y `frontend/`, probadas y con su *Issue* cerrada (`#2`–`#36` más `#62` , `#63` y `#64`).
-  - [x] **5 historias en `Sin iniciar`:** Recientemente añadidas al Product Backlog para futuros sprints evolutivos (`#58`, `#59`, `#60`, `#61` ,`#64`, `#65` y `#66`).
+  - [x] **37 historias en `Done`:** Implementadas en `backend/` y `frontend/`, probadas y con su *Issue* cerrada (`#2`–`#36` incluyendo las Épicas `#14` y `#36`, las hijas `#36.1`–`#36.3` y `#4`, más `#62`, `#63` y `#64`).
+  - [x] **7 historias en `Sin iniciar` / `Pendiente`:** Recientemente añadidas al Product Backlog para futuros sprints evolutivos (`#58`, `#59`, `#60`, `#61`, `#65`, `#66` y `#67`).
 - [x] **Documento PDF para RRTTFF:** Catálogo completo compilado en [`Historias_de_usuario/DOCUMENTO_HISTORIAS_DE_USUARIO.pdf`](https://raw.githubusercontent.com/Alvaro1331/Proyecto-IS1/main/Historias_de_usuario/DOCUMENTO_HISTORIAS_DE_USUARIO.pdf) y sincronizado con la página [Historias de Usuario](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Historias-de-Usuario) de la Wiki.
 
 ---
@@ -96,7 +96,7 @@ Comprobaciones de seguridad aplicadas bajo el principio de *Security by Design*:
   - [x] Un usuario con rol `CLIENTE` o no autenticado no puede acceder a los paneles ni endpoints de administración o supervisión (`Prueba 42`).
 - [x] **Privacidad de los vehículos mediante Código Localizador (`HU #2`, `#6`, `#30`):**
   - [x] La consulta pública de estado exige un código localizador alfanumérico aleatorio de 8 caracteres (generado por `Reparacion.generarLocalizador()`), impidiendo que terceros enumeren vehículos por matrícula.
-- [x] **Protección de cuentas y autenticación (`HU #4`, `#13`, `#36`):**
+- [x] **Protección de cuentas y autenticación (`HU #4`, `#13`, Épica `#36`: `#36.1`, `#36.2`, `#36.3`):**
   - [x] Rechazo inmediato de inicios de sesión con correos inexistentes o contraseñas erróneas (`Pruebas 8 y 16`).
   - [x] Bloqueo de inicio de sesión web sobre fichas de clientes presenciales que aún no han registrado cuenta con contraseña (`Prueba 19`).
   - [x] Auto-vinculación segura de reparaciones por teléfono al registrarse un cliente que ya había acudido presencialmente al taller (`Prueba 38`).

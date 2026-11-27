@@ -17,8 +17,11 @@ En este sprint nos vamos a centrar en la creación de los entornos de trabajo y 
 <br>HU #35: Asignación de mecánicos
 <br>
 <br>**Relativo al funcionamiento de la aplicación en tiempo real y en red**<br>
-<br>HU #36: Log-In
-<br>HU #4: Inicio de sesión de clientes
+<br>HU #36: Log-In *(Épica)*. Que se divide en:
+       <br>&emsp;&emsp;HU #36.1: Inicio de sesión de administrador
+       <br>&emsp;&emsp;HU #36.2: Inicio de sesión de recepcionista
+       <br>&emsp;&emsp;HU #36.3: Inicio de sesión de mecánico
+       <br>&emsp;&emsp;HU #4: Inicio de sesión de clientes
 <br>HU #14: Actualizaciones en tiempo real. Que se divide en:
        <br>&emsp;&emsp;HU #29: Registro de datos y actividad
        <br>&emsp;&emsp;HU #30: Muestra de datos y actividad
@@ -29,8 +32,11 @@ En este sprint nos vamos a centrar en la creación de los entornos de trabajo y 
 Hemos comenzado con la escritura de código, tanto del backend, creando una simulación de una base de datos con datos falsos para poder tener algo sobre el que crear el frontend; como del frontend, creando un primer esquema visual simple de la aplicación para ver el funcionamiento de la misma.
 Para ello, hemos implementado las siguientes historias de usuario:
 
-HU #36: Log-In
-<br>HU #4: Inicio de sesión de clientes
+HU #36: Log-In *(Épica)*. Que se divide en:
+       <br>&emsp;&emsp;HU #36.1: Inicio de sesión de administrador
+       <br>&emsp;&emsp;HU #36.2: Inicio de sesión de recepcionista
+       <br>&emsp;&emsp;HU #36.3: Inicio de sesión de mecánico
+       <br>&emsp;&emsp;HU #4: Inicio de sesión de clientes
 <br>HU #14: Actualizaciones en tiempo real. Que se divide en:
        <br>&emsp;&emsp;HU #29: Registro de datos y actividad
        <br>&emsp;&emsp;HU #30: Muestra de datos y actividad
@@ -62,7 +68,7 @@ En este segundo sprint hemos cumplido con éxito el objetivo marcado en el Sprin
 
 Durante la revisión del incremento hemos comprobado que se han completado todas las historias de usuario comprometidas inicialmente en el Sprint Backlog:
 
-Acceso y funcionamiento en red: inicio de sesión por roles para empleados y clientes, recuperación de contraseña y actualización de datos en tiempo real entre las distintas vistas (HU #36, HU #4, HU #14, HU #29 y HU #30).
+Acceso y funcionamiento en red: inicio de sesión por roles para empleados y clientes, recuperación de contraseña y actualización de datos en tiempo real entre las distintas vistas (Épica HU #36 — dividida en HU #36.1, HU #36.2, HU #36.3 y HU #4 —, Épica HU #14, HU #29 y HU #30).
 Ciclo completo de gestión del taller: registro de clientes y vehículos por parte de recepción, creación de reparaciones con código localizador, asignación de mecánicos, cambio de estados de la reparación (Pendiente, En Proceso, Finalizada y retirada automática del taller al pasar a Entregada) y consulta del progreso por parte del cliente (HU #2, HU #13, HU #5, HU #6, HU #9, HU #26, HU #15 y HU #35).
 
 Además, dado que la velocidad del equipo ha sido superior a la estimada inicialmente, hemos podido ampliar el alcance durante el sprint incorporando del Product Backlog el módulo de gestión de inventario y materiales (HU #27, HU #31, HU #32 y HU #34), permitiendo dar de alta piezas, descontar stock al usarlas en una reparación y mostrar alertas visuales de stock bajo. Por último, el tablero de GitHub Projects y el documento de Gestión de Riesgos han quedado actualizados y priorizados, dejando el Product Backlog refinado y listo para el próximo sprint.
