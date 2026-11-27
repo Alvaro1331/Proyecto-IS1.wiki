@@ -136,12 +136,11 @@ Comprobación del proceso de gestión proactiva de riesgos (documentado en [Plan
 - [x] **Priorización mediante Pareto 80/20:**
   - Línea de corte fijada en una **exposición $\ge 10$ puntos** (riesgos de importancia *Alta* e *Intolerable*).
   - Selección de los **15 riesgos más relevantes**: **R1, R4, R5, R6, R9, R14, R16, R17, R23, R27, R31, R33, R35, R36 y R42**.
-- [x] **Fichas detalladas de tratamiento para cada uno de los 13 riesgos relevantes:**
-  - [x] Explicación detallada del riesgo en el contexto de MotorFlow.
-  - [x] Factores que influyen en su aparición.
-  - [x] Medidas preventivas para **reducir la probabilidad** y para **reducir el impacto**.
-  - [x] **Plan de contingencia** paso a paso en caso de que el riesgo se materialice (como ocurrió en el Sprint 3 con código generado con IA, resuelto aplicando el protocolo previsto).
-- [x] **Respaldo documental en el repositorio:** Archivos fuente disponibles en la carpeta [`Gestión_de_riesgos/`](https://github.com/Alvaro1331/Proyecto-IS1/tree/main/Gesti%C3%B3n_de_riesgos) (`GESTION DE RIESGOS RELEVANTES.docx` y `_ANALISIS DE RIESGOS.xlsx`).
+- [x] **Fichas detalladas de tratamiento (RSGR) para cada uno de los 15 riesgos relevantes:**
+  - [x] Formulación explícita de causa, evento y consecuencia (incluyendo el desglose de `R17` y `R42`, las consecuencias de `R23`, la separación entre `R5` y `R27` y la eliminación del redundante `R32`).
+  - [x] Medidas de **Reducción** y **Supervisión** definidas para cada riesgo relevante.
+  - [x] **Plan de Gestión / Contingencia** actualizado (incluyendo la contratación temporal de tarifas de pago en `R14` ante agotamiento de tokens) y cobertura de plataformas externas (`R41` contemplado en la matriz inicial fuera de Pareto).
+- [x] **Respaldo documental en el repositorio:** Archivos fuente disponibles en la carpeta [`Gestión_de_riesgos/`](https://github.com/Alvaro1331/Proyecto-IS1/tree/main/Gesti%C3%B3n_de_riesgos) (`GESTION_DE_RIESGOS_RELEVANTES_ACTUALIZADO.docx` y `_ANALISIS DE RIESGOS_ACTUALIZADO.xlsx`).
 
 ---
 
