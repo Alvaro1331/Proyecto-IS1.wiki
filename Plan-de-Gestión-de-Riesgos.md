@@ -2,7 +2,7 @@ Esta es la página dedicada a la gestión de riesgos de nuestro proyecto.
 <br>
 ## 1. Priorización de riesgos relevantes
 
-Para empezar, consideramos los diferentes posibles riesgos que podríamos tener durante el desarrollo del proyecto. Tras esto, los clasificamos en la tabla 2: *"Análisis de riesgos"* según su importancia, basándonos en la repercusión que tendrían en nuestro proyecto y su probabilidad de ocurrir ($\text{Importancia} = \text{Repercusión} \times \text{Probabilidad}$) siguiendo la tabla 1: *"Importancia del riesgo"*. Así, aplicando la regla de priorización de riesgos (Pareto 80/20) y estableciendo la **línea de corte en una exposición $\ge 10$ puntos**, seleccionamos los **13 riesgos más relevantes**, que serán los que trataremos en profundidad (mostrados en la tabla 2 en **negrita**).
+Para empezar, consideramos los diferentes posibles riesgos que podríamos tener durante el desarrollo del proyecto. Tras esto, los clasificamos en la tabla 2: *"Análisis de riesgos"* según su importancia, basándonos en la repercusión que tendrían en nuestro proyecto y su probabilidad de ocurrir ($\text{Importancia} = \text{Repercusión} \times \text{Probabilidad}$) siguiendo la tabla 1: *"Importancia del riesgo"*. Así, aplicando la regla de priorización de riesgos (Pareto 80/20) y estableciendo la **línea de corte en una exposición $\ge 10$ puntos**, seleccionamos los **15 riesgos más relevantes**, que serán los que trataremos en profundidad (mostrados en la tabla 2 en **negrita**).
 
 **Tabla 1: Importancia del Riesgo**
 
@@ -32,7 +32,7 @@ Para empezar, consideramos los diferentes posibles riesgos que podríamos tener 
 | 11 | Perder la contraseña de GitHub | Seria | 3 | Remota | 2 | Baja | 6 |
 | 12 | Perder clases por muchas huelgas o de muy larga duración | Menor | 2 | Improbable | 1 | Tolerable | 2 |
 | 13 | No poder trabajar porque se vaya la luz durante un tiempo significativo | Catastrófica | 5 | Improbable | 1 | Media | 5 |
-| **14** | **Fundir el presupuesto de IT demasiado pronto** | Crítica | 4 | Ocasional | 3 | Alta | **12** |
+| **14** | **Fundir el presupuesto de IT /tokens IA) demasiado pronto** | Crítica | 4 | Ocasional | 3 | Alta | **12** |
 | 15 | Estar enfermos el día de la presentación | Seria | 3 | Remota | 2 | Baja | 6 |
 | **16** | **No tener el ordenador cuando haya que trabajar en clase** | Seria | 3 | Frecuente | 5 | Intolerable | **15** |
 | **17** | **Errores o problemas en el código que suba otro compañero** | Crítica | 4 | Ocasional | 3 | Alta | **12** |
@@ -49,7 +49,7 @@ Para empezar, consideramos los diferentes posibles riesgos que podríamos tener 
 | 28 | Desarrollar erróneamente la interfaz de usuario | Seria | 3 | Ocasional | 3 | Media | 9 |
 | 29 | Cambios continuos en los requisitos del proyecto | Seria | 3 | Ocasional | 3 | Media | 9 |
 | 30 | Deficiencias en componentes proporcionados externamente | Menor | 2 | Probable | 4 | Media | 8 |
-| **31** | **Deficiencias en rendimiento en tiempo real** | Menor | 2 | Frecuente | 5 | Alta | **10** |
+| **31** | **Deficiencias en rendimiento en tiempo real (lentitud de la app)** | Menor | 2 | Frecuente | 5 | Alta | **10** |
 | **32** | **Mal aprovechamiento del potencial de las distintas tecnologías** | Seria | 3 | Probable | 4 | Alta | **12** |
 | **33** | **No acabar el proyecto para la entrega final** | Catastrófica | 5 | Remota | 2 | Media | **10** |
 | 34 | Pandemia repentina | Seria | 3 | Improbable | 1 | Tolerable | 3 |
@@ -117,7 +117,7 @@ Aquí analizaremos cada riesgo relevante seleccionado en el apartado anterior, e
 
 <br><br>
 
-- **RIESGO 14: Fundir el presupuesto de IT demasiado pronto (tokens IA).**
+- **RIESGO 14: Fundir el presupuesto de IT (tokens IA) demasiado pronto.**
 
 *<u>Reducción:</u>* Reservar modelos avanzados solo para arquitectura/diseño; usar prompts breves, claros y con contexto estrictamente acotado.
 
@@ -197,6 +197,26 @@ Aquí analizaremos cada riesgo relevante seleccionado en el apartado anterior, e
 
 <br><br>
 
+- **Riesgo 35: Pérdida de imágenes de incidencias por reinicio o despliegue en la nube (Azure).**
+
+*<u>Reducción:</u>* Migrar el guardado de fotos desde la carpeta local efímera uploads/ a un servicio de almacenamiento persistente en la nube (Azure Blob Storage o base de datos).
+
+*<u>Supervisión:</u>* Verificación visual tras cada nuevo despliegue o reinicio del contenedor comprobando que las fotos de reparaciones anteriores siguen visibles.
+
+*<u>Gestión:</u>* Mantener copias de seguridad de las imágenes y habilitar la opción de resubida al mecánico en caso de fallo temporal en la persistencia.
+
+<br><br>
+
+- **Riesgo 36: Acceso no autorizado a datos sensibles por falta de control en endpoints del servidor.**
+
+*<u>Reducción:</u>* Implementar un filtro/interceptor de seguridad en el backend que valide sesiones o tokens y permisos por rol en cada petición protegida.
+
+*<u>Supervisión:</u>* Pruebas automáticas y manuales (Postman/curl) intentando consultar o borrar clientes y facturas sin credenciales para verificar códigos 401/403.
+
+*<u>Gestión:</u>* Despliegue inmediato de parches de seguridad en el backend, revocación de sesiones dudosas y bloqueo temporal del acceso externo a los endpoints afectados.
+
+<br><br>
+
 ## 3. Resumen ejecutivo y planificación temporal
 
 Finalmente, resumiremos en la siguiente tabla nuestro plan de actuación de cada riesgo relevante, añadiendo información importante como cuándo lo llevaremos a cabo y quién es el responsable.
@@ -204,19 +224,22 @@ Finalmente, resumiremos en la siguiente tabla nuestro plan de actuación de cada
 **Tabla 3: Resumen gestión de riesgos.**
 | Número | Riesgo | Estrategia Principal | Control Scrum | Responsable |
 |---|---|---|---|---|
-| 1 | RAM insuficiente (H2) | Limitar dataset de prueba a valores mínimos | Desarrollo | Equipo Backend |
-| 4 | Problemas migración BD | Probar MySQL en rama experimental; H2 como respaldo | Sprint intermedio | Equipo Backend |
-| 5 | Delegar demasiado en IA | Code review obligatoria; prohibido subir sin entender | Sprint Review | Todo el equipo |
-| 6 | Error conexión Back-Front | Contratos API REST pactados de antemano | Integración | Equipo Back & Front |
+| 1 | RAM insuficiente (H2) | Limitar dataset de prueba a valores mínimos | Desarrollo | Equipo |
+| 4 | Problemas migración BD | Probar MySQL en rama experimental; H2 como respaldo | Sprint intermedio | Equipo |
+| 5 | Delegar demasiado en IA | Code review obligatoria; prohibido subir sin entender | Sprint Review | Equipo |
+| 6 | Error conexión Back-Front | Contratos API REST pactados de antemano | Integración | Equipo  |
 | 9 | Falta de comunicación | Canal único y actualización obligatoria de GitHub Projects | Daily / Semanal | Scrum Master / Equipo |
-| 14 | Agotar tokens de IA | Cuotas de uso responsable y rotación de cuentas | Semanal | Todo el equipo |
-| 16 | Olvido del portátil | Pair programming inmediato con un compañero en clase | Presencial | Todo el equipo |
-| 17 | Conflictos código ajeno | Ramas feature obligatorias y no commitear a main | Daily / Push | Todo el equipo |
+| 14 | Agotar tokens de IA | Cuotas de uso responsable y rotación de cuentas | Semanal | Equipo |
+| 16 | Olvido del portátil | Pair programming inmediato con un compañero en clase | Presencial | Equipo |
+| 17 | Conflictos código ajeno | Ramas feature obligatorias y no commitear a main | Daily / Push | Equipo |
 | 23 | Desconocimiento técnico | Formación cruzada y simplificación de tecnologías | Sprint Planning | Mentores internos |
-| 27 | Fallos código de IA | Compilación y pruebas manuales obligatorias | Pull Request | Todo el equipo |
-| 31 | Lentitud de la app | DTOs ligeros, evitar N+1 y añadir índices | Pruebas | Equipo Backend |
-| 32 | Subutilizar tecnologías | Consultar documentación oficial antes de reinventar | Sprint Review | Equipo Backend / Front |
+| 27 | Fallos código de IA | Compilación y pruebas manuales obligatorias | Pull Request | Equipo |
+| 31 | Lentitud de la app | DTOs ligeros, evitar N+1 y añadir índices | Pruebas | Equipo |
+| 32 | Subutilizar tecnologías | Consultar documentación oficial antes de reinventar | Sprint Review | Equipo |
 | 33 | No llegar a fecha final | Fregado de requisitos y priorización estricta del MVP | Sprint Planning | Scrum Master / Equipo |
+| 35 | Pérdida de fotos en la nube (Azure) | Almacenamiento persistente en Azure / BD | Despliegue | Equipo |
+| 36 | Acceso no autorizado a endpoints | Filtro de seguridad y roles en backend | Sprint Review | Equipo |
+
 
 
 
