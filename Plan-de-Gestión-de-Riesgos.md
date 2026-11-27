@@ -1,7 +1,6 @@
 Esta es la página recopilatoria oficial con **todo el Plan de Gestión de Riesgos** de nuestro proyecto **MotorFlow**, preparada para facilitar su localización y revisión durante las **Revisiones Técnicas Formales (RRTTFF)**.
-
----
 <br>
+
 ## 1. Priorización de riesgos relevantes
 
 Para empezar, consideramos los diferentes posibles riesgos que podríamos tener durante el desarrollo del proyecto. Tras esto, los clasificamos en la tabla 2: *"Análisis de riesgos"* según su importancia, basándonos en la repercusión que tendrían en nuestro proyecto y su probabilidad de ocurrir ($\text{Importancia} = \text{Repercusión} \times \text{Probabilidad}$) siguiendo la tabla 1: *"Importancia del riesgo"*. Así, aplicando la regla de priorización de riesgos (Pareto 80/20) y estableciendo la **línea de corte en una exposición $\ge 10$ puntos**, seleccionamos los **15 riesgos más relevantes**, que serán los que trataremos en profundidad (mostrados en la tabla 2 en **negrita**).
