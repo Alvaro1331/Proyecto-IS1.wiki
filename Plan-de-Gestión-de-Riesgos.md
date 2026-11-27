@@ -1,4 +1,9 @@
-Esta es la página dedicada a la gestión de riesgos de nuestro proyecto.
+Esta es la página recopilatoria oficial con **todo el Plan de Gestión de Riesgos** de nuestro proyecto **MotorFlow**, preparada para facilitar su localización y revisión durante las **Revisiones Técnicas Formales (RRTTFF)**.
+
+
+>  **[Ver carpeta de Gestión_de_Riesgos/ en el repositorio](https://github.com/Alvaro1331/Proyecto-IS1/tree/main/Gestión_de_Riesgos)**
+
+---
 <br>
 ## 1. Priorización de riesgos relevantes
 
