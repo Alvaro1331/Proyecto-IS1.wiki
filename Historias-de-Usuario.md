@@ -60,8 +60,8 @@ Esta es la página recopilatoria oficial con **todas las Historias de Usuario** 
 | **HU #62** | Cancelación de reparación tras rechazo de presupuesto y retirada del vehículo | Cliente / Recepción | **ALTA** | MEDIA | **Done** | [#62](https://github.com/Alvaro1331/Proyecto-IS1/issues/62) |
 | **HU #63** | Gestión presencial o telefónica de presupuestos para clientes sin cuenta | Recepción / Admin | **ALTA** | PEQUEÑO | **Done** | [#63](https://github.com/Alvaro1331/Proyecto-IS1/issues/63) |
 | **HU #64** | Seguridad en contraseñas | Todos los Roles | **ALTA** | MEDIA | **Done** | [#64](https://github.com/Alvaro1331/Proyecto-IS1/issues/64) |
-| **HU #65** | Autenticación y control de accesos en el servidor | Todos los Roles | **ALTA** | GRANDE | **Sin iniciar** | [#65](https://github.com/Alvaro1331/Proyecto-IS1/issues/65) |
-| **HU #66** | Almacenamiento permanente de fotos de incidencias en despliegue | Mecánico / Recepción | **MEDIA** | MEDIA | **Sin iniciar** | [#66](https://github.com/Alvaro1331/Proyecto-IS1/issues/66) |
+| **HU #65** | Autenticación y control de accesos en el servidor | Todos los Roles | **ALTA** | GRANDE | **Done** | [#65](https://github.com/Alvaro1331/Proyecto-IS1/issues/65) |
+| **HU #66** | Almacenamiento permanente de fotos de incidencias en despliegue | Mecánico / Recepción | **MEDIA** | MEDIA | **Done** | [#66](https://github.com/Alvaro1331/Proyecto-IS1/issues/66) |
 | **HU #67** | Edición del perfil personal, contraseña y datos fiscales desde el área de cliente | Cliente | **MEDIA** | PEQUEÑO | **Sin iniciar** | [#67](https://github.com/Alvaro1331/Proyecto-IS1/issues/67) |
 
 ---
