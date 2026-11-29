@@ -3,7 +3,7 @@ Esta es la página recopilatoria oficial con **todo el Plan de Gestión de Riesg
 
 ## 1. Priorización de riesgos relevantes
 
-Para empezar, consideramos los diferentes posibles riesgos que podríamos tener durante el desarrollo del proyecto. Tras esto, los clasificamos en la tabla 2: *"Análisis de riesgos"* según su importancia, basándonos en la repercusión que tendrían en nuestro proyecto y su probabilidad de ocurrir ($\text{Importancia} = \text{Repercusión} \times \text{Probabilidad}$) siguiendo la tabla 1: *"Importancia del riesgo"*. Así, aplicando la regla de priorización de riesgos (Pareto 80/20) y estableciendo la **línea de corte en una exposición $\ge 10$ puntos**, seleccionamos los **15 riesgos más relevantes**, que serán los que trataremos en profundidad (mostrados en la tabla 2 en **negrita**).
+Para empezar, consideramos los diferentes posibles riesgos que podríamos tener durante el desarrollo del proyecto. Tras esto, los clasificamos en la tabla 2: *"Análisis de riesgos"* según su importancia, basándonos en la repercusión que tendrían en nuestro proyecto y su probabilidad de ocurrir ($\text{Importancia} = \text{Repercusión} \times \text{Probabilidad}$) siguiendo la tabla 1: *"Importancia del riesgo"*. Así, aplicando la regla de priorización de riesgos (Pareto 80/20) y estableciendo la **línea de corte en una exposición $\ge 10$ puntos**, seleccionamos los **14 riesgos más relevantes**, que serán los que trataremos en profundidad (mostrados en la tabla 2 en **negrita**).
 
 **Tabla 1: Importancia del Riesgo**
 
@@ -22,7 +22,7 @@ Para empezar, consideramos los diferentes posibles riesgos que podríamos tener 
 |---|---|---|---|---|---|---|---|
 | **1** | **Quedarnos sin espacio en la RAM para la base de datos H2** | Seria | 3 | Probable | 4 | Alta | **12** |
 | 2 | Fallos de la aplicación en alguno de nuestros ordenadores | Seria | 3 | Remota | 2 | Baja | 6 |
-| 3 | Tener una mala gestión de GitHub (ej.: personas trabajando a la vez, no hacer push o pull, ...) | Menor | 2 | Ocasional | 3 | Baja | 6 |
+| **3** | **Tener una mala gestión de GitHub (personas trabajando a la vez, modificar en local y no hacer pull o pull,...), provocando conflictos de fusión, pérdida de cambios o bloqueos de integración** | Crítica | 4 | Ocasional | 3 | Alta | **12** |
 | **4** | **Tener problemas con la migración de base de datos** | Crítica | 4 | Ocasional | 3 | Alta | **12** |
 | **5** | **Delegar demasiado en la IA (dependencia excesiva y código generado que no funciona correctamente o no se comprende)** | Crítica | 4 | Frecuente | 5 | Intolerable | **20** |
 | **6** | **Errores en la conexión del backend y frontend** | Catastrófica | 5 | Ocasional | 3 | Alta | **15** |
@@ -50,17 +50,17 @@ Para empezar, consideramos los diferentes posibles riesgos que podríamos tener 
 | 28 | Desarrollar erróneamente la interfaz de usuario | Seria | 3 | Ocasional | 3 | Media | 9 |
 | 29 | Cambios continuos en los requisitos del proyecto | Seria | 3 | Ocasional | 3 | Media | 9 |
 | 30 | Deficiencias en componentes proporcionados externamente | Menor | 2 | Probable | 4 | Media | 8 |
-| **31** | **Deficiencias en rendimiento en tiempo real (lentitud de la app)** | Menor | 2 | Frecuente | 5 | Alta | **10** |
+| 31 | Deficiencias en rendimiento en tiempo real (lentitud de la app) | Seria | 3 | Ocasional | 3 | Media | 9 |
+| 32 | Mal aprovechamiento del potencial de las distintas tecnologías | Menor | 2 | Probable | 4 | Media | 8 |
 | **33** | **No acabar el proyecto para la entrega final** | Catastrófica | 5 | Remota | 2 | Media | **10** |
 | 34 | Pandemia repentina | Seria | 3 | Improbable | 1 | Tolerable | 3 |
 | **35** | **Pérdida de imágenes de incidencias por reinicio o despliegue en la nube (Azure)** | Seria | 3 | Probable | 4 | Alta | **12** |
 | **36** | **Acceso no autorizado a datos sensibles por falta de control en endpoints del servidor** | Crítica | 4 | Ocasional | 3 | Alta | **12** |
-| 37 | Tener la base de datos alojada en una región lejana (ej. Polonia / Norte de Europa) generando ligera latencia de red | Menor | 2 | Ocasional | 3 | Baja | 6 |
-| 38 | Extensiones del navegador (adblockers o traductores) bloqueando peticiones o alterando textos en pruebas locales | Menor | 2 | Remota | 2 | Baja | 4 |
+| 37 | Tener la base de datos alojada en una región lejana (Polonia / Norte de Europa) generando ligera latencia de red | Menor | 2 | Ocasional | 3 | Baja | 6 |
+| 38 | Extensiones del navegador (adblockers o traductores) bloqueando peticiones o alterando textos en pruebas locales | Menor | 2 | Remota | 2 | Tolerable | 4 |
 | 39 | Desajuste de zona horaria (UTC vs CEST) en la visualización de fechas y horas de citas | Insignificante | 1 | Ocasional | 3 | Tolerable | 3 |
 | 40 | Límite diario de envíos o filtro de spam en el servidor de correo en pruebas de recuperación de contraseña | Menor | 2 | Ocasional | 3 | Baja | 6 |
 | 41 | Fallos, caídas o errores en plataformas externas (GitHub, Azure u otros servicios) que interrumpan temporalmente el desarrollo o despliegue | Seria | 3 | Remota | 2 | Baja | 6 |
-| **42** | **Modificación de código en local sin tener el repositorio actualizado (conflictos de fusión, pérdida de cambios o bloqueos de integración)** | Crítica | 4 | Ocasional | 3 | Alta | **12** |
 <br>
 
 ## 2.	Reducción, Supervisión y Gestión del Riesgo (RSGR)
@@ -76,6 +76,16 @@ Aquí analizaremos cada riesgo relevante seleccionado en el apartado anterior, e
 *<u>Supervisión:</u>* Revisión periódica del consumo de memoria del proceso de Spring Boot en el Administrador de Tareas al arrancar la aplicación.
 
 *<u>Gestión:</u>* Reducir el volumen de datos semilla en H2, reiniciar el servidor local para liberar memoria o acelerar la migración a MySQL online.
+
+<br><br> 
+
+- **RIESGO 3: Tener una mala gestión de GitHub (personas trabajando a la vez, modificar en local y no hacer pull o pull,...), provocando conflictos de fusión, pérdida de cambios o bloqueos de integración.**
+
+*<u>Reducción:</u>*  Obligar a todos los integrantes del equipo a ejecutar git pull justo antes de ponerse a programar en su entorno local, git push al terminar de trabajar y avisar al resto del equipo cuando se vayan a poner a trabajar para ejecutar git merge en caso de haber trabajado varias personas a la vez; evitando así conflictos de fusión, pérdida de cambios o bloqueos de integración.
+
+*<u>Supervisión:</u>* Comprobación al inicio de cada sesión de trabajo de que la copia local de cada miembro está sincronizada con la última versión del repositorio.
+
+*<u>Gestión:</u>* Apartar los cambios locales (git stash o rama auxiliar), actualizar la carpeta con git pull e integrar manualmente las modificaciones resolviendo los conflictos en conjunto; o realizar git merge tras hacer el commit para fusionar el main de GitHub modificado con las modificaciones locales.
 
 <br><br>
 
@@ -169,16 +179,6 @@ Aquí analizaremos cada riesgo relevante seleccionado en el apartado anterior, e
 
 <br><br>
 
-- **RIESGO 31: Deficiencias en rendimiento en tiempo real (lentitud de la app).**
-
-*<u>Reducción:</u>* Diseñar consultas JPA directas sin problema N+1, emplear DTOs planos y mantener el frontend en vanilla JS sin dependencias pesadas.
-
-*<u>Supervisión:</u>* Inspeccionar los tiempos de respuesta en la pestaña Network del navegador comprobando latencias inferiores a 300 ms.
-
-*<u>Gestión:</u>* Analizar consultas lentas mediante logs SQL (show-sql=true), añadir índices a columnas clave o implementar paginación.
-
-<br><br>
-
 - **RIESGO 33: No acabar el proyecto para la entrega final.**
 
 *<u>Reducción:</u>* Sprints cortos en Scrum, priorización estricta del MVP y aplicación de fregado de requisitos ante falta de tiempo.
@@ -209,15 +209,6 @@ Aquí analizaremos cada riesgo relevante seleccionado en el apartado anterior, e
 
 <br><br>
 
-- **RIESGO 42: Modificación de código en local sin tener la carpeta del repositorio actualizada.**
-
-*<u>Reducción:</u>* Obligar a todos los integrantes del equipo a ejecutar `git pull` justo antes de ponerse a programar en su entorno local, evitando conflictos de fusión, pérdida de cambios o bloqueos de integración.
-
-*<u>Supervisión:</u>* Comprobación al inicio de cada sesión de trabajo de que la copia local de cada miembro está sincronizada con la última versión del repositorio.
-
-*<u>Gestión:</u>* Apartar los cambios locales (`git stash` o rama auxiliar), actualizar la carpeta con `git pull` e integrar manualmente las modificaciones resolviendo los conflictos en conjunto.
-
-<br><br>
 
 ## 3. Resumen ejecutivo y planificación temporal
 
@@ -226,21 +217,21 @@ Finalmente, resumiremos en la siguiente tabla nuestro plan de actuación de cada
 **Tabla 3: Resumen gestión de riesgos.**
 | Número | Riesgo | Estrategia Principal | Control Scrum | Responsable |
 |---|---|---|---|---|
-| 1 | RAM insuficiente (H2) | Limitar dataset de prueba a valores mínimos | Desarrollo | Equipo |
-| 4 | Problemas migración BD | Probar MySQL en rama experimental; H2 como respaldo | Sprint intermedio | Equipo |
-| 5 | Delegar demasiado en IA (código que falla o no se entiende) | Code review obligatoria; prohibido subir sin entender | Sprint Review | Equipo |
-| 6 | Error conexión Back-Front | Contratos API REST pactados de antemano | Integración | Equipo  |
-| 9 | Falta de comunicación | Canal único y actualización obligatoria de GitHub Projects | Daily / Semanal | Scrum Master / Equipo |
-| 14 | Agotar tokens de IA | Uso responsable y contratación de tarifas de pago si se agotan tokens | Semanal | Equipo |
-| 16 | Olvido del portátil | Pair programming inmediato con un compañero en clase | Presencial | Equipo |
-| 17 | Subida de código defectuoso de compañeros | Prohibido subir código sin comprobar que todo funciona en local | Daily / Push | Equipo |
-| 23 | Desconocimiento de Scrum y tecnologías (retrasos, errores, mala planificación) | Formación cruzada y simplificación de tecnologías | Sprint Planning | Mentores internos |
-| 27 | Código de IA desajustado a nuestra concepción | Prompts fieles a requisitos y revisión funcional antes de integrar | Pull Request | Equipo |
-| 31 | Lentitud de la app | DTOs ligeros, evitar N+1 y añadir índices | Pruebas | Equipo |
-| 33 | No llegar a fecha final | Fregado de requisitos y priorización estricta del MVP | Sprint Planning | Scrum Master / Equipo |
-| 35 | Pérdida de fotos en la nube (Azure) | Almacenamiento persistente en Azure / BD | Despliegue | Equipo |
-| 36 | Acceso no autorizado a endpoints | Filtro de seguridad y roles en backend | Sprint Review | Equipo |
-| 42 | Editar en local sin repositorio actualizado | Obligatorio hacer `git pull` justo antes de empezar a programar | Daily / Push | Equipo |
+1 | RAM insuficiente (H2) | Limitar dataset de prueba a valores mínimos | Desarrollo | Equipo
+3 | Mala gestión de GitHub | Obligatorio avisar y hacer `git pull` antes de empezar a trabajar y `git push` (con previo `git merge` si necesario) al finalizar | Daily | Equipo
+4 | Problemas migración BD | Probar MySQL en rama experimental; H2 como respaldo | Sprint intermedio | Equipo
+5 | Delegar demasiado en IA (código que falla o no se entiende) | Code review obligatoria; prohibido subir sin entender | Sprint Review | Equipo
+6 | Error conexión Back-Front | Contratos API REST pactados de antemano | Integración | Equipo
+9 | Falta de comunicación | Canal único y actualización obligatoria de GitHub Projects | Daily / Semanal | Scrum Master /   Equipo
+14 | Agotar tokens de IA | Uso responsable y contratación de tarifas de pago si se agotan tokens | Semanal | Equipo
+16 | Olvido del portátil | Pair programming inmediato con un compañero en clase | Presencial | Equipo
+17 | Subida de código defectuoso de compañeros | Prohibido subir código sin comprobar que todo funciona en local | Daily / Push | Equipo
+23 | Desconocimiento de Scrum y tecnologías (retrasos, errores, mala planificación) | Formación cruzada y simplificación de tecnologías | Sprint Planning | Mentores internos
+27 | Código de IA desajustado a nuestra concepción | Prompts fieles a requisitos y revisión funcional antes de integrar | Pull Request | Equipo
+33 | No llegar a fecha final | Fregado de requisitos y priorización estricta del MVP | Sprint Planning | Scrum Master /   Equipo
+35 | Pérdida de fotos en la nube (Azure) | Almacenamiento persistente en Azure / BD | Despliegue | Equipo
+36 | Acceso no autorizado a endpoints | Filtro de seguridad y roles en backend | Sprint Review | Equipo
+
 
 
 
