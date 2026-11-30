@@ -12,7 +12,7 @@ Esta es la página recopilatoria oficial de las **Revisiones Técnicas Formales 
 | Tipo de Revisión | Rol de Nuestro Equipo | Carpeta en `Code` | Estado Actual | Actas PDF Disponibles |
 | :--- | :--- | :--- | :---: | :---: |
 | **Revisiones hechas** | Equipo revisor (`Revisadores`) | [`Revisiones/Revisadores/`](https://github.com/Alvaro1331/Proyecto-IS1/tree/main/Revisiones/Revisadores) | **Completadas** | **2 PDFs** (`Better` y `RENFE`) |
-| **Revisiones recibidas** | Equipo revisado (`Revisados`) | [`Revisiones/Revisados/`](https://github.com/Alvaro1331/Proyecto-IS1/tree/main/Revisiones/Revisados) | **Realizadas (pendiente recibir actas)** | **0 PDFs** *(carpeta preparada)* |
+| **Revisiones recibidas** | Equipo revisado (`Revisados`) | [`Revisiones/Revisados/`](https://github.com/Alvaro1331/Proyecto-IS1/tree/main/Revisiones/Revisados) | **1 acta incorporada (1 pendiente)** | **1 PDF** (`Grupo 2`) |
 
 ---
 
@@ -77,11 +77,41 @@ Actas de las **Revisiones Técnicas Formales (RTF)** que nuestro equipo ha lleva
 
 En este apartado se recopilan las actas de las **Revisiones Técnicas Formales (RTF)** que otros grupos realizan sobre nuestro proyecto **MotorFlow** ([`Alvaro1331/Proyecto-IS1`](https://github.com/Alvaro1331/Proyecto-IS1)), junto con el dictamen y los compromisos de mejora derivados.
 
-> **Estado actual:** Las dos sesiones de revisión recibidas ya se han realizado, pero **falta recibir sus actas**. La carpeta [`Revisiones/Revisados/`](https://github.com/Alvaro1331/Proyecto-IS1/tree/main/Revisiones/Revisados) en *Code* está creada y lista (actualmente solo contiene `.gitkeep`); en cuanto recibamos ambas actas y se suban al repositorio, se incorporarán aquí sus enlaces directos.
+> **Estado actual:** Las dos sesiones de revisión recibidas ya se han realizado. El acta del **Grupo 2** ya está incorporada en [`Revisiones/Revisados/`](https://github.com/Alvaro1331/Proyecto-IS1/tree/main/Revisiones/Revisados) y resumida a continuación; queda pendiente recibir y subir el acta de la segunda revisión.
 
 ### Tabla Resumen de Actas Recibidas
 
 | Sesión | Equipo Revisor | Fecha | Dictamen | Documento PDF |
 | :---: | :--- | :---: | :--- | :--- |
-| **RTF Recibida #1** | *Pendiente de incorporar* | *Pendiente* | *Pendiente* | *Pendiente de subida en [`Revisiones/Revisados/`](https://github.com/Alvaro1331/Proyecto-IS1/tree/main/Revisiones/Revisados)* |
+| **RTF Recibida #1** | **Grupo 2** | 29/11/2026 *(online)* | **Concluida con acuerdos** *(8 aceptados, 1 solución alternativa, 1 parcial)* | [📄 Ver en GitHub](https://github.com/Alvaro1331/Proyecto-IS1/blob/main/Revisiones/Revisados/Revisi%C3%B3n%20del%20grupo%202.pdf) · [📥 Descargar desde Wiki](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Revision_del_grupo_2.pdf) |
 | **RTF Recibida #2** | *Pendiente de incorporar* | *Pendiente* | *Pendiente* | *Pendiente de subida en [`Revisiones/Revisados/`](https://github.com/Alvaro1331/Proyecto-IS1/tree/main/Revisiones/Revisados)* |
+
+---
+
+### 2.1. Acta de RTF Recibida — Grupo 2
+
+> **Documentos PDF:**
+> - **[📄 Ver PDF en GitHub (`Revisión del grupo 2.pdf`)](https://github.com/Alvaro1331/Proyecto-IS1/blob/main/Revisiones/Revisados/Revisi%C3%B3n%20del%20grupo%202.pdf)**
+> - **[🔗 Abrir PDF directo (`raw`) desde el repositorio](https://raw.githubusercontent.com/Alvaro1331/Proyecto-IS1/main/Revisiones/Revisados/Revisi%C3%B3n%20del%20grupo%202.pdf)**
+> - **[📥 Descargar PDF directamente desde la Wiki](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Revision_del_grupo_2.pdf)**
+
+* **Proyecto / Repositorio revisado:** MotorFlow (Grupo 3) — [`https://github.com/Alvaro1331/Proyecto-IS1`](https://github.com/Alvaro1331/Proyecto-IS1) *(historias de usuario y gestión de riesgos)*.
+* **Fecha y modalidad de la sesión:** 29/11/2026 · modalidad online.
+* **Dictamen:** **Revisión concluida con acuerdos** *(8 puntos aceptados, 1 solución alternativa aceptada y 1 acuerdo parcial)*.
+* **Equipo revisor (Grupo 2):** Alba Rodríguez de Frutos, Beatriz de Arriba Jaro y Álvaro Mota Martín.
+* **Equipo revisado (Grupo 3 — MotorFlow):** Nicolás Rodríguez Torrevejano, Marcos Arévalo Garrido y Marta Barbero Fuentes.
+* **Objeto de la reunión:** Presentar la revisión del repositorio (historias de usuario y gestión de riesgos) y acordar qué cambios se aceptan, cuáles se adaptan y cuáles no.
+* **Resumen del acta y acuerdos alcanzados:**
+  * **1. Historias de usuario:**
+    * **`H36`:** *Aceptado* — dividir la historia en 4 historias independientes (una por tipo de usuario), separando el inicio de sesión de lo que ve cada perfil.
+    * **`H58`, `H59` y `H61` (justificación INVEST):** *Aceptado* — reescribir las justificaciones sin entrar en detalles internos del proyecto (entidades, anotaciones, archivos).
+    * **`H64`, `H65` y `H66`:** *Aceptado* — reformular los enunciados desde la necesidad y valor para el usuario, trasladando los detalles técnicos (*hash con salt*, sesión segura, carpeta temporal, Azure App Service) a los criterios de aceptación.
+  * **2. Gestión de riesgos:**
+    * **`Riesgo 17` (*Problemas en el código de otros compañeros*):** *Aceptado* — dividirlo en 2 riesgos: (1) subir código que no funciona (prohibir subir sin comprobar que todo funciona) y (2) modificar código en local sin actualizar el repositorio (obligar a hacer `pull` antes de programar).
+    * **`Riesgo 23` (*Desconocimiento de métodos de gestión*):** *Aceptado* — detallar las consecuencias concretas de no seguir los métodos Scrum.
+    * **`Riesgo 27` (*Fallos en el código de la IA*) y solapamiento con `Riesgo 5`:** *Aceptado* — redefinir el riesgo 27 para cubrir los casos en que el código generado por la IA no se ajuste a lo que el equipo necesita (dejando en el riesgo 5 el código que no funciona), eliminando el solapamiento.
+    * **`Riesgo 32` (*No aprovechar el potencial de las tecnologías*):** *Solución distinta (aceptada)* — se elimina al quedar ya cubierto dentro de otros riesgos existentes.
+    * **Indicadores de supervisión (`Riesgos 23, 27 y 32`):** *Aceptado* — definir indicadores medibles al reformular los riesgos 23 y 27 (al eliminarse el 32, deja de aplicar).
+    * **Cobertura incompleta (dependencias externas: GitHub, Azure…):** *Acuerdo parcial* — se añade a la lista inicial de riesgos a contemplar, sin gestión individual por priorización de Pareto (20/80).
+    * **Contingencia del `Riesgo 14` (*presupuesto de tokens de IA*):** *Aceptado* — sustituir la rotación de cuentas por pagar las tarifas de las compañías de IA para obtener más tokens en caso de agotarlos.
+* **Compromisos y cierre:** El grupo revisado (MotorFlow) aplicará en el repositorio los cambios acordados y ambos grupos dan por concluida la revisión.
