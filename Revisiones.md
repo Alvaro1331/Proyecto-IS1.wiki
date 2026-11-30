@@ -12,7 +12,7 @@ Esta es la página recopilatoria oficial de las **Revisiones Técnicas Formales 
 | Tipo de Revisión | Rol de Nuestro Equipo | Carpeta en `Code` | Estado Actual | Actas PDF Disponibles |
 | :--- | :--- | :--- | :---: | :---: |
 | **Revisiones hechas** | Equipo revisor (`Revisadores`) | [`Revisiones/Revisadores/`](https://github.com/Alvaro1331/Proyecto-IS1/tree/main/Revisiones/Revisadores) | **Completadas** | **2 PDFs** (`Better` y `RENFE`) |
-| **Revisiones recibidas** | Equipo revisado (`Revisados`) | [`Revisiones/Revisados/`](https://github.com/Alvaro1331/Proyecto-IS1/tree/main/Revisiones/Revisados) | **Pendiente de subida** | **0 PDFs** *(carpeta preparada)* |
+| **Revisiones recibidas** | Equipo revisado (`Revisados`) | [`Revisiones/Revisados/`](https://github.com/Alvaro1331/Proyecto-IS1/tree/main/Revisiones/Revisados) | **Realizadas (pendiente recibir actas)** | **0 PDFs** *(carpeta preparada)* |
 
 ---
 
@@ -77,7 +77,7 @@ Actas de las **Revisiones Técnicas Formales (RTF)** que nuestro equipo ha lleva
 
 En este apartado se recopilan las actas de las **Revisiones Técnicas Formales (RTF)** que otros grupos realizan sobre nuestro proyecto **MotorFlow** ([`Alvaro1331/Proyecto-IS1`](https://github.com/Alvaro1331/Proyecto-IS1)), junto con el dictamen y los compromisos de mejora derivados.
 
-> **Estado actual:** La carpeta [`Revisiones/Revisados/`](https://github.com/Alvaro1331/Proyecto-IS1/tree/main/Revisiones/Revisados) en *Code* está creada y lista para alojar las actas recibidas, pero **actualmente aún no contiene archivos PDF** (solo `.gitkeep`). En cuanto los grupos revisores entreguen las actas y se suban al repositorio, se incorporarán aquí sus enlaces directos y su resumen.
+> **Estado actual:** Las dos sesiones de revisión recibidas ya se han realizado, pero **falta recibir sus actas**. La carpeta [`Revisiones/Revisados/`](https://github.com/Alvaro1331/Proyecto-IS1/tree/main/Revisiones/Revisados) en *Code* está creada y lista (actualmente solo contiene `.gitkeep`); en cuanto recibamos ambas actas y se suban al repositorio, se incorporarán aquí sus enlaces directos.
 
 ### Tabla Resumen de Actas Recibidas
 

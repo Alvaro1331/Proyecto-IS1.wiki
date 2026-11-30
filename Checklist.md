@@ -8,7 +8,7 @@ Su objetivo es servir tanto de **lista de comprobación interna del equipo** (*D
 
 | Área Auditada en las RRTTFF | Estado | Métrica / Evidencia Principal Verificada | Enlace Directo |
 | :--- | :---: | :--- | :--- |
-| **1. Historias de Usuario (INVEST)** | **CUMPLE** | **44 entradas** documentadas (42 HU + 2 Épicas: 37 en `Done` y 7 en `Sin iniciar`) + PDF recopilatorio | [Ver HU](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Historias-de-Usuario) · [Tablero](https://github.com/users/Alvaro1331/projects/2) |
+| **1. Historias de Usuario (INVEST)** | **CUMPLE** | **44 entradas** documentadas (42 HU + 2 Épicas: 44 en `Done` y 0 en `Sin iniciar`) + PDF recopilatorio | [Ver HU](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Historias-de-Usuario) · [Tablero](https://github.com/users/Alvaro1331/projects/2) |
 | **2. Arquitectura y Código (DoD)** | **CUMPLE** | Backend **Java 17 + Spring Boot 3**, BD **MySQL 8** y Frontend **HTML/CSS/JS** sincronizados | [Ver Repositorio](https://github.com/Alvaro1331/Proyecto-IS1) |
 | **3. Seguridad y Roles (RBAC / BCrypt)** | **CUMPLE** | RBAC, localizador de 8 caracteres y cifrado BCrypt de contraseñas (`HU #64`) verificados | [Ver Pruebas](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Pruebas-Unitarias) |
 | **4. Pruebas Unitarias y TDD** | **CUMPLE** | **60/60 pruebas unitarias en verde** (0 fallos, 0 errores) con JUnit 5, Mockito y patrón AAA | [Ver Pruebas](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Pruebas-Unitarias) |
@@ -39,8 +39,8 @@ Lista de verificación aplicada a cada Historia de Usuario antes de darla por v�
 - [x] **Prioridad asignada y justificada:** Clasificada en **`ALTA`** (16 historias críticas para el núcleo y la seguridad), **`MEDIA`** (23 historias importantes para la operativa diaria) o **`BAJA`** (5 mejoras complementarias), con su explicación en el cuerpo de la historia.
 - [x] **Tamaño asignado y justificado:** Dimensionado en **`PEQUEÑO`** (~1 día, 18 historias), **`MEDIA`** (2–3 días, 19 historias) o **`GRANDE`** (+3 días dentro del sprint, 7 entradas incluidas las 2 Épicas `#14` y `#36`), detallando el alcance técnico en backend y frontend.
 - [x] **Sincronización real del estado en GitHub Projects:** Se ha verificado cada historia frente al código fuente real del repositorio:
-  - [x] **37 historias en `Done`:** Implementadas en `backend/` y `frontend/`, probadas y con su *Issue* cerrada (`#2`–`#36` incluyendo las Épicas `#14` y `#36`, las hijas `#68`–`#70` y `#4`, más `#62`, `#63` y `#64`).
-  - [x] **7 historias en `Sin iniciar` / `Pendiente`:** Recientemente añadidas al Product Backlog para futuros sprints evolutivos (`#58`, `#59`, `#60`, `#61`, `#65`, `#66` y `#67`).
+  - [x] **44 entradas en `Done`:** Todas las historias implementadas en `backend/` y `frontend/` y probadas (`#2`–`#36` incluyendo las Épicas `#14` y `#36` y las hijas `#68`–`#70` y `#4`, más `#58`, `#59`, `#60`, `#61`, `#62`, `#63`, `#64`, `#65`, `#66` y `#67`).
+  - [x] **0 historias en `Sin iniciar` / `Pendiente`:** Todo el catálogo actual de Historias de Usuario está completado y verificado frente al código fuente.
 - [x] **Documento PDF para RRTTFF:** Catálogo completo compilado en [`Historias_de_usuario/DOCUMENTO_HISTORIAS_DE_USUARIO.pdf`](https://raw.githubusercontent.com/Alvaro1331/Proyecto-IS1/main/Historias_de_usuario/DOCUMENTO_HISTORIAS_DE_USUARIO.pdf) y sincronizado con la página [Historias de Usuario](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Historias-de-Usuario) de la Wiki.
 
 ---

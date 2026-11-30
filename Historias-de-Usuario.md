@@ -10,7 +10,7 @@ Esta es la página recopilatoria oficial con **todas las Historias de Usuario** 
 ## 1. Resumen del Tablero HISTORIAS DE USUARIO
 
 * **Total de Historias de Usuario:** **44** (42 Historias ejecutables + 2 Épicas: `#14` dividida en `#29` y `#30`, y `#36` dividida en `#68`, `#69`, `#70` y `#4`).
-* **Estado actual verificado frente al código fuente:** **37 en `Done`** · **7 pendientes / `Sin iniciar`** (`#58`, `#59`, `#60`, `#61`, `#65`, `#66`, `#67`) · 0 en `Planning` / `In Progress` / `In review`.
+* **Estado actual verificado frente al código fuente:** **44 en `Done`** · **0 pendientes / `Sin iniciar`** · 0 en `Planning` / `In Progress` / `In review`.
 * **Distribución por Prioridad:** **16 Alta** · **23 Media** · **5 Baja**.
 * **Distribución por Tamaño:** **7 Grande (+3 días)** · **19 Media (2–3 días)** · **18 Pequeño (1 día)**.
 ---
@@ -53,16 +53,16 @@ Esta es la página recopilatoria oficial con **todas las Historias de Usuario** 
 | **HU #68** | Inicio de sesión de administrador *(Hija de Épica #36)* | Administrador | **ALTA** | PEQUEÑO | **Done** | [#68](https://github.com/Alvaro1331/Proyecto-IS1/issues/68) |
 | **HU #69** | Inicio de sesión de recepcionista *(Hija de Épica #36)* | Recepcionista | **ALTA** | PEQUEÑO | **Done** | [#69](https://github.com/Alvaro1331/Proyecto-IS1/issues/69) |
 | **HU #70** | Inicio de sesión de mecánico *(Hija de Épica #36)* | Mecánico | **ALTA** | PEQUEÑO | **Done** | [#70](https://github.com/Alvaro1331/Proyecto-IS1/issues/70) |
-| **HU #58** | Recepción de un vehículo con cita previa y apertura automática de orden de reparación | Recepcionista | **MEDIA** | PEQUEÑO | **Sin iniciar** | [#58](https://github.com/Alvaro1331/Proyecto-IS1/issues/58) |
-| **HU #59** | Edición de datos, cambio de rol y baja de empleados del taller | Administrador | **MEDIA** | PEQUEÑO | **Sin iniciar** | [#59](https://github.com/Alvaro1331/Proyecto-IS1/issues/59) |
-| **HU #60** | Edición de datos comerciales y baja de materiales en el inventario del almacén | Administrador | **MEDIA** | PEQUEÑO | **Sin iniciar** | [#60](https://github.com/Alvaro1331/Proyecto-IS1/issues/60) |
-| **HU #61** | Edición de datos y baja de fichas de clientes y vehículos registrados | Recepcionista | **MEDIA** | MEDIA | **Sin iniciar** | [#61](https://github.com/Alvaro1331/Proyecto-IS1/issues/61) |
+| **HU #58** | Recepción de un vehículo con cita previa y apertura automática de orden de reparación | Recepcionista | **MEDIA** | PEQUEÑO | **Done** | [#58](https://github.com/Alvaro1331/Proyecto-IS1/issues/58) |
+| **HU #59** | Edición de datos, cambio de rol y baja de empleados del taller | Administrador | **MEDIA** | PEQUEÑO | **Done** | [#59](https://github.com/Alvaro1331/Proyecto-IS1/issues/59) |
+| **HU #60** | Edición de datos comerciales y baja de materiales en el inventario del almacén | Administrador | **MEDIA** | PEQUEÑO | **Done** | [#60](https://github.com/Alvaro1331/Proyecto-IS1/issues/60) |
+| **HU #61** | Edición de datos y baja de fichas de clientes y vehículos registrados | Recepcionista | **MEDIA** | MEDIA | **Done** | [#61](https://github.com/Alvaro1331/Proyecto-IS1/issues/61) |
 | **HU #62** | Cancelación de reparación tras rechazo de presupuesto y retirada del vehículo | Cliente / Recepción | **ALTA** | MEDIA | **Done** | [#62](https://github.com/Alvaro1331/Proyecto-IS1/issues/62) |
 | **HU #63** | Gestión presencial o telefónica de presupuestos para clientes sin cuenta | Recepción / Admin | **ALTA** | PEQUEÑO | **Done** | [#63](https://github.com/Alvaro1331/Proyecto-IS1/issues/63) |
 | **HU #64** | Seguridad en contraseñas | Todos los Roles | **ALTA** | MEDIA | **Done** | [#64](https://github.com/Alvaro1331/Proyecto-IS1/issues/64) |
 | **HU #65** | Autenticación y control de accesos en el servidor | Todos los Roles | **ALTA** | GRANDE | **Done** | [#65](https://github.com/Alvaro1331/Proyecto-IS1/issues/65) |
 | **HU #66** | Almacenamiento permanente de fotos de incidencias en despliegue | Mecánico / Recepción | **MEDIA** | MEDIA | **Done** | [#66](https://github.com/Alvaro1331/Proyecto-IS1/issues/66) |
-| **HU #67** | Edición del perfil personal, contraseña y datos fiscales desde el área de cliente | Cliente | **MEDIA** | PEQUEÑO | **Sin iniciar** | [#67](https://github.com/Alvaro1331/Proyecto-IS1/issues/67) |
+| **HU #67** | Edición del perfil personal, contraseña y datos fiscales desde el área de cliente | Cliente | **MEDIA** | PEQUEÑO | **Done** | [#67](https://github.com/Alvaro1331/Proyecto-IS1/issues/67) |
 
 ---
 
@@ -913,7 +913,7 @@ Esta historia cumple el criterio INVEST de forma clara y adaptada a nuestro proy
 ---
 
 ### HU #58 — Recepción de un vehículo con cita previa y apertura automática de orden de reparación
-**Estado:** `Sin iniciar` · **Prioridad:** `MEDIA` · **Tamaño:** `PEQUEÑO` · **Enlace:** [Issue #58](https://github.com/Alvaro1331/Proyecto-IS1/issues/58)
+**Estado:** `Done` · **Prioridad:** `MEDIA` · **Tamaño:** `PEQUEÑO` · **Enlace:** [Issue #58](https://github.com/Alvaro1331/Proyecto-IS1/issues/58)
 > Como recepcionista del taller, quiero poder convertir una cita previa confirmada directamente en una nueva orden de reparación con un solo clic cuando el cliente entrega el vehículo, para agilizar la atención en mostrador, evitar volver a teclear manualmente los datos del vehículo y el motivo de la avería, y mantener la trazabilidad entre la agenda de citas y el trabajo real del taller.
 #### Justificación como Historia de Usuario
 Esta historia cumple íntegramente con el criterio INVEST:
@@ -935,7 +935,7 @@ Esta historia cumple íntegramente con el criterio INVEST:
 - **Tamaño (Pequeño):** Es una tarea de baja complejidad y sin incertidumbre técnica porque reutiliza componentes ya construidos: la entidad `CitaPrevia` ya tiene el campo `reparacionId`, en backend solo requiere `POST /api/citas/{id}/recepcionar` reutilizando `reparacionService.crearReparacion(...)`, y en frontend añadir el botón de acción en la tabla del calendario de `dashboard-recepcionista.html`.
 ---
 ### HU #59 — Edición de datos, cambio de rol y baja de empleados del taller
-**Estado:** `Sin iniciar` · **Prioridad:** `MEDIA` · **Tamaño:** `PEQUEÑO` · **Enlace:** [Issue #59](https://github.com/Alvaro1331/Proyecto-IS1/issues/59)
+**Estado:** `Done` · **Prioridad:** `MEDIA` · **Tamaño:** `PEQUEÑO` · **Enlace:** [Issue #59](https://github.com/Alvaro1331/Proyecto-IS1/issues/59)
 > Como administrador del taller, quiero poder modificar los datos personales, el rol o la contraseña de un empleado registrado, así como darlo de baja del sistema, para mantener actualizada la plantilla del taller, corregir errores cometidos durante el alta y revocar el acceso a trabajadores que ya no formen parte de la empresa.
 #### Justificación como Historia de Usuario
 Esta historia cumple íntegramente con el criterio INVEST:
@@ -957,7 +957,7 @@ Esta historia cumple íntegramente con el criterio INVEST:
 - **Tamaño (Pequeño):** Funcionalidad acotada a una sola entidad (`Usuario`) sin nuevas tablas SQL: añadir `PUT /api/usuarios/{id}` y `DELETE /api/usuarios/{id}` en `UsuarioController` / `UsuarioService` (con validación de email único y desvinculación segura de reparaciones) y la columna de acciones con modal de edición en `dashboard-admin.html`.
 ---
 ### HU #60 — Edición de datos comerciales y baja de materiales en el inventario del almacén
-**Estado:** `Sin iniciar` · **Prioridad:** `MEDIA` · **Tamaño:** `PEQUEÑO` · **Enlace:** [Issue #60](https://github.com/Alvaro1331/Proyecto-IS1/issues/60)
+**Estado:** `Done` · **Prioridad:** `MEDIA` · **Tamaño:** `PEQUEÑO` · **Enlace:** [Issue #60](https://github.com/Alvaro1331/Proyecto-IS1/issues/60)
 > Como administrador del taller, quiero poder modificar el nombre, la descripción técnica y el precio unitario de los materiales del catálogo, así como dar de baja repuestos descatalogados, para mantener actualizadas las tarifas de las piezas ante cambios de precio de los proveedores, corregir errores tipográficos en el almacén y limpiar el catálogo de repuestos que ya no se utilizan.
 #### Justificación como Historia de Usuario
 Esta historia cumple íntegramente con el criterio INVEST:
@@ -979,7 +979,7 @@ Esta historia cumple íntegramente con el criterio INVEST:
 - **Tamaño (Pequeño):** No requiere modificar el esquema de la base de datos: añadir `PUT /api/materiales/{id}` y `DELETE /api/materiales/{id}` en `MaterialController` / `MaterialService` (validando en `ReparacionMaterialRepository.findByMaterialId(id)` que no se borren materiales con historial) e incorporar el modal y botones en `dashboard-admin.html`.
 ---
 ### HU #61 — Edición de datos y baja de fichas de clientes y vehículos registrados
-**Estado:** `Sin iniciar` · **Prioridad:** `MEDIA` · **Tamaño:** `MEDIA` · **Enlace:** [Issue #61](https://github.com/Alvaro1331/Proyecto-IS1/issues/61)
+**Estado:** `Done` · **Prioridad:** `MEDIA` · **Tamaño:** `MEDIA` · **Enlace:** [Issue #61](https://github.com/Alvaro1331/Proyecto-IS1/issues/61)
 > Como recepcionista del taller, quiero poder modificar los datos de contacto y fiscales de un cliente, así como corregir la matrícula, marca, modelo o año de un vehículo registrado (o eliminarlo si se dio de alta por error), para subsanar erratas cometidas durante la recepción en mostrador, mantener actualizados los teléfonos y matrículas del taller y evitar registros basura en la base de datos.
 #### Justificación como Historia de Usuario
 Esta historia cumple íntegramente con el criterio INVEST:
@@ -1064,7 +1064,7 @@ Esta historia cumple íntegramente con el criterio INVEST adaptado a nuestro pro
 - **Tamaño (Medio):** Supone un esfuerzo moderado (2–3 días) que incluye añadir la librería de codificación BCrypt en el backend (`spring-security-crypto`), adaptar los servicios de alta, login, recuperación de clave y confirmación de presupuestos (`UsuarioService`, `ClienteService`, `RecuperacionPasswordService`, `ReparacionService` y `DatosPrueba`), añadir la validación de fortaleza mínima y cubrir todos los casos con pruebas unitarias.
 ---
 ### HU #65 — Autenticación y control de accesos en el servidor
-**Estado:** `Sin iniciar` · **Prioridad:** `ALTA` · **Tamaño:** `GRANDE` · **Enlace:** [[Issue #65](https://www.google.com/search?q=https://github.com/Alvaro1331/Proyecto-IS1/issues/65)](https://www.google.com/search?q=https://github.com/Alvaro1331/Proyecto-IS1/issues/65)
+**Estado:** `Done` · **Prioridad:** `ALTA` · **Tamaño:** `GRANDE` · **Enlace:** [Issue #65](https://github.com/Alvaro1331/Proyecto-IS1/issues/65)
 > Como usuario autenticado del taller (recepcionista, mecánico, cliente o administrador), quiero que el servidor compruebe mi identidad y mis permisos en cada consulta o cambio que solicito (a través de una sesión segura o clave digital temporal), y no solo fiándose de lo que muestra el navegador, para impedir que personas no autorizadas puedan espiar, descargar o borrar datos confidenciales (como fichas de clientes, facturas o gastos de reparaciones) saltándose la página web.
 > 
 > 
@@ -1091,7 +1091,7 @@ Esta historia cumple íntegramente con el criterio INVEST con un lenguaje cercan
 
 
 
-**Estado:** `Sin iniciar` · **Prioridad:** `MEDIA` · **Tamaño:** `MEDIA` · **Enlace:** [[Issue #66](https://www.google.com/search?q=https://github.com/Alvaro1331/Proyecto-IS1/issues/66)](https://www.google.com/search?q=https://github.com/Alvaro1331/Proyecto-IS1/issues/66)
+**Estado:** `Done` · **Prioridad:** `MEDIA` · **Tamaño:** `MEDIA` · **Enlace:** [Issue #66](https://github.com/Alvaro1331/Proyecto-IS1/issues/66)
 
 > Como usuario del taller (mecánico, recepcionista o cliente), quiero que las fotografías de averías e incidencias subidas a la aplicación se guarden de forma duradera y permanente (y no solo en una carpeta temporal del servidor), para que las imágenes nunca se pierdan tras actualizar la aplicación o reiniciarse el servicio en la nube en Azure App Service.
 > 
@@ -1144,7 +1144,7 @@ Esta historia de usuario cumple de forma completa y práctica con los criterios 
 ---
 
 ### HU #67 — Edición del perfil personal, contraseña y datos fiscales desde el área de cliente
-**Estado:** `Sin iniciar` · **Prioridad:** `MEDIA` · **Tamaño:** `PEQUEÑO` · **Enlace:** [Issue #67](https://github.com/Alvaro1331/Proyecto-IS1/issues/67)
+**Estado:** `Done` · **Prioridad:** `MEDIA` · **Tamaño:** `PEQUEÑO` · **Enlace:** [Issue #67](https://github.com/Alvaro1331/Proyecto-IS1/issues/67)
 
 > Como cliente registrado del taller, quiero poder editar mis datos de contacto (nombre, correo y teléfono), cambiar mi contraseña de acceso y completar mi DNI/CIF y dirección fiscal desde mi panel personal, para mantener mi información al día sin depender de recepción y dejar preparados mis datos fiscales por adelantado para agilizar la emisión de mis facturas cuando recoja el vehículo.
 

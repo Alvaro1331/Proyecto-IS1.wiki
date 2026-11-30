@@ -17,7 +17,57 @@ Por último, de cara a la recta final del sprint dedicada a las Revisiones Técn
 
 
 
-## Sprint review:
+## Sprint Review:
 
+En este quinto sprint hemos cumplido con creces los objetivos marcados en el Sprint Planning, cerrando el conjunto principal de funcionalidades operativas del taller, reforzando la seguridad y la arquitectura de producción en Azure, corrigiendo los bugs detectados en la auditoría interna y completando la fase de Revisiones Técnicas Formales (RRTTFF).
 
-## Sprint retrospective:
+Durante la revisión del incremento hemos verificado las siguientes entregas:
+
+- **Operativa avanzada del taller y seguimiento técnico:**
+  - Ordenación dinámica de prioridad de vehículos por orden de llegada, tiempo estimado y uso de piezas (**HU #7**).
+  - Registro cronológico de espera de vehículos en estado `PENDIENTE` (**HU #8**).
+  - Temporizador interactivo de mano de obra (`Iniciar` / `Pausar` / `Terminar`) con persistencia en servidor y bloqueo de tareas simultáneas (**HU #19**).
+  - Supervisión administrativa de tiempos por mecánico con filtros por operario/período y control de acceso RBAC (**HU #20**).
+  - Historial técnico de reparaciones concluidas por vehículo en modo solo lectura para mecánicos (**HU #21**).
+- **Flujo completo de clientes, citas previas y presupuestos:**
+  - Acceso público a la solicitud de citas previas desde la portada (`index.html` y `cita-previa.html`) para clientes sin cuenta.
+  - Auto-vinculación automática de las reparaciones existentes al registrarse un cliente con su teléfono (`ClienteService.java`).
+  - Gestión presencial o telefónica de presupuestos por parte de recepción y administración para clientes sin cuenta web (**HU #63**).
+  - Cancelación definitiva de una reparación tras rechazo de presupuesto mediante el nuevo estado `CANCELADA`, retirando el vehículo de las listas activas sin generar factura (**HU #62**).
+- **Gestión integral de entidades y ciclo CRUD del taller (pasadas a `Done`):**
+  - Conversión directa de una cita previa confirmada en orden de reparación (**HU #58**).
+  - Edición de datos, cambio de rol y baja segura de empleados (**HU #59**).
+  - Edición comercial y baja protegida de materiales del inventario (**HU #60**).
+  - Edición de datos y baja protegida de fichas de clientes y vehículos (**HU #61**).
+  - Edición del perfil personal, cambio seguro de contraseña y datos fiscales desde el área de cliente (**HU #67**).
+- **Seguridad y arquitectura preparada para producción:**
+  - Cifrado irreversible de contraseñas con **BCrypt**, política mínima de fortaleza y migración automática de credenciales heredadas (**HU #64**).
+  - Autenticación por sesión/token Bearer y control de accesos en servidor mediante `@RequiereRol` e interceptor de seguridad (**HU #65**).
+  - Almacenamiento permanente de fotografías de incidencias en base de datos para evitar pérdidas tras reinicios o redespliegues en Azure App Service (**HU #66**).
+- **Corrección de bugs, deuda técnica y batería de pruebas (TDD):**
+  - Resolución de inconsistencias y fallos detectados en el código: eliminación de la doble contabilidad en gastos de Tesorería (`gastosMateriales`), inmutabilidad de facturas ya cerradas/cobradas al modificar tarifas en `ConfiguracionTallerService`, corrección del filtro de «Vehículos en Taller» y selector para coches con más de una reparación, suma del `impactoPrecio` de incidencias en la factura final, sustitución de URLs hardcodeadas a `localhost:8080` en los correos de notificación por resolución dinámica para Azure, eliminación de la duplicación entre `frontend/` y `backend/src/main/resources/static/` (automatizando la copia con `maven-resources-plugin` en `pom.xml`) y actualización del `README.md` al diseño real (azul con modo claro/oscuro y 5 pestañas en recepción).
+  - Ampliación y reordenación de la suite automatizada en `PruebasUnitariasTest.java` siguiendo TDD hasta alcanzar **84 pruebas unitarias** ordenadas por Historia de Usuario, con su documentación HTML y PDF actualizada.
+- **Documentación, Wiki y Revisiones Técnicas Formales (RRTTFF):**
+  - Actualización del catálogo de Historias de Usuario bajo criterios INVEST (reflejando el paso a `Done` de todas las historias implementadas), del Plan de Gestión de Riesgos, de la Checklist y creación del nuevo apartado **Revisiones** en la Wiki y la carpeta `Revisiones/` en el repositorio.
+  - Realización de las **dos revisiones como equipo revisor** (Proyecto *Better* y Proyecto *RENFE*), cuyas actas PDF ya están publicadas tanto en `Revisiones/Revisadores/` como en la Wiki, y realización de las **dos revisiones recibidas como equipo revisado**, quedando únicamente pendiente recibir sus actas para incorporarlas a `Revisiones/Revisados/` y a la Wiki.
+
+## Sprint Retrospective:
+
+Tras evaluar nuestro desempeño como equipo durante este quinto sprint, hemos recogido las siguientes conclusiones:
+
+### Lo que ha salido bien (Qué mantener)
+
+- **Gran organización y ritmo de trabajo del equipo:** hemos sabido repartir con claridad el desarrollo de funcionalidades, las correcciones de bugs, las pruebas TDD, la documentación y las RRTTFF, avanzando en paralelo sin bloqueos hasta completar tanto el alcance previsto como historias adicionales del backlog (`HU #58`–`#61` y `#67`).
+- **Gestión ágil de las Revisiones Técnicas Formales:** hemos planificado y completado a tiempo las dos sesiones como revisadores (con sus actas entregadas y subidas a la Wiki) y las dos sesiones en las que hemos sido revisados, a falta únicamente de recibir las actas correspondientes.
+- **Uso eficaz de TDD, GitHub y automatización del build:** disponer de 84 pruebas unitarias, historial limpio en Git y la copia automática de `frontend/` mediante Maven nos ha permitido detectar errores con rapidez y mantener el repositorio más limpio.
+
+### Problemas encontrados (Qué mejorar)
+
+- **Incidencia en la API tras eliminar las carpetas duplicadas (`500 Internal Server Error` por CORS en Spring Boot 3):** al eliminar los archivos duplicados de `backend/src/main/resources/static/` (dejando `frontend/` como única fuente de verdad copiada automáticamente con `maven-resources-plugin`), todas las peticiones a `/api/**` (login, reparaciones, materiales, citas, etc.) empezaron a devolver error `500`. Inicialmente pareció una confusión al borrar carpetas duplicadas, pero al investigar comprobamos que `frontend/` y `static/` eran 100 % idénticos y que Azure seguía sirviendo bien el HTML/CSS/JS (`200 OK`); la causa real fue haber añadido en ese mismo cambio una configuración CORS global en `WebConfig.java` con `.allowedOriginPatterns("*")` y `.allowCredentials(true)` mientras los 9 controladores REST conservaban `@CrossOrigin(origins = "*")` —una combinación ilegal en Spring Boot 3 que lanza `IllegalArgumentException` antes siquiera de entrar en el controlador—. Aunque pudimos diagnosticarlo y solucionarlo rápidamente cambiando los 9 controladores a `originPatterns`, nos enseñó el riesgo de combinar limpiezas de estructura y cambios de seguridad/CORS sin probar inmediatamente la API completa en ejecución.
+- **Desfase temporal al actualizar estados en la Wiki:** varias historias ya terminadas y probadas (`HU #58`–`#61`, `#65`, `#66` y `#67`) quedaron marcadas durante unos días como `Sin iniciar` en las tablas de la Wiki hasta que se sincronizaron al cierre del sprint.
+
+### Compromisos de mejora para el Sprint 6
+
+- **Verificación de extremo a extremo tras cambios transversales:** siempre que modifiquemos configuración global (`pom.xml`, `WebConfig.java`, CORS o interceptores de seguridad), arrancar la aplicación y comprobar manualmente los endpoints principales (`/api/**`) además de pasar los tests unitarios antes de dar el cambio por definitivo.
+- **Integrar y atender las actas de las revisiones recibidas:** incorporar a `Revisiones/Revisados/` y a la página `Revisiones` de la Wiki las dos actas en cuanto las recibamos, y priorizar en el Sprint 6 las mejoras o correcciones que se deriven de ellas.
+- **Actualizar estados en la Wiki como parte de la *Definition of Done*:** sincronizar en el mismo momento el estado (`Done`) y los contadores de la Wiki y del tablero en cuanto se cierre una Historia de Usuario.
