@@ -16,10 +16,9 @@ Durante esta fase técnica tuvimos un pequeño problema con los endpoints al apo
 Por último, de cara a la recta final del sprint dedicada a las Revisiones Técnicas Formales, dejamos preparada la carpeta Revisiones dividida en Revisadores y Revisados incoporando las actas de las revisiones tanto las recibidas como revisados y las dadas como revisadores, asi como nuestra checklist y documentos de valor.
 
 
-
 ## Sprint Review:
 
-En este quinto sprint hemos cumplido con creces los objetivos marcados en el Sprint Planning, cerrando el conjunto principal de funcionalidades operativas del taller, reforzando la seguridad y la arquitectura de producción en Azure, corrigiendo los bugs detectados en la auditoría interna y completando la fase de Revisiones Técnicas Formales (RRTTFF).
+En este quinto sprint hemos cumplido con creces los objetivos marcados en el Sprint Planning, cerrando el conjunto principal de funcionalidades operativas del taller, reforzando la seguridad y la arquitectura de producción en Azure, corrigiendo los bugs e incidencias detectadas y completando la fase de Revisiones Técnicas Formales (RRTTFF).
 
 Durante la revisión del incremento hemos verificado las siguientes entregas:
 
@@ -44,26 +43,31 @@ Durante la revisión del incremento hemos verificado las siguientes entregas:
   - Cifrado irreversible de contraseñas con **BCrypt**, política mínima de fortaleza y migración automática de credenciales heredadas (**HU #64**).
   - Autenticación por sesión/token Bearer y control de accesos en servidor mediante `@RequiereRol` e interceptor de seguridad (**HU #65**).
   - Almacenamiento permanente de fotografías de incidencias en base de datos para evitar pérdidas tras reinicios o redespliegues en Azure App Service (**HU #66**).
-- **Corrección de bugs, deuda técnica y batería de pruebas (TDD):**
+- **Corrección de bugs, incidencias técnicas, deuda técnica y batería de pruebas (TDD):**
   - Resolución de inconsistencias y fallos detectados en el código: eliminación de la doble contabilidad en gastos de Tesorería (`gastosMateriales`), inmutabilidad de facturas ya cerradas/cobradas al modificar tarifas en `ConfiguracionTallerService`, corrección del filtro de «Vehículos en Taller» y selector para coches con más de una reparación, suma del `impactoPrecio` de incidencias en la factura final, sustitución de URLs hardcodeadas a `localhost:8080` en los correos de notificación por resolución dinámica para Azure, eliminación de la duplicación entre `frontend/` y `backend/src/main/resources/static/` (automatizando la copia con `maven-resources-plugin` en `pom.xml`) y actualización del `README.md` al diseño real (azul con modo claro/oscuro y 5 pestañas en recepción).
+  - Resolución de la incidencia en la API (`500 Internal Server Error` en `/api/**` al combinar una configuración CORS global en `WebConfig.java` con `.allowedOriginPatterns("*")` y `.allowCredentials(true)` mientras los nueve controladores REST mantenían `@CrossOrigin(origins = "*")` en Spring Boot 3): se localizó el origen con el control de versiones en Git y se corrigió actualizando los controladores a `originPatterns`, dejando el servicio y el despliegue en Azure operativos.
   - Ampliación y reordenación de la suite automatizada en `PruebasUnitariasTest.java` siguiendo TDD hasta alcanzar **84 pruebas unitarias** ordenadas por Historia de Usuario, con su documentación HTML y PDF actualizada.
 - **Documentación, Wiki y Revisiones Técnicas Formales (RRTTFF):**
   - Actualización del catálogo de Historias de Usuario bajo criterios INVEST (reflejando el paso a `Done` de todas las historias implementadas), del Plan de Gestión de Riesgos, de la Checklist y creación del nuevo apartado **Revisiones** en la Wiki y la carpeta `Revisiones/` en el repositorio.
   - Realización de las **dos revisiones como equipo revisor** (Proyecto *Better* y Proyecto *RENFE*), cuyas actas PDF ya están publicadas tanto en `Revisiones/Revisadores/` como en la Wiki, y realización de las **dos revisiones recibidas como equipo revisado**, quedando únicamente pendiente recibir sus actas para incorporarlas a `Revisiones/Revisados/` y a la Wiki.
 
+---
+
 ## Sprint Retrospective:
 
-Tras evaluar nuestro desempeño como equipo durante este quinto sprint, hemos recogido las siguientes conclusiones:
+Tras evaluar nuestro desempeño y dinámica de trabajo como equipo durante este quinto sprint, hemos recogido las siguientes conclusiones:
 
 ### Lo que ha salido bien (Qué mantener)
 
 - **Gran organización y ritmo de trabajo del equipo:** hemos sabido repartir con claridad el desarrollo de funcionalidades, las correcciones de bugs, las pruebas TDD, la documentación y las RRTTFF, avanzando en paralelo sin bloqueos hasta completar tanto el alcance previsto como historias adicionales del backlog (`HU #58`–`#61` y `#67`).
+- **Aplicación de TDD sin incidencias:** el trabajo en pruebas TDD ha funcionado con normalidad y nos ha dado confianza al desarrollar y ampliar la batería de tests.
 - **Gestión ágil de las Revisiones Técnicas Formales:** hemos planificado y completado a tiempo las dos sesiones como revisadores (con sus actas entregadas y subidas a la Wiki) y las dos sesiones en las que hemos sido revisados, a falta únicamente de recibir las actas correspondientes.
-- **Uso eficaz de TDD, GitHub y automatización del build:** disponer de 84 pruebas unitarias, historial limpio en Git y la copia automática de `frontend/` mediante Maven nos ha permitido detectar errores con rapidez y mantener el repositorio más limpio.
+- **Apoyo en control de versiones y metodología Scrum:** trabajar con control de versiones y bajo Scrum nos permitió reaccionar rápido ante fallos y dejarlos resueltos en media hora.
 
 ### Problemas encontrados (Qué mejorar)
 
-- **Incidencia en la API tras eliminar las carpetas duplicadas (`500 Internal Server Error` por CORS en Spring Boot 3):** al eliminar los archivos duplicados de `backend/src/main/resources/static/` (dejando `frontend/` como única fuente de verdad copiada automáticamente con `maven-resources-plugin`), todas las peticiones a `/api/**` (login, reparaciones, materiales, citas, etc.) empezaron a devolver error `500`. Inicialmente pareció una confusión al borrar carpetas duplicadas, pero al investigar comprobamos que `frontend/` y `static/` eran 100 % idénticos y que Azure seguía sirviendo bien el HTML/CSS/JS (`200 OK`); la causa real fue haber añadido en ese mismo cambio una configuración CORS global en `WebConfig.java` con `.allowedOriginPatterns("*")` y `.allowCredentials(true)` mientras los 9 controladores REST conservaban `@CrossOrigin(origins = "*")` —una combinación ilegal en Spring Boot 3 que lanza `IllegalArgumentException` antes siquiera de entrar en el controlador—. Aunque pudimos diagnosticarlo y solucionarlo rápidamente cambiando los 9 controladores a `originPatterns`, nos enseñó el riesgo de combinar limpiezas de estructura y cambios de seguridad/CORS sin probar inmediatamente la API completa en ejecución.
+- **Falta de pruebas suficientes antes de dar cambios por cerrados:** en algún tramo del sprint no se probó lo suficiente o nadie revisó a fondo una parte del código antes de avanzar, de modo que hubo fallos que pasaron desapercibidos hasta comprobarlo después. Aun así, gracias al control de versiones y a la dinámica de Scrum, el problema se detectó y quedó solucionado en media hora.
+- **Revisión y ampliación de la Gestión de Riesgos:** la gestión de riesgos vuelve a actualizarse y revisarse, pero vemos necesario considerar más riesgos en general para tenerlos mejor contemplados.
 - **Desfase temporal al actualizar estados en la Wiki:** varias historias ya terminadas y probadas (`HU #58`–`#61`, `#65`, `#66` y `#67`) quedaron marcadas durante unos días como `Sin iniciar` en las tablas de la Wiki hasta que se sincronizaron al cierre del sprint.
 
 ### Compromisos de mejora para el Sprint 6
