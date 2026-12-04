@@ -375,7 +375,7 @@ Esta historia cumple el criterio INVEST de forma clara y adaptada a nuestro proy
 4. Si confirmo y guardo el presupuesto con datos válidos, entonces el sistema actualiza el estado de la avería a "PENDIENTE_ACEPTACION", guarda el presupuesto total para el cliente y deja fijado el tope de piezas para el mecánico.
 
 - **Prioridad (Media):** Es indispensable para dar transparencia económica al cliente y fijar los límites de gasto interno, pero no impide probar de forma aislada la asignación de mecánicos con datos de prueba si se deja para después del alta básica de reparaciones.
-- **Tamaño (Medio):** Comprende la creación del formulario de cálculo dentro del panel del administrador con el diseño en negro y naranja, la suma automática de los conceptos en pantalla y el envío de los importes y del nuevo estado al servidor.
+- **Tamaño (Medio):** Comprende la creación del formulario de cálculo dentro del panel del administrador con el diseño corporativo azul (modo claro/oscuro), la suma automática de los conceptos en pantalla y el envío de los importes y del nuevo estado al servidor.
 
 ---
 
@@ -425,7 +425,7 @@ Esta historia cumple el criterio INVEST de forma clara y adaptada a nuestro equi
 #### Criterios de Aceptación
 1. Si inicio sesión como mecánico y consulto una reparación asignada a mí en estado "EN_PROCESO", entonces veo un apartado para añadir fotos con un botón para seleccionar imágenes desde mi dispositivo.
 2. Si subo una imagen en formato permitido (como JPG o PNG), entonces el sistema la guarda asociada a ese coche y me muestra una vista en miniatura con un campo de texto opcional para escribir un breve comentario sobre la rotura.
-3. Si intento subir un archivo con un formato no permitido o que supere el tamaño máximo establecido (por ejemplo, más de 5 MB), entonces la web cancela la subida y me muestra un mensaje en pantalla indicando el problema.
+3. Si intento subir un archivo con un formato no permitido o que supere el tamaño máximo establecido (por ejemplo, más de 10 MB), entonces la web cancela la subida y me muestra un mensaje en pantalla indicando el problema.
 4. Si la reparación ya se encuentra en estado "FINALIZADA", "CONFIRMADA" o "ENTREGADA", entonces el botón para subir fotos aparece desactivado para que no se puedan alterar las pruebas una vez terminado el trabajo.
 5. Si intento acceder a una reparación que está asignada a otro compañero del taller, entonces el sistema no me permite añadir ni modificar ninguna fotografía.
 
@@ -484,7 +484,7 @@ Esta historia cumple el criterio INVEST de forma clara y adaptada a nuestro proy
 5. Si una persona con rol de mecánico o cliente intenta entrar a esta sección de control de tiempos, entonces la web bloquea la pantalla para proteger la privacidad laboral del personal.
 
 - **Prioridad (Media):** Es muy práctica para el control interno y la gestión del negocio, pero el taller puede seguir arreglando y entregando coches con normalidad aunque esta vista se implemente un poco más adelante.
-- **Tamaño (Medio):** Consiste en diseñar la tabla de consulta en el panel del administrador con los colores negro y naranja, crear los filtros de búsqueda por empleado o fechas, y programar la llamada para traer los tiempos sumados y pintarlos de forma limpia.
+- **Tamaño (Medio):** Consiste en diseñar la tabla de consulta en el panel del administrador con el diseño corporativo azul (modo claro/oscuro), crear los filtros de búsqueda por empleado o fechas, y programar la llamada para traer los tiempos sumados y pintarlos de forma limpia.
 
 ---
 
@@ -511,7 +511,7 @@ Esta historia cumple el criterio INVEST de forma clara y adaptada a nuestro equi
 5. Si intento editar o borrar algún dato del historial pasado, entonces el sistema me lo impide mostrando la información en modo de solo lectura para proteger los registros del taller.
 
 - **Prioridad (Media):** Es una herramienta fantástica para facilitar el trabajo diario en el taller, pero el equipo puede seguir arreglando coches y cambiando estados sin ella durante las primeras fases de prueba.
-- **Tamaño (Medio):** Consiste en diseñar la lista desplegable o en acordeón dentro del panel del mecánico con el estilo negro y naranja, y programar la llamada para traer juntas las averías pasadas concluidas de ese vehículo con sus piezas asociadas.
+- **Tamaño (Medio):** Consiste en diseñar la lista desplegable o en acordeón dentro del panel del mecánico con el diseño corporativo azul (modo claro/oscuro), y programar la llamada para traer juntas las averías pasadas concluidas de ese vehículo con sus piezas asociadas.
 
 ---
 
@@ -563,7 +563,7 @@ Esta historia cumple el criterio INVEST de forma clara y adaptada a nuestro proy
 6. Si solicito una cita sin iniciar sesión indicando un correo electrónico de contacto, entonces el sistema guarda ese correo exclusivamente para enviarme notificaciones sobre la cita, sin crear una cuenta automática ni impedir que pueda registrarme con ese mismo teléfono o correo más adelante.
 
 - **Prioridad (Media):** Es muy práctica para mejorar el servicio y ordenar la entrada de vehículos, pero el taller puede seguir funcionando con normalidad atendiendo a los clientes directamente en recepción mientras se termina de afinar esta pantalla.
-- **Tamaño (Medio):** Requiere diseñar el formulario con selector de fecha y horas dentro del panel del cliente con los colores negro y naranja, programar las comprobaciones de días laborables en pantalla y guardar la cita asociada al cliente y a su coche en el servidor.
+- **Tamaño (Medio):** Requiere diseñar el formulario con selector de fecha y horas dentro del panel del cliente con el diseño corporativo azul (modo claro/oscuro), programar las comprobaciones de días laborables en pantalla y guardar la cita asociada al cliente y a su coche en el servidor.
 
 ---
 
@@ -730,7 +730,7 @@ Esta historia cumple el criterio INVEST de forma clara y adaptada a nuestro proy
 5. Si se intenta registrar una pieza con un código de referencia que ya existe, o con un número de existencias o precio menor que cero, entonces el sistema bloquea el guardado y muestra un aviso en pantalla señalando el error.
 
 - **Prioridad (Media):** Es fundamental para llevar el orden del almacén y habilitar el descuento de piezas en las reparaciones, pero el registro inicial de coches y clientes puede ponerse a prueba antes de terminar de cargar todo el catálogo.
-- **Tamaño (Medio):** Requiere diseñar la tabla de materiales en el panel del taller con los colores negro y naranja, crear los formularios de alta y edición para el administrador, y aplicar los permisos para que el mecánico solo pueda consultar las existencias.
+- **Tamaño (Medio):** Requiere diseñar la tabla de materiales en el panel del taller con el diseño corporativo azul (modo claro/oscuro), crear los formularios de alta y edición para el administrador, y aplicar los permisos para que el mecánico solo pueda consultar las existencias.
 
 ---
 
@@ -759,7 +759,7 @@ Esta historia cumple el criterio INVEST de forma clara y adaptada a nuestro proy
 7. Si una reparación se encuentra en estado "FINALIZADA", "CONFIRMADA" o "ENTREGADA", entonces los botones para añadir o quitar piezas aparecen bloqueados para que nadie altere los materiales utilizados una vez terminado el trabajo.
 
 - **Prioridad (Media):** Es fundamental para el control del inventario y el cálculo del coste real de las reparaciones, pero el flujo básico de cambiar estados de coches puede probarse antes de enlazar el catálogo completo de piezas.
-- **Tamaño (Medio):** Comprende diseñar el selector de repuestos en el panel del mecánico con el estilo negro y naranja, coordinar la suma y resta de unidades con el almacén en el servidor y comprobar tanto el stock disponible como el presupuesto tope de la avería.
+- **Tamaño (Medio):** Comprende diseñar el selector de repuestos en el panel del mecánico con el diseño corporativo azul (modo claro/oscuro), coordinar la suma y resta de unidades con el almacén en el servidor y comprobar tanto el stock disponible como el presupuesto tope de la avería.
 
 ---
 
@@ -1142,3 +1142,14 @@ Esta historia cumple íntegramente con el criterio INVEST:
 
 - **Prioridad (Media):** El cliente ya puede registrarse, iniciar sesión y recuperar su clave olvidada, pero gestionar por sí mismo su perfil y sus datos de facturación completa la experiencia del área privada y ahorra esperas en mostrador en el momento del cobro.
 - **Tamaño (Pequeño):** Alcance muy compacto (~1 día) centrado en ofrecer el formulario de edición de datos personales/fiscales y actualización segura de contraseña dentro del panel privado del cliente.
+---
+
+## 4. Trazabilidad de Numeración, Tareas Internas e Historias Descartadas / Absorbidas
+
+Los saltos de numeración (`#1`, `#11`, `#28`, `#31`, `#33`, `#37–#57`) corresponden a la numeración correlativa de *GitHub Issues* del repositorio y responden a nuestra dinámica de trabajo en Scrum:
+
+* **Tablero privado de acciones de Sprint (`#37–#57` y tareas auxiliares):** Creamos un proyecto privado en GitHub para registrar de manera informal las acciones concretas dentro de cada sprint, de forma que todo el equipo viera qué objetivos quedaban por hacer sin asignaciones rígidas. Al terminar una tarea, el compañero la pasaba a revisión para que otro miembro del equipo la revisara.
+* **Historias absorbidas o descartadas:**
+  * `HU #30` (*Muestra de datos y actividad*): Unificada íntegramente dentro de `HU #2` tras el acuerdo de RTF (27/11/2026).
+  * `HU #31` (*Visualización de los recursos del taller*, citada en el Sprint 2): Integrada entre `HU #29` (paneles internos) y `HU #32` (catálogo e inventario).
+  * `HU #1`, `#11`, `#28`, `#33`: Borradores iniciales o tareas de configuración descartadas/fusionadas durante el refinamiento temprano del Product Backlog.
