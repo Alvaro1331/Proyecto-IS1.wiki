@@ -6,9 +6,9 @@ Esta es la página recopilatoria oficial con **todo el Plan de Gestión de Riesg
 
 ---
 
-## 1. Priorización de riesgos relevantes (Pareto 80/20: 15 de 60 riesgos — 25,0 %)
+## 1. Priorización de riesgos relevantes (Pareto 80/20: 12 de 60 riesgos — 20,0 %)
 
-Identificamos **60 riesgos potenciales** (`R1` a `R61`, habiéndose eliminado `R32` tras acuerdo en las RRTTFF por quedar cubierto en otros riesgos) y los clasificamos según su repercusión y probabilidad ($\text{Puntos} = \text{Repercusión} \times \text{Probabilidad}$) aplicando la **Tabla 1**. Fijando la **línea de corte en una exposición $\ge 10$ puntos**, resultan exactamente **15 riesgos relevantes (25,0 % del catálogo)** —destacados en **negrita** en la Tabla 2— que concentran todos los riesgos de importancia *Intolerable* y *Alta* (más los catastróficos de 10 puntos) y reciben tratamiento individualizado RSGR.
+Identificamos **60 riesgos potenciales** (`R1` a `R61`, habiéndose eliminado `R32` tras acuerdo en las RRTTFF por quedar cubierto en otros riesgos) y los clasificamos según su repercusión y probabilidad ($\text{Puntos} = \text{Repercusión} \times \text{Probabilidad}$) aplicando la **Tabla 1**. Fijando la **línea de corte en una exposición $\ge 12$ puntos**, resultan exactamente **12 riesgos relevantes (20,0 % exacto del catálogo — principio de Pareto 80/20)** —destacados en **negrita** en la Tabla 2— que concentran los riesgos de importancia *Intolerable* y *Alta* y reciben tratamiento individualizado RSGR.
 
 **Tabla 1: Rúbrica de Clasificación de Importancia del Riesgo**
 
@@ -20,11 +20,11 @@ Identificamos **60 riesgos potenciales** (`R1` a `R61`, habiéndose eliminado `R
 | **Remota (2)** | Media (10) | Media (8) | Baja (6) | Tolerable (4) | Tolerable (2) |
 | **Improbable (1)** | Media (5) | Baja (4) | Tolerable (3) | Tolerable (2) | Tolerable (1) |
 
-**Tabla 2: Análisis Completo de Riesgos (60 riesgos; en negrita los 15 relevantes $\ge 10$ ptos)**
+**Tabla 2: Análisis Completo de Riesgos (60 riesgos; en negrita los 12 relevantes $\ge 12$ ptos)**
 
 | NÚMERO | RIESGO | REPERCUSIÓN | VALOR | PROBABILIDAD | VALOR | IMPORTANCIA | PUNTOS |
 |:---:|---|---|:---:|---|:---:|:---:|:---:|
-| **1** | **Quedarnos sin espacio en la RAM para la base de datos H2** | Seria | 3 | Probable | 4 | **Alta** | **12** |
+| 1 | Quedarnos sin espacio en la RAM para la base de datos H2 | Seria | 3 | Improbable | 1 | Tolerable | 3 |
 | 2 | Fallos de la aplicación en alguno de nuestros ordenadores | Seria | 3 | Remota | 2 | Baja | 6 |
 | **3** | **Modificar código en local sin actualizar previamente el repositorio (git pull) ni coordinarse en GitHub, provocando conflictos de fusión o pérdida de cambios** | Crítica | 4 | Ocasional | 3 | **Alta** | **12** |
 | 4 | Tener problemas técnicos puntuales al migrar el esquema a MySQL | Crítica | 4 | Improbable | 1 | Baja | 4 |
@@ -39,7 +39,7 @@ Identificamos **60 riesgos potenciales** (`R1` a `R61`, habiéndose eliminado `R
 | 13 | No poder trabajar por corte eléctrico o caída prolongada de red doméstica | Catastrófica | 5 | Improbable | 1 | Media | 5 |
 | **14** | **Fundir el presupuesto de IT (tokens IA) demasiado pronto** | Crítica | 4 | Ocasional | 3 | **Alta** | **12** |
 | 15 | Estar enfermos el día de una entrega o revisión presencial | Seria | 3 | Remota | 2 | Baja | 6 |
-| **16** | **No tener el ordenador cuando haya que trabajar en clase** | Seria | 3 | Frecuente | 5 | **Intolerable** | **15** |
+| 16 | No tener el ordenador cuando haya que trabajar en clase | Seria | 3 | Ocasional | 3 | Media | 9 |
 | **17** | **Subida de código defectuoso o sin probar por parte de un compañero que impida el funcionamiento del proyecto (incompatibilidades, regresiones o bloqueos)** | Crítica | 4 | Ocasional | 3 | **Alta** | **12** |
 | 18 | Imprecisiones de redacción inicial en historias de usuario | Seria | 3 | Ocasional | 3 | Media | 9 |
 | 19 | Desactualización temporal de tablas auxiliares de riesgos | Insignificante | 1 | Probable | 4 | Baja | 4 |
@@ -47,7 +47,7 @@ Identificamos **60 riesgos potenciales** (`R1` a `R61`, habiéndose eliminado `R
 | 21 | Dudas iniciales sobre el alcance funcional exacto del taller | Seria | 3 | Ocasional | 3 | Media | 9 |
 | 22 | Dedicar demasiado tiempo a detalles estéticos secundarios | Menor | 2 | Probable | 4 | Media | 8 |
 | **23** | **Desconocimiento de los métodos de gestión del proyecto (Scrum) y tecnologías, provocando sobrecompromiso, retrasos, mala planificación o pérdida de calidad** | Seria | 3 | Probable | 4 | **Alta** | **12** |
-| **24** | **Ataques externos o manipulación malintencionada sobre la aplicación pública desplegada en Azure antes de blindar sesiones y accesos** | Catastrófica | 5 | Remota | 2 | **Media** | **10** |
+| **24** | **Ataques externos o manipulación malintencionada sobre la aplicación pública desplegada en Azure antes de blindar sesiones y accesos** | Crítica | 4 | Ocasional | 3 | **Alta** | **12** |
 | 25 | Sustracción o avería física grave del ordenador portátil de un integrante | Catastrófica | 5 | Improbable | 1 | Media | 5 |
 | 26 | Estimaciones iniciales optimistas en tareas nuevas | Seria | 3 | Ocasional | 3 | Media | 9 |
 | **27** | **Desajuste del código generado por la IA respecto a nuestra concepción y requisitos del proyecto (independientemente de que funcione o no), provocando retrabajo o desviaciones** | Crítica | 4 | Ocasional | 3 | **Alta** | **12** |
@@ -55,7 +55,7 @@ Identificamos **60 riesgos potenciales** (`R1` a `R61`, habiéndose eliminado `R
 | 29 | Incorporación de nuevos requisitos operativos al avanzar los sprints | Seria | 3 | Ocasional | 3 | Media | 9 |
 | 30 | Deficiencias o cambios de versión en librerías externas de Maven | Menor | 2 | Probable | 4 | Media | 8 |
 | 31 | Lentitud puntual de respuesta en consultas pesadas (arranque en frío) | Seria | 3 | Ocasional | 3 | Media | 9 |
-| **33** | **No acabar el proyecto para la entrega final** | Catastrófica | 5 | Remota | 2 | **Media** | **10** |
+| 33 | No acabar el proyecto para la entrega final | Catastrófica | 5 | Remota | 2 | Media | 10 |
 | 34 | Emergencia sanitaria o fuerza mayor generalizada | Seria | 3 | Improbable | 1 | Tolerable | 3 |
 | **35** | **Pérdida de imágenes de incidencias por reinicio o despliegue en la nube (Azure)** | Seria | 3 | Probable | 4 | **Alta** | **12** |
 | **36** | **Acceso no autorizado a operaciones internas por falta de control de roles en endpoints del servidor** | Crítica | 4 | Ocasional | 3 | **Alta** | **12** |
@@ -89,12 +89,7 @@ Identificamos **60 riesgos potenciales** (`R1` a `R61`, habiéndose eliminado `R
 
 ## 2. Reducción, Supervisión y Gestión del Riesgo (RSGR)
 
-A continuación se detalla el plan proactivo de **Reducción**, **Supervisión (con indicadores objetivos y medibles)** y **Gestión / Contingencia** para cada uno de los **15 riesgos relevantes**:
-
-### Riesgo 1: Quedarnos sin espacio en la RAM para la base de datos H2.
-* **Reducción:** Limitar el conjunto inicial de datos de prueba (DatosPrueba.java) a un volumen mínimo representativo y migrar de forma temprana la persistencia en memoria hacia MySQL.
-* **Supervisión:** Comprobación del uso de memoria del proceso Java al arrancar en local (umbral de alerta: consumo sostenido > 750 MB de RAM o aparición de errores OutOfMemoryError en consola).
-* **Gestión:** Reducir inmediatamente los registros semilla cargados al inicio, reiniciar el proceso local y culminar el paso definitivo a MySQL persistente (ejecutado en el Sprint 3, quedando el riesgo cerrado).
+A continuación se detalla el plan proactivo de **Reducción**, **Supervisión (con indicadores objetivos y medibles)** y **Gestión / Contingencia** para cada uno de los **12 riesgos relevantes**:
 
 ### Riesgo 3: Modificar código en local sin actualizar previamente el repositorio (git pull) ni coordinarse en GitHub, provocando conflictos de fusión o pérdida de cambios.
 * **Reducción:** Obligar a todos los integrantes a ejecutar git pull justo antes de empezar a programar en local, avisar en el canal del equipo qué archivos se van a editar y hacer git push al terminar la sesión.
@@ -121,11 +116,6 @@ A continuación se detalla el plan proactivo de **Reducción**, **Supervisión (
 * **Supervisión:** Revisión semanal del consumo acumulado en los paneles de uso de las herramientas de IA (indicador objetivo: superación del 80 % de la cuota semanal disponible antes del cierre del Sprint).
 * **Gestión:** Contratar temporalmente las tarifas de pago de las compañías proveedoras de IA para disponer de capacidad adicional garantizada en los tramos críticos del proyecto.
 
-### Riesgo 16: No tener el ordenador cuando haya que trabajar en clase.
-* **Reducción:** Recordatorio fijo en el canal de mensajería del grupo la tarde anterior a cada sesión presencial de trabajo o laboratorio.
-* **Supervisión:** Recuento de equipos operativos al comenzar cada sesión presencial en la facultad (indicador objetivo: < 100 % de asistentes con entorno listo o >= 1 integrante sin portátil).
-* **Gestión:** Al no disponer de ordenadores de sobremesa en el aula, el integrante sin portátil se incorpora de inmediato en pair programming (rol navegador/revisor) con un compañero.
-
 ### Riesgo 17: Subida de código defectuoso o sin probar por parte de un compañero que impida el funcionamiento del proyecto (incompatibilidades, regresiones o bloqueos).
 * **Reducción:** Prohibir terminantemente subir cambios a main sin haber verificado antes en local que el backend compila (mvn test) y que los flujos afectados funcionan sin errores.
 * **Supervisión:** Comprobación del estado de compilación y pruebas en local y en el workflow de GitHub Actions tras cada push (indicador objetivo: >= 1 build roto en main o >= 1 test unitario fallido).
@@ -145,11 +135,6 @@ A continuación se detalla el plan proactivo de **Reducción**, **Supervisión (
 * **Reducción:** Redactar prompts detallados que incluyan el enunciado de la Historia de Usuario, sus Criterios de Aceptación y las convenciones visuales y arquitectónicas acordadas por el equipo.
 * **Supervisión:** Verificación funcional punto por punto contra los Criterios de Aceptación de la HU en local antes de ejecutar git push a main (indicador objetivo: >= 1 criterio de aceptación incumplido o aparición de pantallas/flujos no solicitados en la revisión previa al push).
 * **Gestión:** Descartar o refactorizar manualmente en el acto la parte generada que no encaje con el diseño del equipo antes de integrarla en main, refinando el contexto para futuras consultas.
-
-### Riesgo 33: No acabar el proyecto para la entrega final.
-* **Reducción:** Trabajar en Sprints regulares de dos semanas priorizando las historias de prioridad Alta (MVP operativo del taller) y dejando las mejoras complementarias para el tramo final.
-* **Supervisión:** Seguimiento semanal del porcentaje de Historias de Usuario en estado Done en GitHub Projects frente al calendario oficial de entrega (indicador objetivo: < 80 % de historias de prioridad Alta cerradas al finalizar el penúltimo Sprint).
-* **Gestión:** Aplicar recorte controlado de alcance sobre requisitos de prioridad Baja, concentrando a los cinco integrantes en cerrar las funcionalidades nucleares, pruebas y documentación obligatoria.
 
 ### Riesgo 35: Pérdida de imágenes de incidencias por reinicio o despliegue en la nube (Azure).
 * **Reducción:** Sustituir el guardado exclusivo en carpetas locales efímeras del contenedor por persistencia binaria directa en la base de datos MySQL (implementado mediante TDD en la HU #66).
@@ -174,18 +159,15 @@ A continuación se detalla el plan proactivo de **Reducción**, **Supervisión (
 
 | ID | Riesgo | Estrategia Principal | Control Scrum | Responsable |
 |:---:|---|---|---|---|
-| **1** | RAM insuficiente (H2) | Limitar datos semilla y migrar temprano a MySQL | Desarrollo / Sprint 3 | Equipo |
 | **3** | Modificar en local sin git pull previo | Obligatorio avisar y ejecutar git pull antes de editar | Inicio de sesión / Push | Equipo |
 | **5** | Delegar demasiado en IA (código que falla o no se entiende) | Tests en verde y comprensión obligatoria antes de push | Revisión semanal / Push | Equipo |
 | **6** | Error de conexión e integración Back-Front | Contratos API REST y DTOs pactados de antemano | Integración continua | Equipo |
 | **9** | Falta de comunicación interna | Canal único y actualización continua de GitHub Projects | Seguimiento cada 48 h | Scrum Master / Equipo |
 | **14** | Agotar presupuesto de tokens de IA | Prompts acotados y contratación de tarifa de pago si se agotan | Semanal | Equipo |
-| **16** | Olvido del portátil en sesiones de clase | Recordatorio previo y pair programming inmediato en aula | Sesión presencial | Equipo |
 | **17** | Subida de código defectuoso o sin probar | Prohibido hacer push sin compilar y pasar tests en local | Cada push / CI | Equipo |
 | **23** | Desconocimiento de Scrum y estimación | Calibración de velocidad en tardes/horas y tutoría interna | Sprint Planning / Review | Scrum Master / Equipo |
 | **24** | Ataques a la app pública desplegada en Azure | Cifrado BCrypt (HU #64) e interceptor de sesión/roles (HU #65) | Despliegue / Sprint 5 | Equipo |
 | **27** | Código de IA desajustado a nuestra concepción | Prompts alineados a HU y validación de Criterios antes de push | Pre-push en main | Equipo |
-| **33** | No acabar el proyecto para la entrega final | Priorización estricta por valor y control semanal del Backlog | Sprint Planning / Semanal | Scrum Master / Equipo |
 | **35** | Pérdida de fotos por reinicio en Azure | Persistencia permanente de imágenes en MySQL (HU #66) | Cada despliegue en Azure | Equipo |
 | **36** | Acceso sin rol a endpoints del servidor | Interceptor de tokens Bearer y anotación @RequiereRol | Suite JUnit / Sprint Review | Equipo |
 | **47** | Exposición de datos personales en la nube | Variables de entorno, localizador opaco, DTOs y BCrypt | Revisión de seguridad / CI | Equipo |

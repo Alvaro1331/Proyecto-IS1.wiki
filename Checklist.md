@@ -12,7 +12,7 @@ Su objetivo es servir tanto de **lista de comprobación interna del equipo** (*D
 | **2. Arquitectura y Código (DoD)** | **CUMPLE** | Backend **Java 17 + Spring Boot 3**, BD **MySQL 8** y Frontend **HTML/CSS/JS** sincronizados | [Ver Repositorio](https://github.com/Alvaro1331/Proyecto-IS1) |
 | **3. Seguridad y Roles (RBAC / BCrypt)** | **CUMPLE** | RBAC, tokens de sesión (`HU #65`), localizador de 8 caracteres y cifrado BCrypt (`HU #64`) verificados | [Ver Pruebas](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Pruebas-Unitarias) |
 | **4. Pruebas Unitarias y TDD** | **CUMPLE** | **84/84 pruebas unitarias en verde** (0 fallos, 0 errores) con JUnit 5, Mockito y patrón AAA | [Ver Pruebas](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Pruebas-Unitarias) |
-| **5. Plan de Gestión de Riesgos** | **CUMPLE** | **60 riesgos** identificados y **15 riesgos relevantes (25 % — Pareto 80/20, corte $\ge 10$)** con indicadores medibles | [Ver Riesgos](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Plan-de-Gestión-de-Riesgos) |
+| **5. Plan de Gestión de Riesgos** | **CUMPLE** | **60 riesgos** identificados y **12 riesgos relevantes (20,0 % — Pareto 80/20, corte $\ge 12$)** con indicadores medibles | [Ver Riesgos](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Plan-de-Gestión-de-Riesgos) |
 | **6. Seguimiento Scrum y Despliegue** | **CUMPLE** | Actas y métricas de **Sprints 1–5** (cadencia de 2 semanas), 4 RRTTFF cerradas y CI/CD en **Microsoft Azure** | [Ver Home](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Home) · [App Azure](https://motorflow-app-haagege7guh4fva4.swedencentral-01.azurewebsites.net) |
 
 ---
@@ -132,9 +132,9 @@ Comprobación del proceso de gestión proactiva de riesgos (documentado en [Plan
   - Escala de **Repercusión** (1 *Insignificante* a 5 *Catastrófica*) y **Probabilidad** (1 *Improbable* a 5 *Frecuente*).
   - Cálculo riguroso del nivel de exposición: $\text{Puntos de Importancia} = \text{Repercusión} \times \text{Probabilidad}$, con total consistencia entre Excel, Word, PDF y Wiki (p. ej. `R6` clasificado uniformemente como `Alta (15)`).
 - [x] **Priorización mediante Pareto 80/20:**
-  - Línea de corte fijada en una **exposición $\ge 10$ puntos**.
-  - Selección de los **15 riesgos más relevantes (25,0 % exacto sobre 60 riesgos)**: **R1, R3, R5, R6, R9, R14, R16, R17, R23, R24, R27, R33, R35, R36 y R47**.
-- [x] **Fichas detalladas de tratamiento (RSGR) para cada uno de los 15 riesgos relevantes:**
+  - Línea de corte fijada en una **exposición $\ge 12$ puntos**.
+  - Selección de los **12 riesgos más relevantes (20,0 % exacto sobre 60 riesgos)**: **R3, R5, R6, R9, R14, R17, R23, R24, R27, R35, R36 y R47**.
+- [x] **Fichas detalladas de tratamiento (RSGR) para cada uno de los 12 riesgos relevantes:**
   - [x] Formulación explícita de causa, evento y consecuencia (incluyendo el desglose acordado entre `R3` [modificar sin `pull`] y `R17` [subir código defectuoso], las consecuencias de `R23` en Scrum, la revaloración de `R24` en Azure, el nuevo `R47` de datos personales en la nube, la separación entre `R5` y `R27` y la eliminación del redundante `R32`).
   - [x] Medidas de **Reducción** e **indicadores objetivos y medibles de Supervisión** adaptados al flujo real en `main` (sin menciones ficticias a Pull Requests).
   - [x] **Plan de Gestión / Contingencia** actualizado (incluyendo la contratación temporal de tarifas de pago en `R14` ante agotamiento de tokens) y cobertura de plataformas externas (`R41` contemplado en la matriz inicial fuera de Pareto).
