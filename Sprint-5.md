@@ -1,3 +1,14 @@
+# Sprint 5 (Semanas 9–10 · Duración estándar: 2 semanas)
+
+> **Seguimiento de estimación y velocidad (`1 tarde ≈ 3–4 h`):** Cierre completo de las **16 Historias de Usuario ejecutables restantes** (operativa avanzada `#7, #8, #19, #20, #21`, CRUD y cancelaciones `#58–#63, #67` y ciberseguridad/persistencia cloud `#64, #65, #66`), ampliación de la batería automatizada hasta **84 pruebas unitarias** y ejecución de las **4 sesiones de RRTTFF** (2 realizadas y 2 recibidas con aplicación de sus acuerdos).
+
+| Métrica del Sprint 5 | Planificado inicial | Ampliación en Sprint | Coste Real Total | Velocidad Entregada |
+| :--- | :---: | :---: | :---: | :---: |
+| **Historias Ejecutables (`Done`) + RRTTFF** | 11 HU + 4 RRTTFF | +5 HU (`#58–#61, #67`) + 84 tests | **16 HU cerradas (41/41 acumuladas)** | **16 HU / Sprint + 84 tests** |
+| **Esfuerzo en tardes (~3–4 h/tarde)** | **30 tardes-persona** | **+8 tardes-persona** | **38 tardes-persona** | **38 tardes (~7,6 tardes/miembro en 2 semanas)** |
+
+---
+
 ## Sprint Planning:
 En este sprint, principalmente nos hemos centrado en culminar el desarrollo funcional de cara a la entrega, reforzar la seguridad de la aplicación y preparar todo el repositorio para las Revisiones Técnicas Formales (RTF), teniendo en cuenta tanto las dos revisiones que vamos a realizar como equipo revisor como las dos revisiones que vamos a recibir de otros grupos para detectar posibles mejoras y aplicar los cambios acordados.
 
@@ -49,7 +60,7 @@ Durante la revisión del incremento hemos verificado las siguientes entregas:
   - Ampliación y reordenación de la suite automatizada en `PruebasUnitariasTest.java` siguiendo TDD hasta alcanzar **84 pruebas unitarias** ordenadas por Historia de Usuario, con su documentación HTML y PDF actualizada.
 - **Documentación, Wiki y Revisiones Técnicas Formales (RRTTFF):**
   - Actualización del catálogo de Historias de Usuario bajo criterios INVEST (reflejando el paso a `Done` de todas las historias implementadas), del Plan de Gestión de Riesgos, de la Checklist y creación del nuevo apartado **Revisiones** en la Wiki y la carpeta `Revisiones/` en el repositorio.
-  - Realización de las **dos revisiones como equipo revisor** (Proyecto *Better* y Proyecto *RENFE*), cuyas actas PDF ya están publicadas tanto en `Revisiones/Revisadores/` como en la Wiki, y realización de las **dos revisiones recibidas como equipo revisado**, quedando únicamente pendiente recibir sus actas para incorporarlas a `Revisiones/Revisados/` y a la Wiki.
+  - Realización de las **dos revisiones como equipo revisor** (Proyecto *Better* y Proyecto *RENFE*), cuyas actas PDF están publicadas tanto en `Revisiones/Revisadores/` como en la Wiki, y realización e incorporación de las **dos revisiones recibidas como equipo revisado** (`Acta_RTF.pdf` y `Revisión del grupo 2.pdf`) en `Revisiones/Revisados/` y en la página `Revisiones`, aplicando todos los acuerdos comprometidos.
 
 ---
 

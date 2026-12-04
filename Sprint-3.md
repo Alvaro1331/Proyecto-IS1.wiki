@@ -1,3 +1,14 @@
+# Sprint 3 (Semanas 5–6 · Duración estándar: 2 semanas)
+
+> **Seguimiento de estimación y velocidad (`1 tarde ≈ 3–4 h`):** En este sprint el equipo completó las 5 HU de citas, presupuestos y facturas comprometidas inicialmente y además cerró el módulo contable de tesorería, incidencias con fotografías, historial de clientes y migración real de H2 a MySQL (**10 HU ejecutables en `Done`**, sumando **31 tardes-persona** frente a las **28 tardes** estimadas en el Planning).
+
+| Métrica del Sprint 3 | Planificado inicial | Ampliación / Ajustes | Coste Real Total | Velocidad Entregada |
+| :--- | :---: | :---: | :---: | :---: |
+| **Historias Ejecutables (`Done`) + Migración MySQL** | 5 HU + Migración BD | +5 HU (`#10, #12, #18, #22` y Tesorería) | **10 HU + MySQL** | **10 HU / Sprint** |
+| **Esfuerzo en tardes (~3–4 h/tarde)** | **24 tardes-persona** | **+7 tardes-persona** | **31 tardes-persona** | **31 tardes (~6,2 tardes/miembro en 2 semanas)** |
+
+---
+
 ## Sprint Planning:
 Nuestro objetivo principal de este sprint es tener el proyecto mucho más accesible, completo y visual. Para ello, hemos propuesto realizar un trabajo más ordenado y organizado, donde llevemos un recuento de la división y del progreso de lo que tenemos que hacer. Además, queremos mejorar la parte visual de nuestra wiki, añadir a esta toda la información del proyecto y retocar lo escrito de los últimos sprints. También vamos a unificar todos los proyectos de las historias de usuario y completarlas con la información necesaria.
 

@@ -9,17 +9,18 @@ Esta es la página recopilatoria oficial con **todas las Historias de Usuario** 
 
 ## 1. Resumen del Tablero HISTORIAS DE USUARIO
 
-* **Total de Historias de Usuario:** **44** (42 Historias ejecutables + 2 Épicas: `#14` dividida en `#29` y `#30`, y `#36` dividida en `#68`, `#69`, `#70` y `#4`).
-* **Estado actual verificado frente al código fuente:** **44 en `Done`** · **0 pendientes / `Sin iniciar`** · 0 en `Planning` / `In Progress` / `In review`.
-* **Distribución por Prioridad:** **16 Alta** · **23 Media** · **5 Baja**.
-* **Distribución por Tamaño:** **7 Grande (+3 días)** · **19 Media (2–3 días)** · **18 Pequeño (1 día)**.
+* **Total de Historias Ejecutables Activas:** **41 Historias de Usuario** (+ **2 Épicas divididas**: `#14` en `#29` y `#2`, y `#36` en `#68`, `#69`, `#70` y `#4`; más la antigua `#30`, **unificada dentro de `#2`** tras acuerdo de RTF).
+* **Estado actual verificado frente al código fuente:** **41 en `Done`** · **0 pendientes / `Sin iniciar`** *(las 2 Épicas `#14` y `#36` figuran como `Dividida en HUs` y no computan como `Done` para evitar doble conteo)*.
+* **Distribución por Prioridad (sobre las 41 HU ejecutables):** **13 Alta** · **23 Media** · **5 Baja**.
+* **Unidad de estimación y Distribución por Tamaño (`1 día = 1 tarde efectiva de trabajo ≈ 3–4 h`):** **4 Grande (4–5 tardes, 12–18 h máx.)** · **19 Media (2–3 tardes, 6–10 h)** · **18 Pequeño (~1 tarde, 3–4 h)**.
+* **Diferencia entre la Épica `HU #36` y la Historia `HU #4` (aclaración RRTTFF):** `HU #36` (*Log-In*) es la épica paraguas que agrupó inicialmente el control de acceso de los cuatro perfiles y que se descompuso por *Splitting* en cuatro historias por rol (`#68` Admin, `#69` Recepción, `#70` Mecánico y `#4` Cliente). Por su parte, `HU #4` es específicamente la historia ejecutable del **portal privado de clientes**, que incorpora flujos exclusivos que no existen en el personal interno: autorregistro público desde la web, auto-vinculación automática de reparaciones previas por teléfono y recuperación de contraseña mediante código temporal de 6 dígitos por correo.
 ---
 
 ## 2. Índice Rápido de Historias de Usuario
 
 | ID | Título | Rol Principal | Prioridad | Tamaño | Estado | Issue |
 | :---: | :--- | :--- | :---: | :---: | :---: | :---: |
-| **HU #2** | Vista del cliente | Cliente | **ALTA** | GRANDE | **Done** | [#2](https://github.com/Alvaro1331/Proyecto-IS1/issues/2) |
+| **HU #2** | Vista y consulta de seguimiento del cliente *(Hija de Épica #14 · unifica #30)* | Cliente | **ALTA** | GRANDE | **Done** | [#2](https://github.com/Alvaro1331/Proyecto-IS1/issues/2) |
 | **HU #3** | Notificaciones a clientes | Cliente | **MEDIA** | MEDIA | **Done** | [#3](https://github.com/Alvaro1331/Proyecto-IS1/issues/3) |
 | **HU #4** | Inicio de sesión de clientes *(Hija de Épica #36)* | Cliente | **ALTA** | GRANDE | **Done** | [#4](https://github.com/Alvaro1331/Proyecto-IS1/issues/4) |
 | **HU #5** | Registro de vehículos | Recepcionista | **ALTA** | MEDIA | **Done** | [#5](https://github.com/Alvaro1331/Proyecto-IS1/issues/5) |
@@ -30,7 +31,7 @@ Esta es la página recopilatoria oficial con **todas las Historias de Usuario** 
 | **HU #10** | Orden según estado de reparación | Mecánico Jefe | **MEDIA** | PEQUEÑO | **Done** | [#10](https://github.com/Alvaro1331/Proyecto-IS1/issues/10) |
 | **HU #12** | Visualizar gasto de piezas diario | Mecánico Jefe | **MEDIA** | PEQUEÑO | **Done** | [#12](https://github.com/Alvaro1331/Proyecto-IS1/issues/12) |
 | **HU #13** | Registro de clientes | Recepcionista | **ALTA** | MEDIA | **Done** | [#13](https://github.com/Alvaro1331/Proyecto-IS1/issues/13) |
-| **HU #14** | Actualizaciones en tiempo real *(Épica)* | Sistema (Épica) | **ALTA** | GRANDE | **Done** | [#14](https://github.com/Alvaro1331/Proyecto-IS1/issues/14) |
+| **HU #14** | Actualizaciones en tiempo real *(Épica)* | Sistema (Épica) | — *(Épica)* | — *(Épica)* | **Dividida (#29, #2)** | [#14](https://github.com/Alvaro1331/Proyecto-IS1/issues/14) |
 | **HU #15** | Acceder a datos de clientes | Recepcionista | **MEDIA** | MEDIA | **Done** | [#15](https://github.com/Alvaro1331/Proyecto-IS1/issues/15) |
 | **HU #16** | Elaboración de presupuestos | Administrador | **MEDIA** | MEDIA | **Done** | [#16](https://github.com/Alvaro1331/Proyecto-IS1/issues/16) |
 | **HU #17** | Aceptar o rechazar presupuestos | Cliente | **BAJA** | PEQUEÑO | **Done** | [#17](https://github.com/Alvaro1331/Proyecto-IS1/issues/17) |
@@ -44,12 +45,12 @@ Esta es la página recopilatoria oficial con **todas las Historias de Usuario** 
 | **HU #25** | Generar facturas | Recepcionista | **BAJA** | MEDIA | **Done** | [#25](https://github.com/Alvaro1331/Proyecto-IS1/issues/25) |
 | **HU #26** | Terminar y archivar | Recepcionista | **MEDIA** | PEQUEÑO | **Done** | [#26](https://github.com/Alvaro1331/Proyecto-IS1/issues/26) |
 | **HU #27** | Alertas por stock bajo | Administrador | **BAJA** | PEQUEÑO | **Done** | [#27](https://github.com/Alvaro1331/Proyecto-IS1/issues/27) |
-| **HU #29** | Registro de datos y actividad | Personal del Taller | **ALTA** | GRANDE | **Done** | [#29](https://github.com/Alvaro1331/Proyecto-IS1/issues/29) |
-| **HU #30** | Muestra de datos y actividad | Cliente | **ALTA** | GRANDE | **Done** | [#30](https://github.com/Alvaro1331/Proyecto-IS1/issues/30) |
+| **HU #29** | Registro de datos y actividad *(Hija de Épica #14)* | Personal del Taller | **ALTA** | GRANDE | **Done** | [#29](https://github.com/Alvaro1331/Proyecto-IS1/issues/29) |
+| **HU #30** | Muestra de datos y actividad *(Absorbida en HU #2 tras RTF)* | Cliente | — | — | **Unificada en #2** | [#30](https://github.com/Alvaro1331/Proyecto-IS1/issues/30) |
 | **HU #32** | Registro de piezas | Mecánico / Admin | **MEDIA** | MEDIA | **Done** | [#32](https://github.com/Alvaro1331/Proyecto-IS1/issues/32) |
 | **HU #34** | Informar de piezas utilizadas | Mecánico | **MEDIA** | MEDIA | **Done** | [#34](https://github.com/Alvaro1331/Proyecto-IS1/issues/34) |
 | **HU #35** | Asignación de mecánicos | Administrador | **MEDIA** | PEQUEÑO | **Done** | [#35](https://github.com/Alvaro1331/Proyecto-IS1/issues/35) |
-| **HU #36** | Log-In *(Épica)* | Sistema (Épica) | **ALTA** | GRANDE | **Done** | [#36](https://github.com/Alvaro1331/Proyecto-IS1/issues/36) |
+| **HU #36** | Log-In *(Épica)* | Sistema (Épica) | — *(Épica)* | — *(Épica)* | **Dividida (#4, #68-#70)** | [#36](https://github.com/Alvaro1331/Proyecto-IS1/issues/36) |
 | **HU #68** | Inicio de sesión de administrador *(Hija de Épica #36)* | Administrador | **ALTA** | PEQUEÑO | **Done** | [#68](https://github.com/Alvaro1331/Proyecto-IS1/issues/68) |
 | **HU #69** | Inicio de sesión de recepcionista *(Hija de Épica #36)* | Recepcionista | **ALTA** | PEQUEÑO | **Done** | [#69](https://github.com/Alvaro1331/Proyecto-IS1/issues/69) |
 | **HU #70** | Inicio de sesión de mecánico *(Hija de Épica #36)* | Mecánico | **ALTA** | PEQUEÑO | **Done** | [#70](https://github.com/Alvaro1331/Proyecto-IS1/issues/70) |
@@ -68,32 +69,33 @@ Esta es la página recopilatoria oficial con **todas las Historias de Usuario** 
 
 ## 3. Catálogo Completo (INVEST, Criterios de Aceptación, Prioridad y Tamaño)
 
-### HU #2 — Vista del cliente
-**Estado:** `Done` · **Prioridad:** `ALTA` · **Tamaño:** `GRANDE` · **Enlace:** [Issue #2](https://github.com/Alvaro1331/Proyecto-IS1/issues/2)
+### HU #2 — Vista y consulta de seguimiento del cliente *(Hija de Épica HU #14 · Unifica antigua HU #30 tras RTF)*
+**Estado:** `Done` · **Prioridad:** `ALTA` · **Tamaño:** `GRANDE (4–5 tardes, ~12–16 h)` · **Enlace:** [Issue #2](https://github.com/Alvaro1331/Proyecto-IS1/issues/2)
 
-> Como cliente del taller, quiero consultar en tiempo real el estado actual del servicio de mi(s) vehículo(s) desde mi panel personal y vincular nuevos códigos localizadores, para tener visibilidad completa del progreso y planificarme sin necesidad de llamar por teléfono.
+> Como cliente del taller, quiero consultar en tiempo real el avance y estado de la reparación de mi(s) vehículo(s) tanto mediante mi código localizador sin contraseña como desde mi panel personal (vinculando nuevos localizadores), para tener visibilidad completa del servicio y planificarme sin necesidad de llamar o desplazarme al taller.
 
 #### Justificación como Historia de Usuario
-Esta historia de usuario cumple íntegramente con el criterio INVEST:
+Esta historia de usuario (que integra en una única ficha coherente el alcance de la antigua `HU #30` tras el acuerdo de las RRTTFF) cumple íntegramente con el criterio INVEST:
 
-- Independiente (I): Solo requiere consultar los datos de las órdenes de reparación asociadas al cliente sin bloquear otros desarrollos internos del taller.
-- Negociable (N): Permite acordar una interfaz clara con etiquetas de estado por colores, línea temporal de avance y vinculación de localizadores sin sobrecomplicar la entrega.
-- Valiosa (V): Elimina gran parte de las llamadas de seguimiento a recepción, dando tranquilidad y transparencia directa al cliente.
-- Estimable (E): Tiene un flujo de lectura y vinculación claro, fácil de dimensionar entre backend y frontend.
-- Pequeña (S): Está acotada a la vista de seguimiento del cliente para completarse, probarse y desplegarse dentro de un único Sprint de 2 semanas.
-- Testeable (T): Es directamente verificable mediante pruebas de interfaz e integración comprobando la carga de vehículos y estados por cliente.
+- **Independiente (I):** Se centra exclusivamente en la consulta pública y privada que realiza el cliente sobre las órdenes de reparación existentes, sin bloquear ni interferir con el trabajo interno de mecánicos, almacén o contabilidad.
+- **Negociable (N):** Permite acordar una presentación clara con etiquetas de estado por colores, línea temporal de progreso y vinculación de códigos localizadores, manteniendo ocultas las notas internas o márgenes comerciales del taller.
+- **Valiosa (V):** Elimina llamadas de seguimiento a recepción, ofrece transparencia inmediata desde casa y protege la privacidad del propietario al buscar por un código único de 8 caracteres en lugar de exponer matrículas.
+- **Estimable (E):** Presenta un flujo funcional de consulta rápida, listado privado y vinculación de localizadores claramente delimitado y dimensionable por el equipo.
+- **Pequeña (S):** Como historia hija de cliente derivada de la Épica `HU #14`, queda acotada a la vista de seguimiento y vinculación para completarse dentro de un único Sprint de 2 semanas (4–5 tardes).
+- **Testeable (T):** Es directamente verificable comprobando la consulta rápida con un localizador válido de 8 caracteres, el rechazo controlado ante localizadores inexistentes, la carga de vehículos en el panel privado y la actualización inmediata ante cambios de estado en el taller.
 
 #### Criterios de Aceptación
-1. Si inicio sesión e introduzco mis datos teniendo uno o varios vehículos en el taller, entonces veo el listado de mis vehículos con su código localizador, descripción de la avería y su estado de reparación actualizado ("PENDIENTE", "EN_PROCESO", "FINALIZADA", "CONFIRMADA" o "ENTREGADA").
-2. Si inicio sesión y todavía no tengo ningún vehículo en reparación, entonces el sistema me muestra un mensaje indicando que no tengo reparaciones activas en este momento.
-3. Si introduzco un código localizador válido de 8 caracteres en el apartado de vinculación de mi panel, entonces el vehículo queda asociado a mi cuenta personal para futuras consultas.
-4. Si introduzco un código localizador inexistente o incorrecto, entonces el sistema me muestra un mensaje de error claro indicando que no se ha encontrado ninguna reparación con ese localizador.
+1. Si introduzco un código localizador válido de 8 caracteres en la pantalla pública de consulta rápida, entonces la web me muestra al instante la marca, modelo y matrícula de mi vehículo junto a su estado actual ("PENDIENTE", "EN_PROCESO", "FINALIZADA", "CONFIRMADA" o "ENTREGADA") sin exigirme iniciar sesión.
+2. Si inicio sesión en mi cuenta personal teniendo uno o varios vehículos en el taller, entonces veo en mi panel privado el listado completo de mis vehículos con su código localizador, descripción de la avería, línea temporal de progreso y estado actualizado.
+3. Si inicio sesión y todavía no tengo ningún vehículo en reparación, entonces el sistema me muestra un mensaje claro indicando que no tengo reparaciones activas en este momento.
+4. Si introduzco un código localizador válido de 8 caracteres en el apartado de vinculación de mi panel privado, entonces el vehículo queda asociado permanentemente a mi cuenta personal para futuras consultas.
+5. Si escribo un código localizador inexistente o incorrecto (tanto en la consulta rápida como al intentar vincularlo), entonces el sistema muestra un aviso claro indicando que no se ha encontrado ninguna reparación con ese código.
+6. Si el estado de mi vehículo se actualiza en el taller, entonces al volver a consultar por localizador o desde mi panel privado veo reflejado de inmediato el nuevo estado alcanzado.
 
-- **Prioridad (Alta):** Es esencial para descongestionar la atención telefónica en la recepción del taller y mejorar inmediatamente la transparencia y experiencia del cliente.
-- **Tamaño (Grande):** Aunque está perfectamente acotada para completarse dentro de un único Sprint (cumpliendo el criterio S), dentro de las tareas del sprint supone un esfuerzo alto (3-4 días) al abarcar el diseño del panel del cliente, la visualización de estados con línea temporal y la vinculación de reparaciones por localizador.
+- **Prioridad (Alta):** Es esencial para descongestionar la atención telefónica en recepción y constituye una de las dos ramas fundamentales de valor en que se desglosa la épica de seguimiento de actividad en tiempo real.
+- **Tamaño (Grande):** Dentro del Sprint supone un esfuerzo alto pero acotado (4–5 tardes, ~12–16 h) al abarcar la pantalla pública de consulta rápida por localizador (`consulta-estado.html`), la visualización detallada con línea temporal en el panel privado (`dashboard-cliente.html`) y la vinculación de reparaciones en el backend.
 
 ---
-
 ### HU #3 — Notificaciones a clientes
 **Estado:** `Done` · **Prioridad:** `MEDIA` · **Tamaño:** `MEDIA` · **Enlace:** [Issue #3](https://github.com/Alvaro1331/Proyecto-IS1/issues/3)
 
@@ -102,7 +104,7 @@ Esta historia de usuario cumple íntegramente con el criterio INVEST:
 #### Justificación como Historia de Usuario
 Esta historia de usuario cumple íntegramente con el criterio INVEST:
 
-- Independiente (I): Aunque reacciona a los cambios de estado de la reparación, se ejecuta como un servicio desacoplado de eventos y notificaciones (`NotificacionReparacionEvent`).
+- Independiente (I): Aunque reacciona a los cambios de estado de la reparación, opera como un mecanismo de avisos desacoplado que no bloquea ni altera el trabajo interno del taller.
 - Negociable (N): Permite acordar los canales de aviso al cliente (bandeja de notificaciones dentro de la aplicación web y/o envío de correo electrónico) según el alcance técnico del sprint.
 - Valiosa (V): Mantiene informado proactivamente al cliente ante cada avance importante (presupuesto listo, inicio de reparación, vehículo listo para recoger o entregado), reduciendo la incertidumbre.
 - Estimable (E) y Testeable (T): El disparo de eventos ante cambios de estado y la creación de notificaciones son fácilmente automatizables y verificables mediante pruebas unitarias y de integración.
@@ -311,24 +313,20 @@ Esta historia de usuario cumple íntegramente con el criterio INVEST: es Indepen
 
 ---
 
-### HU #14 — Actualizaciones en tiempo real
-**Estado:** `Done` · **Prioridad:** `ALTA` · **Tamaño:** `GRANDE` · **Enlace:** [Issue #14](https://github.com/Alvaro1331/Proyecto-IS1/issues/14)
+### HU #14 — Actualizaciones en tiempo real *(Épica)*
+**Estado:** `Dividida en HU #29 y HU #2` *(no suma como Done independiente)* · **Enlace:** [Issue #14](https://github.com/Alvaro1331/Proyecto-IS1/issues/14)
 
 > [ÉPICA] Como usuario del sistema (cliente o miembro del personal del taller), quiero que los cambios en el estado de los vehículos, piezas e intervenciones se reflejen en tiempo real en toda la plataforma, para mantener sincronizado el trabajo del taller y la información que consulta el cliente.
 
 #### Justificación de División (Splitting según criterio INVEST)
-Esta funcionalidad originalmente abarcaba a todo el taller y a los clientes al mismo tiempo, por lo que no cumplía el criterio Pequeña (S - Small) de INVEST al ser demasiado extensa para completarse de una sola vez con garantías dentro de un único Sprint de 2 semanas.
+Esta funcionalidad originalmente abarcaba a todo el taller y a los clientes al mismo tiempo, por lo que no cumplía el criterio Pequeña (S - Small) de INVEST al superar la cota máxima de 5 tardes dentro de un único Sprint de 2 semanas.
 
-En lugar de abordar todo el trabajo junto (lo que supondría un alto riesgo de bloqueo e incumplimiento en el sprint), se clasifica como una Épica y se descompone en dos Historias de Usuario independientes, pequeñas y manejables:
+En lugar de abordar todo el trabajo junto ni contabilizar esta épica como historia `Done` independiente, se clasifica como **Épica** y se descompone en dos Historias de Usuario independientes y manejables:
 
-- HU #29 (Registro de datos y actividad): Enfocada en los paneles internos de trabajo para el personal del taller (recepcionista, mecánico y administrador).
-- HU #30 (Muestra de datos y actividad): Enfocada en la consulta pública por localizador y el seguimiento en el panel privado del cliente.
-
-- **Prioridad (Alta):** Representa el núcleo de comunicación y trazabilidad en vivo de todo el sistema MotorFlow.
-- **Tamaño (Grande (Épica dividida en HU #29 y HU #30)):** Por su alcance global sobre toda la arquitectura (backend y todas las vistas de frontend), se gestiona y estima a través de las historias hijas HU #29 y HU #30.
+- **HU #29 (Registro de datos y actividad):** Enfocada en los paneles internos de trabajo para el personal del taller (recepcionista, mecánico y administrador).
+- **HU #2 (Vista y consulta de seguimiento del cliente — unifica antigua HU #30 tras RTF):** Enfocada en la consulta pública rápida por código localizador y el seguimiento/vinculación en el panel privado del cliente.
 
 ---
-
 ### HU #15 — Acceder a datos de clientes
 **Estado:** `Done` · **Prioridad:** `MEDIA` · **Tamaño:** `MEDIA` · **Enlace:** [Issue #15](https://github.com/Alvaro1331/Proyecto-IS1/issues/15)
 
@@ -689,7 +687,7 @@ Esta historia cumple con el criterio INVEST de forma clara y adaptada a nuestro 
 - Negociable (N): Podemos acordar entre nosotros qué datos prioritarios mostrar primero en cada pantalla (por ejemplo, que el mecánico vea primero su lista de tareas pendientes y el botón para cambiar de fase, dejando otros detalles para más adelante).
 - Valiosa (V): Evita pérdidas de tiempo y descontrol en el taller: el mecánico sabe exactamente qué coche le toca arreglar, el recepcionista conoce al momento el estado de cualquier vehículo para informar a los clientes, y el responsable del taller controla los gastos, los ingresos y las piezas que se están acabando.
 - Estimable (E): Es fácil de calcular y repartir porque el servidor ya tiene lista toda la información; nuestro trabajo consiste en pedir esos datos desde la página web y colocarlos de forma ordenada en la pantalla que le corresponde a cada empleado.
-- Pequeña (S): Al separar en otra historia independiente la parte pública de los clientes (HU #30), esta historia queda acotada a la operativa interna del personal para completarse dentro de las dos semanas del sprint.
+- Pequeña (S): Al separar en otra historia independiente la consulta pública y privada de los clientes (HU #2, que unifica la antigua HU #30), esta historia queda acotada a la operativa interna del personal para completarse dentro de las dos semanas del sprint.
 - Testeable (T): Es muy fácil de comprobar en las pruebas: entramos a la web con la cuenta de cada tipo de trabajador y comprobamos que cada uno ve únicamente su información y que los botones para cambiar estados o piezas funcionan como deben.
 
 #### Criterios de Aceptación
@@ -703,32 +701,12 @@ Esta historia cumple con el criterio INVEST de forma clara y adaptada a nuestro 
 
 ---
 
-### HU #30 — Muestra de datos y actividad
-**Estado:** `Done` · **Prioridad:** `ALTA` · **Tamaño:** `GRANDE` · **Enlace:** [Issue #30](https://github.com/Alvaro1331/Proyecto-IS1/issues/30)
+### HU #30 — Muestra de datos y actividad *(Trazabilidad RTF: Unificada en HU #2)*
+**Estado:** `Unificada en HU #2 (RTF)` *(excluida del cómputo de historias activas para evitar duplicidad)* · **Enlace:** [Issue #30](https://github.com/Alvaro1331/Proyecto-IS1/issues/30)
 
-> Como cliente del taller, quiero consultar el avance de la reparación de mi vehículo introduciendo mi código localizador o desde mi cuenta personal, para saber en todo momento qué le están haciendo a mi coche sin tener que llamar o desplazarme al taller.
-
-#### Justificación como Historia de Usuario
-Esta historia cumple con el criterio INVEST de forma sencilla y directa:
-
-- Independiente (I): Se centra exclusivamente en la parte pública y de consulta que ve el cliente. Funciona leyendo la información que ya existe en el taller, sin entorpecer el trabajo diario de los mecánicos ni depender de otras pantallas internas.
-- Negociable (N): Podemos pactar entre nosotros qué datos exactos mostrarle al dueño del coche (por ejemplo, mostrar el estado con etiquetas de colores llamativas como "EN_PROCESO" o "FINALIZADA", pero manteniendo ocultas las notas internas o los márgenes de beneficio del taller).
-- Valiosa (V): Aporta una gran comodidad y tranquilidad al cliente al permitirle ver el progreso desde su casa. Además, protege su privacidad al buscar por un código único de 8 caracteres en lugar de por matrícula, evitando que otras personas puedan ver sus datos.
-- Estimable (E): Es una tarea fácil de medir y repartir entre nosotros: consiste en diseñar la pantalla de consulta rápida por localizador y la zona privada del cliente, mostrándole sus coches y estados de forma ordenada.
-- Pequeña (S): Tiene un alcance manejable que se puede completar y probar dentro de un único sprint de dos semanas, ya que solo consulta y muestra datos en pantalla y permite vincular códigos localizadores, sin modificar inventarios ni finanzas del taller.
-- Testeable (T): Es muy fácil de comprobar durante las pruebas: introducimos un código localizador de 8 caracteres de prueba para ver si la web muestra el coche y el color de estado correspondiente, y probamos a iniciar sesión como cliente para verificar que aparecen sus vehículos guardados.
-
-#### Criterios de Aceptación
-1. Si introduzco un código localizador válido de 8 caracteres en la pantalla de consulta rápida, entonces la web me muestra al momento la marca, modelo y matrícula de mi coche junto a una etiqueta de color con su estado actual (por ejemplo: "PENDIENTE", "EN_PROCESO", "FINALIZADA", "CONFIRMADA" o "ENTREGADA") sin pedirme ninguna contraseña.
-2. Si escribo un código localizador que no existe o me equivoco en algún carácter, entonces la web me muestra un aviso claro en pantalla indicando que no se ha encontrado ningún vehículo con ese código para que pueda corregirlo.
-3. Si inicio sesión con mi cuenta personal de cliente, entonces en mi panel privado veo automáticamente la lista de todos mis vehículos registrados con sus reparaciones activas, el desglose de estado y un apartado para vincular nuevos códigos localizadores a mi perfil.
-4. Si el estado de mi vehículo se actualiza en el taller (por ejemplo, cuando pasa a estar listo para recoger), entonces al consultar de nuevo con mi localizador o desde mi cuenta veo reflejado inmediatamente el nuevo estado alcanzado incluyendo automáticamente tanto reparaciones previas como cualquier nueva orden que el taller abra para mis vehículos.
-
-- **Prioridad (Alta):** Es una de las funcionalidades principales de valor para el cliente final y una de las dos partes fundamentales en las que se desglosa la épica de consulta de actividad en tiempo real.
-- **Tamaño (Grande):** Dentro del sprint supone un esfuerzo amplio (3-4 días) ya que abarca tanto la página pública de consulta rápida por localizador (`consulta-estado.html`) como la visualización detallada en el panel privado del cliente (`dashboard-cliente.html`) y su conexión con el backend.
+> **Nota de Trazabilidad (Acuerdo de Revisión Técnica Formal — 27/11/2026):** Esta historia recogía originalmente la consulta del avance de reparación por código localizador y desde el panel personal del cliente como desglose de la Épica `HU #14`. Durante la primera RTF recibida se detectó solapamiento funcional directo con **`HU #2` (*Vista y consulta de seguimiento del cliente*)**. En cumplimiento del acuerdo firmado, todo su alcance funcional y sus criterios de aceptación se han **integrado íntegramente dentro de `HU #2`**, retirando `HU #30` de los contadores de `Done`, prioridad y tamaño para eliminar cualquier duplicidad manteniendo la trazabilidad histórica del Product Backlog.
 
 ---
-
 ### HU #32 — Registro de piezas
 **Estado:** `Done` · **Prioridad:** `MEDIA` · **Tamaño:** `MEDIA` · **Enlace:** [Issue #32](https://github.com/Alvaro1331/Proyecto-IS1/issues/32)
 
@@ -812,25 +790,21 @@ Esta historia cumple el criterio INVEST de forma clara y adaptada a nuestro proy
 ---
 
 ### HU #36 — Log-In *(Épica)*
-**Estado:** `Done` · **Prioridad:** `ALTA` · **Tamaño:** `GRANDE` · **Enlace:** [Issue #36](https://github.com/Alvaro1331/Proyecto-IS1/issues/36)
+**Estado:** `Dividida en #4, #68, #69 y #70` *(no suma como Done independiente)* · **Enlace:** [Issue #36](https://github.com/Alvaro1331/Proyecto-IS1/issues/36)
 
 > [ÉPICA] Como usuario del taller (administrador, recepcionista, mecánico o cliente), quiero iniciar sesión con mis credenciales, para acceder a mi panel correspondiente y gestionar las tareas o consultar los vehículos según mis permisos.
 
-#### Justificación de División (Splitting según criterio INVEST)
-Esta funcionalidad originalmente agrupaba a los cuatro perfiles del sistema (administrador, recepcionista, mecánico y cliente) bajo una única historia de tamaño grande, incumpliendo el criterio **Pequeña (S - Small)** de INVEST al mezclar actores con endpoints de autenticación distintos (`/api/usuarios/login` frente a `/api/clientes/login`), flujos de recuperación propios y guardas de acceso diferenciadas por rol.
+#### Justificación de División (Splitting según criterio INVEST y diferencia con HU #4)
+Esta funcionalidad originalmente agrupaba a los cuatro perfiles del sistema (administrador, recepcionista, mecánico y cliente) bajo una única historia de gran tamaño, incumpliendo el criterio **Pequeña (S - Small)** de INVEST al mezclar actores con necesidades distintas (acceso corporativo interno frente al portal público de clientes con autorregistro y recuperación de clave) y permisos diferenciados por puesto.
 
-Para garantizar historias pequeñas, independientes y verificables por perfil, se clasifica la `HU #36` como **Épica** y se descompone en **4 Historias de Usuario hijas** (una por cada rol del taller):
+En cumplimiento de los acuerdos de las RRTTFF, `HU #36` no se contabiliza como historia `Done` independiente, sino que actúa como **Épica** desglosada en **4 Historias de Usuario hijas** (una por rol), diferenciándose claramente de `HU #4` (que cubre en exclusiva el ciclo de cuenta, registro, auto-vinculación telefónica y recuperación de clave por código del cliente):
 
-- **HU #68 (Inicio de sesión de administrador):** Acceso del perfil `ADMIN` desde la pestaña *Personal del Taller* hacia `dashboard-admin.html` con guarda exclusiva `requireAuth(['ADMIN'])`.
-- **HU #69 (Inicio de sesión de recepcionista):** Acceso del perfil `RECEPCIONISTA` desde la pestaña *Personal del Taller* hacia `dashboard-recepcionista.html` con guarda `requireAuth(['RECEPCIONISTA', 'ADMIN'])` y bloqueo de vistas administrativas y mecánicas.
-- **HU #70 (Inicio de sesión de mecánico):** Acceso del perfil `MECANICO` desde la pestaña *Personal del Taller* hacia `dashboard-mecanico.html` con guarda `requireAuth(['MECANICO', 'ADMIN'])` y bloqueo de vistas administrativas y de recepción.
-- **HU #4 (Inicio de sesión de clientes):** Registro, acceso (por correo o teléfono), recuperación de contraseña con código de 6 dígitos y aislamiento privado del perfil `CLIENTE` desde la pestaña *Área Clientes* hacia `dashboard-cliente.html`.
-
-- **Prioridad (Alta):** Es imprescindible para el arranque seguro del sistema; sin esta puerta de acceso y control de roles no es posible separar las vistas por puestos de trabajo ni proteger la información del taller y de los clientes.
-- **Tamaño (Grande — Épica dividida en HU #68, HU #69, HU #70 y HU #4):** Por abarcar la pantalla unificada de acceso (`login.html`), la autenticación en el servidor y las guardas de seguridad por rol de los cuatro perfiles del sistema, se gestiona, estima y verifica mediante sus cuatro historias hijas independientes.
+- **HU #68 (Inicio de sesión de administrador):** Autenticación del responsable del taller y protección exclusiva de su panel de gestión global.
+- **HU #69 (Inicio de sesión de recepcionista):** Autenticación del puesto de recepción y aislamiento de su espacio de atención al público y facturación.
+- **HU #70 (Inicio de sesión de mecánico):** Autenticación del operario técnico y acceso restringido a sus órdenes asignadas, tiempos e incidencias.
+- **HU #4 (Inicio de sesión de clientes):** Autorregistro web, acceso por correo o teléfono, auto-vinculación inicial, recuperación de contraseña con código de 6 dígitos y aislamiento privado del cliente.
 
 ---
-
 ### HU #68 — Inicio de sesión de administrador *(Hija de Épica HU #36)*
 **Estado:** `Done` · **Prioridad:** `ALTA` · **Tamaño:** `PEQUEÑO` · **Enlace:** [Issue #68](https://github.com/Alvaro1331/Proyecto-IS1/issues/68)
 
@@ -1043,13 +1017,13 @@ Esta historia cumple íntegramente con el criterio INVEST:
 ---
 ### HU #64 — Seguridad en contraseñas
 **Estado:** `Done` · **Prioridad:** `ALTA` · **Tamaño:** `MEDIA` · **Enlace:** [Issue #64](https://github.com/Alvaro1331/Proyecto-IS1/issues/64)
-> Como usuario de la plataforma (cliente, mecánico, recepcionista o administrador), quiero que mi contraseña cumpla unos requisitos mínimos de seguridad y se almacene protegida mediante un algoritmo criptográfico irreversible (hash con salt, como BCrypt) sin exponerse nunca en texto plano, para garantizar la privacidad de mi cuenta y evitar que un acceso no autorizado a la base de datos comprometa mis credenciales.
+> Como usuario de la plataforma, quiero que mi contraseña esté protegida de forma segura y privada, para garantizar que nadie no autorizado pueda acceder a mi cuenta.
 #### Justificación como Historia de Usuario
 Esta historia cumple íntegramente con el criterio INVEST adaptado a nuestro proyecto:
 - Independiente (I): Se centra exclusivamente en la capa de protección, validación y verificación de contraseñas en el servidor. Puede desarrollarse y probarse de forma autónoma sobre el sistema de cuentas ya existente sin alterar los flujos de reparaciones, citas, inventario ni facturación.
-- Negociable (N): Permite acordar con el equipo el algoritmo concreto de hash (por ejemplo, `BCryptPasswordEncoder`), el factor de coste y las reglas exactas de complejidad mínima de las contraseñas (longitud mínima, combinación de letras y números, etc.).
+- Negociable (N): Permite acordar con el equipo el estándar criptográfico irreversible con semilla única por usuario, su factor de coste computacional y las reglas exactas de complejidad mínima de las contraseñas (longitud mínima, combinación de letras y números, etc.).
 - Valiosa (V): Elimina una vulnerabilidad crítica de seguridad: protege los datos personales de clientes y empleados, evita que nadie (ni siquiera con acceso directo a la base de datos o a los logs) pueda leer las contraseñas reales y alinea la aplicación con buenas prácticas de protección de datos.
-- Estimable (E): Tiene un alcance técnico claro y fácil de medir en el backend: incorporar un codificador BCrypt, aplicarlo en los puntos donde se guarda o verifica una contraseña (registro, alta de empleados, login, recuperación de contraseña y confirmación de presupuestos) y validar la robustez mínima al crear o cambiar clave.
+- Estimable (E): Tiene un alcance funcional claro y fácil de dimensionar: aplicar cifrado irreversible en todos los flujos donde se crea, cambia o verifica una contraseña (registro, alta de empleados, inicio de sesión, recuperación de clave y confirmación de presupuestos) junto con la validación de fortaleza mínima.
 - Pequeña (S): Está bien acotada para completarse, migrarse y probarse en 2–3 días dentro de un único Sprint, sin introducir sistemas complejos como OAuth2, autenticación en dos pasos (2FA) ni gestión avanzada de certificados.
 - Testeable (T): Es directamente verificable mediante pruebas unitarias y de integración comprobando que el valor persistido en base de datos nunca coincide con la contraseña en texto plano, que dos contraseñas iguales generan hashes distintos (gracias al salt), que el login y la aceptación de presupuestos siguen funcionando correctamente y que se rechazan contraseñas débiles.
 #### Criterios de Aceptación
@@ -1065,7 +1039,7 @@ Esta historia cumple íntegramente con el criterio INVEST adaptado a nuestro pro
 ---
 ### HU #65 — Autenticación y control de accesos en el servidor
 **Estado:** `Done` · **Prioridad:** `ALTA` · **Tamaño:** `GRANDE` · **Enlace:** [Issue #65](https://github.com/Alvaro1331/Proyecto-IS1/issues/65)
-> Como usuario autenticado del taller (recepcionista, mecánico, cliente o administrador), quiero que el servidor compruebe mi identidad y mis permisos en cada consulta o cambio que solicito (a través de una sesión segura o clave digital temporal), y no solo fiándose de lo que muestra el navegador, para impedir que personas no autorizadas puedan espiar, descargar o borrar datos confidenciales (como fichas de clientes, facturas o gastos de reparaciones) saltándose la página web.
+> Como usuario autenticado del taller (recepcionista, mecánico, cliente o administrador), quiero que el servidor compruebe mi identidad y mis permisos en cada consulta o cambio que solicito, para impedir que personas no autorizadas puedan espiar, descargar o borrar datos confidenciales (como fichas de clientes, facturas o gastos de reparaciones) saltándose la página web.
 > 
 > 
 #### Justificación como Historia de Usuario
@@ -1093,7 +1067,7 @@ Esta historia cumple íntegramente con el criterio INVEST con un lenguaje cercan
 
 **Estado:** `Done` · **Prioridad:** `MEDIA` · **Tamaño:** `MEDIA` · **Enlace:** [Issue #66](https://github.com/Alvaro1331/Proyecto-IS1/issues/66)
 
-> Como usuario del taller (mecánico, recepcionista o cliente), quiero que las fotografías de averías e incidencias subidas a la aplicación se guarden de forma duradera y permanente (y no solo en una carpeta temporal del servidor), para que las imágenes nunca se pierdan tras actualizar la aplicación o reiniciarse el servicio en la nube en Azure App Service.
+> Como usuario del taller (mecánico, recepcionista o cliente), quiero que las fotografías de averías e incidencias subidas a la aplicación se guarden de forma duradera y permanente, para que las imágenes nunca se pierdan.
 > 
 > 
 

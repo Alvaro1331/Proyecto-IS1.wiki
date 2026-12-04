@@ -13,13 +13,19 @@ Marta Barbero Fuentes · Nicolás Rodríguez Torrevejano · Marcos Arévalo Garr
 
 ## 1. Proceso de Desarrollo (Seguimiento por Sprints)
 
-A lo largo de los distintos sprints hemos ido documentando la planificación (*Sprint Planning*), el seguimiento del trabajo, las revisiones (*Sprint Review*) y las retrospectivas (*Sprint Retrospective*) aplicando la metodología Scrum:
+A lo largo de los cinco sprints de 2 semanas hemos ido documentando la planificación (*Sprint Planning*), el seguimiento del trabajo y métricas de velocidad (en tardes efectivas de ~3–4 h), las revisiones (*Sprint Review*) y las retrospectivas (*Sprint Retrospective*) aplicando la metodología Scrum:
 
-## 2. Índice Rápido de Historias de Usuario
+* **[Sprint 1](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Sprint-1)** — Concepción del producto en red, Backlog inicial y entorno GitHub.
+* **[Sprint 2](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Sprint-2)** — Primer incremento funcional (14 HU cerradas: acceso por roles, ciclo de vehículos/reparaciones e inventario).
+* **[Sprint 3](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Sprint-3)** — Migración a MySQL, calendario de citas, presupuestos, facturas, tesorería e incidencias (10 HU cerradas).
+* **[Sprint 4](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Sprint-4)** — Notificaciones (`HU #3`), suite inicial TDD/RBAC, rediseño azul con modo claro/oscuro y despliegue en Microsoft Azure.
+* **[Sprint 5](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Sprint-5)** — Operativa avanzada, CRUDs, seguridad BCrypt/tokens (`HU #64, #65, #66`), 84 pruebas unitarias y cierre de las 4 RRTTFF (16 HU cerradas).
+
+## 2. Índice Rápido de Historias de Usuario (41 HU Ejecutables en `Done` + 2 Épicas Divididas)
 
 | ID | Título | Rol Principal | Prioridad | Tamaño | Estado | Issue |
 | :---: | :--- | :--- | :---: | :---: | :---: | :---: |
-| **HU #2** | Vista del cliente | Cliente | **ALTA** | GRANDE | **Done** | [#2](https://github.com/Alvaro1331/Proyecto-IS1/issues/2) |
+| **HU #2** | Vista y consulta de seguimiento del cliente *(Hija de Épica #14 · unifica #30)* | Cliente | **ALTA** | GRANDE | **Done** | [#2](https://github.com/Alvaro1331/Proyecto-IS1/issues/2) |
 | **HU #3** | Notificaciones a clientes | Cliente | **MEDIA** | MEDIA | **Done** | [#3](https://github.com/Alvaro1331/Proyecto-IS1/issues/3) |
 | **HU #4** | Inicio de sesión de clientes *(Hija de Épica #36)* | Cliente | **ALTA** | GRANDE | **Done** | [#4](https://github.com/Alvaro1331/Proyecto-IS1/issues/4) |
 | **HU #5** | Registro de vehículos | Recepcionista | **ALTA** | MEDIA | **Done** | [#5](https://github.com/Alvaro1331/Proyecto-IS1/issues/5) |
@@ -30,7 +36,7 @@ A lo largo de los distintos sprints hemos ido documentando la planificación (*S
 | **HU #10** | Orden según estado de reparación | Mecánico Jefe | **MEDIA** | PEQUEÑO | **Done** | [#10](https://github.com/Alvaro1331/Proyecto-IS1/issues/10) |
 | **HU #12** | Visualizar gasto de piezas diario | Mecánico Jefe | **MEDIA** | PEQUEÑO | **Done** | [#12](https://github.com/Alvaro1331/Proyecto-IS1/issues/12) |
 | **HU #13** | Registro de clientes | Recepcionista | **ALTA** | MEDIA | **Done** | [#13](https://github.com/Alvaro1331/Proyecto-IS1/issues/13) |
-| **HU #14** | Actualizaciones en tiempo real *(Épica)* | Sistema (Épica) | **ALTA** | GRANDE | **Done** | [#14](https://github.com/Alvaro1331/Proyecto-IS1/issues/14) |
+| **HU #14** | Actualizaciones en tiempo real *(Épica)* | Sistema (Épica) | — *(Épica)* | — *(Épica)* | **Dividida (#29, #2)** | [#14](https://github.com/Alvaro1331/Proyecto-IS1/issues/14) |
 | **HU #15** | Acceder a datos de clientes | Recepcionista | **MEDIA** | MEDIA | **Done** | [#15](https://github.com/Alvaro1331/Proyecto-IS1/issues/15) |
 | **HU #16** | Elaboración de presupuestos | Administrador | **MEDIA** | MEDIA | **Done** | [#16](https://github.com/Alvaro1331/Proyecto-IS1/issues/16) |
 | **HU #17** | Aceptar o rechazar presupuestos | Cliente | **BAJA** | PEQUEÑO | **Done** | [#17](https://github.com/Alvaro1331/Proyecto-IS1/issues/17) |
@@ -44,12 +50,12 @@ A lo largo de los distintos sprints hemos ido documentando la planificación (*S
 | **HU #25** | Generar facturas | Recepcionista | **BAJA** | MEDIA | **Done** | [#25](https://github.com/Alvaro1331/Proyecto-IS1/issues/25) |
 | **HU #26** | Terminar y archivar | Recepcionista | **MEDIA** | PEQUEÑO | **Done** | [#26](https://github.com/Alvaro1331/Proyecto-IS1/issues/26) |
 | **HU #27** | Alertas por stock bajo | Administrador | **BAJA** | PEQUEÑO | **Done** | [#27](https://github.com/Alvaro1331/Proyecto-IS1/issues/27) |
-| **HU #29** | Registro de datos y actividad | Personal del Taller | **ALTA** | GRANDE | **Done** | [#29](https://github.com/Alvaro1331/Proyecto-IS1/issues/29) |
-| **HU #30** | Muestra de datos y actividad | Cliente | **ALTA** | GRANDE | **Done** | [#30](https://github.com/Alvaro1331/Proyecto-IS1/issues/30) |
+| **HU #29** | Registro de datos y actividad *(Hija de Épica #14)* | Personal del Taller | **ALTA** | GRANDE | **Done** | [#29](https://github.com/Alvaro1331/Proyecto-IS1/issues/29) |
+| **HU #30** | Muestra de datos y actividad *(Absorbida en HU #2 tras RTF)* | Cliente | — | — | **Unificada en #2** | [#30](https://github.com/Alvaro1331/Proyecto-IS1/issues/30) |
 | **HU #32** | Registro de piezas | Mecánico / Admin | **MEDIA** | MEDIA | **Done** | [#32](https://github.com/Alvaro1331/Proyecto-IS1/issues/32) |
 | **HU #34** | Informar de piezas utilizadas | Mecánico | **MEDIA** | MEDIA | **Done** | [#34](https://github.com/Alvaro1331/Proyecto-IS1/issues/34) |
 | **HU #35** | Asignación de mecánicos | Administrador | **MEDIA** | PEQUEÑO | **Done** | [#35](https://github.com/Alvaro1331/Proyecto-IS1/issues/35) |
-| **HU #36** | Log-In *(Épica)* | Sistema (Épica) | **ALTA** | GRANDE | **Done** | [#36](https://github.com/Alvaro1331/Proyecto-IS1/issues/36) |
+| **HU #36** | Log-In *(Épica)* | Sistema (Épica) | — *(Épica)* | — *(Épica)* | **Dividida (#4, #68-#70)** | [#36](https://github.com/Alvaro1331/Proyecto-IS1/issues/36) |
 | **HU #68** | Inicio de sesión de administrador *(Hija de Épica #36)* | Administrador | **ALTA** | PEQUEÑO | **Done** | [#68](https://github.com/Alvaro1331/Proyecto-IS1/issues/68) |
 | **HU #69** | Inicio de sesión de recepcionista *(Hija de Épica #36)* | Recepcionista | **ALTA** | PEQUEÑO | **Done** | [#69](https://github.com/Alvaro1331/Proyecto-IS1/issues/69) |
 | **HU #70** | Inicio de sesión de mecánico *(Hija de Épica #36)* | Mecánico | **ALTA** | PEQUEÑO | **Done** | [#70](https://github.com/Alvaro1331/Proyecto-IS1/issues/70) |
@@ -114,7 +120,7 @@ A lo largo de los distintos sprints hemos ido documentando la planificación (*S
 * **Backend:** Java 17 (LTS) con **Spring Boot 3** (Spring Web, Spring Data JPA, Jakarta Validation).
 * **Base de Datos:** **MySQL 8** (`tallerdb`) en producción/desarrollo local y **Azure Database for MySQL** en el entorno desplegado (con soporte H2 en memoria para pruebas rápidas).
 * **Frontend:** **HTML5, CSS3 y JavaScript nativo (Vanilla JS)** con color principal azul y soporte de tema claro y oscuro, servido estáticamente por Spring Boot e integrado mediante API REST JSON.
-* **Calidad y Pruebas:** **JUnit 5 + Mockito** (60 pruebas unitarias y de seguridad RBAC/BCrypt en total aislamiento).
+* **Calidad y Pruebas:** **JUnit 5 + Mockito** (84 pruebas unitarias y de seguridad RBAC/BCrypt/tokens en total aislamiento).
 * **Control de Versiones y Despliegue:** **Git + GitHub** y despliegue continuo (**CI/CD con GitHub Actions**) hacia **Microsoft Azure App Service**.
 
 ### Cuentas de Demostración para Pruebas
