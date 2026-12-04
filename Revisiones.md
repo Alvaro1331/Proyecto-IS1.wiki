@@ -12,7 +12,7 @@ Esta es la página recopilatoria oficial de las **Revisiones Técnicas Formales 
 | Tipo de Revisión | Rol de Nuestro Equipo | Carpeta en `Code` | Estado Actual | Actas PDF Disponibles |
 | :--- | :--- | :--- | :---: | :---: |
 | **Revisiones hechas** | Equipo revisor (`Revisadores`) | [`Revisiones/Revisadores/`](https://github.com/Alvaro1331/Proyecto-IS1/tree/main/Revisiones/Revisadores) | **Completadas** | **2 PDFs** (`Better` y `RENFE`) |
-| **Revisiones recibidas** | Equipo revisado (`Revisados`) | [`Revisiones/Revisados/`](https://github.com/Alvaro1331/Proyecto-IS1/tree/main/Revisiones/Revisados) | **1 acta incorporada (1 pendiente)** | **1 PDF** (`Grupo 2`) |
+| **Revisiones recibidas** | Equipo revisado (`Revisados`) | [`Revisiones/Revisados/`](https://github.com/Alvaro1331/Proyecto-IS1/tree/main/Revisiones/Revisados) | **Completadas** | **2 PDFs** (`Equipo Sofía, Laura y Javier` y `Grupo 2`) |
 
 ---
 
@@ -77,18 +77,57 @@ Actas de las **Revisiones Técnicas Formales (RTF)** que nuestro equipo ha lleva
 
 En este apartado se recopilan las actas de las **Revisiones Técnicas Formales (RTF)** que otros grupos realizan sobre nuestro proyecto **MotorFlow** ([`Alvaro1331/Proyecto-IS1`](https://github.com/Alvaro1331/Proyecto-IS1)), junto con el dictamen y los compromisos de mejora derivados.
 
-> **Estado actual:** Las dos sesiones de revisión recibidas ya se han realizado. El acta del **Grupo 2** ya está incorporada en [`Revisiones/Revisados/`](https://github.com/Alvaro1331/Proyecto-IS1/tree/main/Revisiones/Revisados) y resumida a continuación; queda pendiente recibir y subir el acta de la segunda revisión.
+> **Estado actual:** Las dos sesiones de revisión recibidas ya se han realizado y ambas actas oficiales están incorporadas en [`Revisiones/Revisados/`](https://github.com/Alvaro1331/Proyecto-IS1/tree/main/Revisiones/Revisados) y resumidas a continuación.
 
 ### Tabla Resumen de Actas Recibidas
 
 | Sesión | Equipo Revisor | Fecha | Dictamen | Documento PDF |
 | :---: | :--- | :---: | :--- | :--- |
-| **RTF Recibida #1** | **Grupo 2** | 29/11/2026 *(online)* | **Concluida con acuerdos** *(8 aceptados, 1 solución alternativa, 1 parcial)* | [📄 Ver en GitHub](https://github.com/Alvaro1331/Proyecto-IS1/blob/main/Revisiones/Revisados/Revisi%C3%B3n%20del%20grupo%202.pdf) · [📥 Descargar desde Wiki](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Revision_del_grupo_2.pdf) |
-| **RTF Recibida #2** | *Pendiente de incorporar* | *Pendiente* | *Pendiente* | *Pendiente de subida en [`Revisiones/Revisados/`](https://github.com/Alvaro1331/Proyecto-IS1/tree/main/Revisiones/Revisados)* |
+| **RTF Recibida #1** | **Equipo Sofía Puebla, Laura Ávila y Javier Monfort** | 27/11/2026 *(10:00)* | **Aceptado con cambios** *(ref.: 33 problemas — 7 graves, 24 moderados y 2 leves; `HU-01` retirado y `EM-08` excluido)* | [📄 Ver en GitHub](https://github.com/Alvaro1331/Proyecto-IS1/blob/main/Revisiones/Revisados/Acta_RTF.pdf) · [📥 Descargar desde Wiki](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Acta_RTF.pdf) |
+| **RTF Recibida #2** | **Grupo 2** *(Alba Rodríguez, Beatriz de Arriba y Álvaro Mota)* | 29/11/2026 *(online)* | **Concluida con acuerdos** *(8 aceptados, 1 solución alternativa, 1 parcial)* | [📄 Ver en GitHub](https://github.com/Alvaro1331/Proyecto-IS1/blob/main/Revisiones/Revisados/Revisi%C3%B3n%20del%20grupo%202.pdf) · [📥 Descargar desde Wiki](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Revision_del_grupo_2.pdf) |
 
 ---
 
-### 2.1. Acta de RTF Recibida — Grupo 2
+### 2.1. Acta de RTF Recibida — Equipo Sofía Puebla, Laura Ávila y Javier Monfort
+
+> **Documentos PDF:**
+> - **[📄 Ver PDF en GitHub (`Acta_RTF.pdf`)](https://github.com/Alvaro1331/Proyecto-IS1/blob/main/Revisiones/Revisados/Acta_RTF.pdf)**
+> - **[🔗 Abrir PDF directo (`raw`) desde el repositorio](https://raw.githubusercontent.com/Alvaro1331/Proyecto-IS1/main/Revisiones/Revisados/Acta_RTF.pdf)**
+> - **[📥 Descargar PDF directamente desde la Wiki](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Acta_RTF.pdf)**
+
+* **Proyecto / Repositorio revisado:** MotorFlow — [`https://github.com/Alvaro1331/Proyecto-IS1`](https://github.com/Alvaro1331/Proyecto-IS1) *(Wiki revisada a `24/11/2026`: Historias de Usuario, Gestión de Riesgos, Estimación y Métricas, Planificación, Checklist, Pruebas Unitarias y Sprints 1 a 4; sin incluir código fuente ni tablero de GitHub Projects)*.
+* **Fecha y hora de la sesión:** 27/11/2026 · 10:00 am.
+* **Dictamen:** **Aceptado con cambios** *(informe técnico de referencia: 33 problemas — 7 graves, 24 moderados y 2 leves; en la reunión se retiró `HU-01` por error de revisión y se excluyó `EM-08` por pertenecer al código)*.
+* **Equipo revisor:** Sofía Puebla, Laura Ávila y Javier Monfort.
+* **Equipo revisado (Grupo Taller — MotorFlow):** Marta Barbero Fuentes, Marcos Arévalo Garrido, Nicolás Rodríguez Torrevejano, Marcos Martín Clemente y Álvaro Sánchez Camacho.
+* **Aspectos positivos detectados:**
+  * **Aplicación funcional y desplegada:** Subida y operativa en Azure, con 58 pruebas unitarias pasando en la fecha de corte.
+  * **Historias de usuario bien trabajadas:** Justificación INVEST en cada historia y 201 criterios de aceptación en total, redactados casi todos en formato *«Si…, entonces…»*.
+  * **Plan de riesgos completo:** 34 riesgos valorados mediante probabilidad × consecuencia, con planes de reducción, supervisión y gestión para los más relevantes.
+  * **Retrospectivas sinceras:** Reconocimiento explícito de fallos propios (planificación del Sprint 4, TDD, uso de Git) y mejora progresiva de un sprint a otro.
+* **Problemas comentados y respuesta / acuerdos alcanzados:**
+  * **`HU-01` (*Estado de las historias contradictorio*):** Tras revisarlo conjuntamente en la sesión, se comprobó que el estado era correcto y el punto quedó retirado.
+  * **`HU-03` (*Contadores distintos entre HU y Checklist; épica #14 contada como Done*):** Se explicó la falta de la épica `HU #14` en el Checklist y se acordó incorporarla cuadrando los totales (historias, estados, prioridades y tamaños) dejando claro que las épicas no cuentan como historias `Done`.
+  * **`HU-11` (*Historias duplicadas en el Product Backlog*):** Se acordó unificar o retirar una entre `HU #2` y `HU #30` (actualizando Product Backlog, Checklist y Sprint 2), y explicar en la Wiki la diferencia entre `HU #4` y `HU #36` tras validar que cubren contextos distintos.
+  * **`RG-01` (*Riesgo de seguridad infravalorado*):** Se acordó incluir e implementar la `HU #65` (control de acceso en el servidor) en el sprint actual con responsable y fecha, revalorar `R24` teniendo en cuenta que la aplicación ya está desplegada en Azure y añadir un riesgo sobre los datos personales almacenados en la nube.
+  * **`EM-01` (*Sin estimación en horas o puntos ni velocidad*):** Se aclaró que los «días» indicados equivalen a tardes de trabajo y se acordó reflejar en la escala de tallas su equivalencia aproximada en horas, además de registrar en cada sprint lo planificado frente al coste real para calcular la velocidad.
+  * **`EM-08` (*Pruebas de RBAC sobre servicios simulados sin tests de integración*):** Excluido de la sesión al tratarse de aspectos de código fuente fuera del alcance de la revisión.
+  * **`PL-01` y `PL-07` (*Sprint 4 sin Sprint Backlog trazable, carga del Sprint 2 y cadencia*):** Se acordó rehacer el plan del Sprint 4 con un Sprint Backlog que enlace historias e issues y un objetivo medible, revisar la carga del Sprint 2 con la nueva unidad de estimación y homogeneizar la duración de los sprints.
+* **Tabla de compromisos de mejora acordados:**
+
+| Área | Compromiso acordado |
+| :--- | :--- |
+| **Historias de Usuario** | Unificar las `HU #2` y `#30` en una sola (o retirar una) actualizando Product Backlog, Checklist y Sprint 2, y explicar en la Wiki la diferencia entre `#4` y `#36`. |
+| **Identificadores y contadores** | Añadir la épica `#14` al Checklist y cuadrar los totales (historias, estados, prioridades y tamaños) con la página de Historias de Usuario, sin contar la épica como historia `Done`. |
+| **Gestión de riesgos** | Incorporar la `HU #65` en el sprint con responsable y fecha, revalorar `R24` considerando el despliegue en Azure y añadir un riesgo sobre datos personales en la nube. |
+| **Estimación y métricas** | Indicar en la escala de tallas que un «día» equivale a una tarde de trabajo y su equivalencia aproximada en horas, y registrar lo planificado frente al coste real por sprint para calcular la velocidad. |
+| **Planificación** | Rehacer el plan del Sprint 4 con un Sprint Backlog enlazado a historias e issues y un objetivo medible, revisar la carga del Sprint 2 con la nueva unidad y mantener igual duración para todos los sprints. |
+
+* **Conformidad:** Acta validada por ambos equipos (equipo revisado Grupo Taller y equipo revisor) a `27/11/2026`.
+
+---
+
+### 2.2. Acta de RTF Recibida — Grupo 2
 
 > **Documentos PDF:**
 > - **[📄 Ver PDF en GitHub (`Revisión del grupo 2.pdf`)](https://github.com/Alvaro1331/Proyecto-IS1/blob/main/Revisiones/Revisados/Revisi%C3%B3n%20del%20grupo%202.pdf)**
