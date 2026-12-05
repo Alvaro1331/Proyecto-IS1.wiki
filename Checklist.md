@@ -8,7 +8,7 @@ Su objetivo es servir tanto de **lista de comprobación interna del equipo** (*D
 
 | Área Auditada en las RRTTFF | Estado | Métrica / Evidencia Principal Verificada | Enlace Directo |
 | :--- | :---: | :--- | :--- |
-| **1. Historias de Usuario (INVEST)** | **CUMPLE** | **41 HU ejecutables en `Done`** (0 pendientes) + **2 Épicas divididas (`#14`, `#36`)** y `#30` unificada en `#2` tras RTF | [Ver HU](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Historias-de-Usuario) · [Tablero](https://github.com/users/Alvaro1331/projects/2) |
+| **1. Historias de Usuario (INVEST)** | **CUMPLE** | **46 HU ejecutables en `Done`** (0 pendientes) + **2 Épicas divididas (`#14`, `#36`)** y `#30` unificada en `#2` tras RTF | [Ver HU](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Historias-de-Usuario) · [Tablero](https://github.com/users/Alvaro1331/projects/2) |
 | **2. Arquitectura y Código (DoD)** | **CUMPLE** | Backend **Java 17 + Spring Boot 3**, BD **MySQL 8** y Frontend **HTML/CSS/JS** sincronizados | [Ver Repositorio](https://github.com/Alvaro1331/Proyecto-IS1) |
 | **3. Seguridad y Roles (RBAC / BCrypt)** | **CUMPLE** | RBAC, tokens de sesión (`HU #65`), localizador de 8 caracteres y cifrado BCrypt (`HU #64`) verificados | [Ver Pruebas](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Pruebas-Unitarias) |
 | **4. Pruebas Unitarias y TDD** | **CUMPLE** | **86/86 pruebas unitarias en verde** (0 fallos, 0 errores) con JUnit 5, Mockito y patrón AAA | [Ver Pruebas](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Pruebas-Unitarias) |
@@ -24,7 +24,7 @@ Lista de verificación aplicada a cada Historia de Usuario antes de darla por v�
 ### 1.1. Estructura y Formato de Redacción
 - [x] **Título claro y conciso:** Identifica de forma inequívoca la funcionalidad sin tecnicismos innecesarios.
 - [x] **Enunciado estándar de 3 partes:** Todas las historias siguen la plantilla oficial *«Como **[rol concreto del taller]**, quiero **[funcionalidad o acción]**, para **[beneficio o valor de negocio]**»*.
-- [x] **Identificación única:** Cada historia tiene asignado su número de *Issue* en GitHub (`HU #2` a `HU #67`, con desglose `HU #68`–`#70` + `#4` para la Épica `#36`) y está vinculada al tablero del proyecto [`HISTORIAS DE USUARIO`](https://github.com/users/Alvaro1331/projects/2).
+- [x] **Identificación única:** Cada historia tiene asignado su número de *Issue* en GitHub (`HU #2` a `HU #75`, con desglose `HU #68`–`#70` + `#4` para la Épica `#36`) y está vinculada al tablero del proyecto [`HISTORIAS DE USUARIO`](https://github.com/users/Alvaro1331/projects/2).
 
 ### 1.2. Justificación Completa según el Criterio INVEST
 - [x] **I — Independiente (*Independent*):** Se justifica cómo la historia puede implementarse y probarse sin bloqueos circulares con otras historias pendientes.
@@ -36,10 +36,10 @@ Lista de verificación aplicada a cada Historia de Usuario antes de darla por v�
 
 ### 1.3. Criterios de Aceptación, Prioridad, Tamaño y Estado en el Tablero
 - [x] **Criterios de aceptación verificables:** Redactados en formato condicional (*«Si [condición/acción], entonces [respuesta esperada del sistema]»*), cubriendo tanto el flujo principal como los casos de error o bloqueo (stock insuficiente, presupuesto no aceptado, acceso sin permisos, etc.).
-- [x] **Prioridad asignada y justificada (sobre las 41 HU ejecutables):** Clasificada en **`ALTA`** (13 historias críticas para el núcleo y la seguridad), **`MEDIA`** (23 historias importantes para la operativa diaria) o **`BAJA`** (5 mejoras complementarias), con su explicación en el cuerpo de la historia.
-- [x] **Tamaño asignado y justificado (1 «día» = 1 tarde efectiva de trabajo ≈ 3–4 h):** Dimensionado con cota superior explícita en **`PEQUEÑO`** (~1 tarde [3–4 h], 18 historias), **`MEDIA`** (2–3 tardes [6–10 h], 19 historias) o **`GRANDE`** (4–5 tardes [12–18 h] dentro del sprint, 4 historias: `#2, #4, #29, #65`), excluyendo del conteo las 2 Épicas `#14` y `#36` y la `#30` unificada en `#2`.
+- [x] **Prioridad asignada y justificada (sobre las 46 HU ejecutables):** Clasificada en **`ALTA`** (13 historias críticas para el núcleo y la seguridad), **`MEDIA`** (26 historias importantes para la operativa diaria) o **`BAJA`** (7 mejoras complementarias), con su explicación en el cuerpo de la historia.
+- [x] **Tamaño asignado y justificado (1 «día» = 1 tarde efectiva de trabajo ≈ 3–4 h):** Dimensionado con cota superior explícita en **`PEQUEÑO`** (~1 tarde [3–4 h], 22 historias), **`MEDIA`** (2–3 tardes [6–10 h], 20 historias) o **`GRANDE`** (4–5 tardes [12–18 h] dentro del sprint, 4 historias: `#2, #4, #29, #65`), excluyendo del conteo las 2 Épicas `#14` y `#36` y la `#30` unificada en `#2`.
 - [x] **Sincronización real del estado en GitHub Projects:** Se ha verificado cada historia frente al código fuente real del repositorio:
-  - [x] **41 Historias de Usuario ejecutables en `Done` (+ 2 Épicas divididas `#14` y `#36`, que no cuentan como `Done`, y `#30` absorbida en `#2` tras RTF):** Todas las historias implementadas en `backend/` y `frontend/` y probadas.
+  - [x] **46 Historias de Usuario ejecutables en `Done` (+ 2 Épicas divididas `#14` y `#36`, que no cuentan como `Done`, y `#30` absorbida en `#2` tras RTF):** Todas las historias implementadas en `backend/` y `frontend/` y probadas.
   - [x] **0 historias en `Sin iniciar` / `Pendiente`:** Todo el catálogo actual de Historias de Usuario está completado y verificado frente al código fuente.
 - [x] **Documento PDF para RRTTFF:** Catálogo completo compilado en [`Historias_de_usuario/DOCUMENTO_HISTORIAS_DE_USUARIO.pdf`](https://raw.githubusercontent.com/Alvaro1331/Proyecto-IS1/main/Historias_de_usuario/DOCUMENTO_HISTORIAS_DE_USUARIO.pdf) y sincronizado con la página [Historias de Usuario](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Historias-de-Usuario) de la Wiki.
 

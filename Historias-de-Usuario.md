@@ -9,10 +9,10 @@ Esta es la página recopilatoria oficial con **todas las Historias de Usuario** 
 
 ## 1. Resumen del Tablero HISTORIAS DE USUARIO
 
-* **Total de Historias Ejecutables Activas:** **41 Historias de Usuario** (+ **2 Épicas divididas**: `#14` en `#29` y `#2`, y `#36` en `#68`, `#69`, `#70` y `#4`; más la antigua `#30`, **unificada dentro de `#2`** tras acuerdo de RTF).
-* **Estado actual verificado frente al código fuente:** **41 en `Done`** · **0 pendientes / `Sin iniciar`** *(las 2 Épicas `#14` y `#36` figuran como `Dividida en HUs` y no computan como `Done` para evitar doble conteo)*.
-* **Distribución por Prioridad (sobre las 41 HU ejecutables):** **13 Alta** · **23 Media** · **5 Baja**.
-* **Unidad de estimación y Distribución por Tamaño (`1 día = 1 tarde efectiva de trabajo ≈ 3–4 h`):** **4 Grande (4–5 tardes, 12–18 h máx.)** · **19 Media (2–3 tardes, 6–10 h)** · **18 Pequeño (~1 tarde, 3–4 h)**.
+* **Total de Historias Ejecutables Activas:** **46 Historias de Usuario** (+ **2 Épicas divididas**: `#14` en `#29` y `#2`, y `#36` en `#68`, `#69`, `#70` y `#4`; más la antigua `#30`, **unificada dentro de `#2`** tras acuerdo de RTF).
+* **Estado actual verificado frente al código fuente:** **46 en `Done`** · **0 pendientes / `Sin iniciar`** *(las 2 Épicas `#14` y `#36` figuran como `Dividida en HUs` y no computan como `Done` para evitar doble conteo)*.
+* **Distribución por Prioridad (sobre las 46 HU ejecutables):** **13 Alta** · **26 Media** · **7 Baja**.
+* **Unidad de estimación y Distribución por Tamaño (`1 día = 1 tarde efectiva de trabajo ≈ 3–4 h`):** **4 Grande (4–5 tardes, 12–18 h máx.)** · **20 Media (2–3 tardes, 6–10 h)** · **22 Pequeño (~1 tarde, 3–4 h)**.
 * **Diferencia entre la Épica `HU #36` y la Historia `HU #4` (aclaración RRTTFF):** `HU #36` (*Log-In*) es la épica paraguas que agrupó inicialmente el control de acceso de los cuatro perfiles y que se descompuso por *Splitting* en cuatro historias por rol (`#68` Admin, `#69` Recepción, `#70` Mecánico y `#4` Cliente). Por su parte, `HU #4` es específicamente la historia ejecutable del **portal privado de clientes**, que incorpora flujos exclusivos que no existen en el personal interno: autorregistro público desde la web, auto-vinculación automática de reparaciones previas por teléfono y recuperación de contraseña mediante código temporal de 6 dígitos por correo.
 ---
 
@@ -64,6 +64,11 @@ Esta es la página recopilatoria oficial con **todas las Historias de Usuario** 
 | **HU #65** | Autenticación y control de accesos en el servidor | Todos los Roles | **ALTA** | GRANDE | **Done** | [#65](https://github.com/Alvaro1331/Proyecto-IS1/issues/65) |
 | **HU #66** | Almacenamiento permanente de fotos de incidencias en despliegue | Mecánico / Recepción | **MEDIA** | MEDIA | **Done** | [#66](https://github.com/Alvaro1331/Proyecto-IS1/issues/66) |
 | **HU #67** | Edición del perfil personal, contraseña y datos fiscales desde el área de cliente | Cliente | **MEDIA** | PEQUEÑO | **Done** | [#67](https://github.com/Alvaro1331/Proyecto-IS1/issues/67) |
+| **HU #71** | Configuración de calendario de apertura, festivos y cierres del taller | Administrador | **MEDIA** | PEQUEÑO | **Done** | [#71](https://github.com/Alvaro1331/Proyecto-IS1/issues/71) |
+| **HU #72** | Selector de tema claro y oscuro en la interfaz web | Todos los Roles | **BAJA** | PEQUEÑO | **Done** | [#72](https://github.com/Alvaro1331/Proyecto-IS1/issues/72) |
+| **HU #73** | Configuración económica global del taller | Administrador | **MEDIA** | PEQUEÑO | **Done** | [#73](https://github.com/Alvaro1331/Proyecto-IS1/issues/73) |
+| **HU #74** | Control de tesorería, historial de movimientos y reversión de gastos | Administrador | **MEDIA** | MEDIA | **Done** | [#74](https://github.com/Alvaro1331/Proyecto-IS1/issues/74) |
+| **HU #75** | Buscador de historial de precios de reparaciones similares | Recepcionista / Admin | **BAJA** | PEQUEÑO | **Done** | [#75](https://github.com/Alvaro1331/Proyecto-IS1/issues/75) |
 
 ---
 
@@ -553,12 +558,12 @@ Esta historia cumple el criterio INVEST de forma clara y adaptada a nuestro proy
 - Valiosa (V): Aporta comodidad al cliente al permitirle pedir fecha desde su móvil a cualquier hora —incluso sin necesidad de registrarse previamente— sabiendo que recibirá aviso por correo si su cita es confirmada o rechazada, y ayuda al recepcionista a organizar el volumen diario de entradas del taller.
 - Estimable (E): Es medible y clara para el equipo: consiste en ofrecer el formulario de solicitud con calendario tanto en el panel del cliente como en una página pública enlazada desde la portada, validar los datos y el correo de contacto, y guardar la solicitud en estado "PENDIENTE" en el servidor.
 - Pequeña (S): Se mantiene en un tamaño viable para el sprint al evitar algoritmos complejos de reservas cruzadas al segundo, limitándose a comprobar que la fecha sea laborable, que exista aforo disponible y que el correo de contacto sea válido antes de registrar la solicitud como "PENDIENTE".
-- Testeable (T): Se comprueba con facilidad en las pruebas: solicitamos cita tanto con cuenta iniciada como desde la página pública sin sesión (indicando correo de contacto), verificamos que en ambos casos queda registrada en estado "PENDIENTE", y comprobamos que el sistema rechaza fechas pasadas, fines de semana o solicitudes sin correo electrónico válido.
+- Testeable (T): Se comprueba con facilidad en las pruebas: solicitamos cita tanto con cuenta iniciada como desde la página pública sin sesión (indicando correo de contacto), verificamos que en ambos casos queda registrada en estado "PENDIENTE", y comprobamos que el sistema rechaza fechas pasadas, días marcados como cerrados o no laborables según el calendario del taller, o solicitudes sin correo electrónico válido.
 #### Criterios de Aceptación
 1. Si accedo a solicitar cita desde mi panel privado de cliente, puedo seleccionar uno de mis vehículos guardados y el motivo de la visita; y si accedo sin iniciar sesión desde la página pública de cita previa enlazada en la portada, puedo introducir mis datos, los de mi vehículo, el motivo y un correo electrónico de contacto obligatorio.
-2. Si selecciono una fecha en el calendario y una franja horaria disponible en días laborables de lunes a viernes, entonces el sistema me permite avanzar hacia la confirmación.
+2. Si selecciono una fecha en el calendario y una franja horaria disponible en un día abierto y laborable según el calendario configurado del taller, entonces el sistema me permite avanzar hacia la confirmación.
 3. Si envío la solicitud de cita con todos los datos correctos, entonces el sistema registra la reserva siempre en estado "PENDIENTE" de revisión por parte de recepción, me muestra en pantalla el resumen de la solicitud enviada (dejándola visible en mi panel si tengo cuenta) y guarda mi correo para notificarme cuando el taller la confirme o la rechace.
-4. Si intento seleccionar una fecha pasada, un fin de semana, dejo campos obligatorios vacíos (como vehículo o motivo) o, al pedir cita sin cuenta, omito o escribo un correo electrónico con formato no válido, entonces la web me muestra un aviso de error claro indicando el problema y no permite guardar la solicitud.
+4. Si intento seleccionar una fecha pasada, un día cerrado según la configuración del taller (día semanal no laborable, festivo nacional si aplica o cierre puntual), dejo campos obligatorios vacíos (como vehículo o motivo) o, al pedir cita sin cuenta, omito o escribo un correo electrónico con formato no válido, entonces la web me muestra un aviso de error claro indicando el problema y no permite guardar la solicitud.
 5. Si una franja horaria ya ha alcanzado el límite máximo de coches admitidos para ese día, entonces la web me muestra ese horario como no disponible e impide seleccionarlo.
 6. Si solicito una cita sin iniciar sesión indicando un correo electrónico de contacto, entonces el sistema guarda ese correo exclusivamente para enviarme notificaciones sobre la cita, sin crear una cuenta automática ni impedir que pueda registrarme con ese mismo teléfono o correo más adelante.
 
@@ -1142,6 +1147,131 @@ Esta historia cumple íntegramente con el criterio INVEST:
 
 - **Prioridad (Media):** El cliente ya puede registrarse, iniciar sesión y recuperar su clave olvidada, pero gestionar por sí mismo su perfil y sus datos de facturación completa la experiencia del área privada y ahorra esperas en mostrador en el momento del cobro.
 - **Tamaño (Pequeño):** Alcance muy compacto (~1 día) centrado en ofrecer el formulario de edición de datos personales/fiscales y actualización segura de contraseña dentro del panel privado del cliente.
+---
+
+### HU #71 — Configuración de calendario de apertura, festivos y cierres del taller
+**Estado:** `Done` · **Prioridad:** `MEDIA` · **Tamaño:** `PEQUEÑO` · **Enlace:** [Issue #71](https://github.com/Alvaro1331/Proyecto-IS1/issues/71)
+
+> Como administrador del taller, quiero configurar los días de apertura semanal, activar o desactivar el cierre automático en festivos nacionales y añadir fechas de cierre puntual, para adaptar la disponibilidad de citas previas al calendario real del taller.
+
+#### Justificación como Historia de Usuario
+Esta historia cumple íntegramente con el criterio INVEST:
+
+- **Independiente (I):** Gestiona únicamente las reglas de apertura del calendario del taller, sin alterar las reparaciones en curso ni la facturación.
+- **Negociable (N):** Permite acordar con el equipo qué festivos se consideran por defecto y cómo se añaden o eliminan las fechas de cierre puntual.
+- **Valiosa (V):** Evita que los clientes soliciten citas en días en los que el taller permanece cerrado por puente, vacaciones o festivo, y permite habilitar nuevos días de atención como los sábados si el negocio lo requiere.
+- **Estimable (E):** Tiene un alcance claro y fácil de dimensionar: ofrecer los controles de configuración en el panel de administración y validar las citas frente a esas reglas.
+- **Pequeña (S):** Se puede completar en una sola iteración corta al centrarse únicamente en las reglas de días laborables y fechas no disponibles.
+- **Testeable (T):** Se verifica activando un sábado o añadiendo un cierre puntual desde administración y comprobando después que el calendario de citas permite o bloquea la reserva según corresponda.
+
+#### Criterios de Aceptación
+1. Si accedo a la configuración como administrador, puedo marcar qué días de la semana abre el taller, activar o desactivar el cierre en festivos nacionales y añadir o quitar fechas de cierre puntual.
+2. Si guardo una configuración válida, el sistema ordena los días y fechas sin duplicados y la aplica de inmediato.
+3. Si intento guardar sin ningún día de apertura seleccionado, con un día no válido o con una fecha incorrecta, el sistema rechaza el cambio y muestra un mensaje de error claro.
+4. Cuando un cliente consulta disponibilidad o solicita una cita previa, el sistema respeta automáticamente el calendario configurado.
+
+- **Prioridad (Media):** Es muy útil para evitar citas en días no laborables reales, aunque el taller puede operar provisionalmente con un horario estándar fijo.
+- **Tamaño (Pequeño):** Se limita a guardar una lista de días de apertura, un indicador de festivos y un conjunto de fechas bloqueadas dentro de la configuración general.
+---
+
+### HU #72 — Selector de tema claro y oscuro en la interfaz web
+**Estado:** `Done` · **Prioridad:** `BAJA` · **Tamaño:** `PEQUEÑO` · **Enlace:** [Issue #72](https://github.com/Alvaro1331/Proyecto-IS1/issues/72)
+
+> Como usuario de MotorFlow (cliente o empleado), quiero alternar entre modo claro y modo oscuro desde la barra de navegación, para adaptar la interfaz a mis preferencias visuales y condiciones de iluminación.
+
+#### Justificación como Historia de Usuario
+Esta historia cumple íntegramente con el criterio INVEST:
+
+- **Independiente (I):** Afecta únicamente a la apariencia visual de la aplicación y no depende de ninguna otra funcionalidad de negocio.
+- **Negociable (N):** Permite acordar la paleta de colores de ambos modos y la ubicación del botón de cambio en la barra superior.
+- **Valiosa (V):** Mejora la comodidad visual, reduce la fatiga ocular y facilita la lectura tanto en el entorno del taller como desde dispositivos personales.
+- **Estimable (E):** Su esfuerzo es fácil de medir: diseñar la variante clara y oscura de la interfaz, añadir el selector visible y recordar la elección del usuario.
+- **Pequeña (S):** Es una mejora acotada y rápida de implementar, sin impacto en los datos del negocio ni en los flujos de trabajo.
+- **Testeable (T):** Se comprueba pulsando el selector de tema, recargando o cambiando de pantalla y verificando que la apariencia elegida se mantiene correctamente.
+
+#### Criterios de Aceptación
+1. En todas las pantallas de la aplicación aparece un botón accesible en la barra de navegación superior para alternar entre modo claro y modo oscuro.
+2. Si es la primera visita del usuario sin una preferencia previa, la aplicación adopta automáticamente el modo configurado en su dispositivo o navegador.
+3. Al cambiar de tema, la preferencia queda guardada y se mantiene al navegar entre páginas o recargar la web, sin parpadeos visuales.
+
+- **Prioridad (Baja):** Es una mejora de confort visual y experiencia de uso que no bloquea ninguna operación principal del taller.
+- **Tamaño (Pequeño):** Se resuelve con un único selector compartido y dos juegos de colores definidos para toda la aplicación.
+---
+
+### HU #73 — Configuración económica global del taller
+**Estado:** `Done` · **Prioridad:** `MEDIA` · **Tamaño:** `PEQUEÑO` · **Enlace:** [Issue #73](https://github.com/Alvaro1331/Proyecto-IS1/issues/73)
+
+> Como administrador del taller, quiero configurar el margen de beneficio porcentual, el precio por hora de mano de obra y el fondo inicial de tesorería, para mantener actualizadas las tarifas del negocio sin alterar las facturas ya emitidas.
+
+#### Justificación como Historia de Usuario
+Esta historia cumple íntegramente con el criterio INVEST:
+
+- **Independiente (I):** Centraliza los parámetros económicos globales sin interferir en el registro diario de vehículos ni en el trabajo de los mecánicos.
+- **Negociable (N):** Permite pactar con el equipo los valores iniciales por defecto (15% de margen, 35 €/h de mano de obra y 2.000 € de fondo inicial) y qué perfiles pueden visualizarlos.
+- **Valiosa (V):** Evita depender de tarifas fijas invariables y protege la contabilidad histórica al no modificar importes de facturas ya cerradas cuando cambian los precios.
+- **Estimable (E):** Tiene un alcance muy claro: habilitar un formulario de edición de estos tres parámetros en el panel del administrador y aplicarlos en los cálculos futuros.
+- **Pequeña (S):** Solo gestiona tres valores numéricos con validaciones básicas de formato y rango.
+- **Testeable (T):** Se verifica actualizando las tarifas como administrador y comprobando que se aplican en nuevos presupuestos y reparaciones abiertas, mientras que las facturas ya emitidas permanecen intactas.
+
+#### Criterios de Aceptación
+1. Si inicio sesión como administrador, puedo consultar y editar el margen de beneficio porcentual, el precio por hora de mano de obra y el fondo inicial de tesorería.
+2. Si aún no se ha definido ninguna configuración previa, el sistema aplica automáticamente unos valores iniciales por defecto (15%, 35 €/h y 2.000 €).
+3. Si intento introducir valores negativos o no numéricos, el sistema bloquea la actualización y muestra un aviso de error.
+4. Al guardar nuevas tarifas, estas se aplican únicamente a reparaciones abiertas sin factura cerrada, nuevos presupuestos y futuras facturas, manteniendo inmutables las facturas ya emitidas.
+5. Ningún usuario sin permisos de administrador puede modificar estos parámetros económicos.
+
+- **Prioridad (Media):** El taller puede arrancar con las tarifas por defecto, pero en la operativa real el administrador necesita adaptar precios y márgenes cuando cambian los costes del negocio.
+- **Tamaño (Pequeño):** Abarca únicamente la consulta y actualización de tres parámetros numéricos globales.
+---
+
+### HU #74 — Control de tesorería, historial de movimientos y reversión de gastos
+**Estado:** `Done` · **Prioridad:** `MEDIA` · **Tamaño:** `MEDIA` · **Enlace:** [Issue #74](https://github.com/Alvaro1331/Proyecto-IS1/issues/74)
+
+> Como administrador del taller, quiero consultar el saldo de la cuenta del taller, revisar el historial detallado de gastos de inventario y eliminar gastos registrados por error, para llevar un control fiel de la caja y corregir fallos contables sin descuadrar el almacén.
+
+#### Justificación como Historia de Usuario
+Esta historia cumple íntegramente con el criterio INVEST:
+
+- **Independiente (I):** Se centra en la supervisión financiera y corrección de movimientos de caja, sin bloquear la recepción de coches ni la actividad del taller.
+- **Negociable (N):** Permite acordar con el equipo qué resumen de cifras se muestra (fondo inicial, ingresos, gastos y saldo neto) y cómo se presenta el detalle de movimientos.
+- **Valiosa (V):** Ofrece al responsable una visión real de la liquidez del negocio y evita que una compra de piezas anotada por error deje la caja y el inventario descuadrados.
+- **Estimable (E):** Consiste en calcular el balance de caja, listar los movimientos de gasto y permitir anular un movimiento devolviendo el dinero a caja y restando las unidades sumadas al almacén.
+- **Pequeña (S):** Se mantiene acotada al control interno de ingresos y gastos del taller, sin integraciones con bancos ni contabilidad fiscal externa.
+- **Testeable (T):** Se comprueba registrando una compra de repuestos, verificando que disminuye el saldo y aumenta el inventario, y eliminando ese gasto después para confirmar que el dinero vuelve a caja y el stock se revierte.
+
+#### Criterios de Aceptación
+1. Si accedo como administrador al apartado de tesorería, visualizo el fondo inicial, los ingresos acumulados, los gastos totales y el saldo actual del taller.
+2. Si consulto el historial de gastos, veo el listado detallado de las compras de reposición y consumos de materiales registrados.
+3. Si elimino un gasto de compra registrado por error, el sistema reembolsa automáticamente ese importe a la caja del taller y revierte las unidades correspondientes en el inventario.
+4. Solo el administrador tiene acceso para consultar la cuenta del taller, revisar los gastos o eliminarlos.
+
+- **Prioridad (Media):** La actividad mecánica puede funcionar sin este panel, pero resulta muy importante para el control económico del dueño y para subsanar errores humanos al reponer stock.
+- **Tamaño (Medio):** Requiere consolidar el cálculo del saldo global, mostrar el historial de movimientos y garantizar que al anular un gasto se ajusten de forma coherente tanto la caja como las existencias del almacén.
+---
+
+### HU #75 — Buscador de historial de precios de reparaciones similares
+**Estado:** `Done` · **Prioridad:** `BAJA` · **Tamaño:** `PEQUEÑO` · **Enlace:** [Issue #75](https://github.com/Alvaro1331/Proyecto-IS1/issues/75)
+
+> Como recepcionista (o administrador) del taller, quiero buscar reparaciones pasadas similares por modelo de vehículo o descripción de avería, para consultar qué piezas se emplearon y su coste real con el fin de orientar rápidamente al cliente en mostrador.
+
+#### Justificación como Historia de Usuario
+Esta historia cumple íntegramente con el criterio INVEST:
+
+- **Independiente (I):** Es una herramienta de consulta sobre trabajos anteriores que no modifica órdenes activas ni interfiere en el flujo de reparación.
+- **Negociable (N):** Permite pactar si la búsqueda se realiza por palabras clave libres y si los datos encontrados pueden copiarse directamente al formulario de entrada como referencia.
+- **Valiosa (V):** Agiliza la atención en recepción y ayuda a dar estimaciones orientativas coherentes basadas en casos reales previos del propio taller.
+- **Estimable (E):** Tiene un alcance muy definido: añadir un buscador de texto y mostrar la tabla de resultados con piezas y costes de reparaciones anteriores.
+- **Pequeña (S):** Aprovecha por completo los registros históricos de reparaciones y materiales ya existentes.
+- **Testeable (T):** Se verifica buscando un término como "freno" o un modelo concreto y comprobando que aparecen las reparaciones coincidentes con sus piezas y coste asociado.
+
+#### Criterios de Aceptación
+1. Desde el panel de recepción (o administración), puedo abrir el buscador de historial de precios e introducir palabras clave sobre la avería o el modelo del coche.
+2. Al realizar la búsqueda, el sistema muestra las reparaciones pasadas coincidentes indicando las piezas utilizadas y el coste de materiales de cada una.
+3. Si ningún trabajo anterior coincide con la búsqueda, la pantalla muestra un mensaje claro indicando que no hay referencias similares.
+4. Si selecciono una de las referencias mostradas, puedo aplicarla como orientación al registrar la nueva reparación.
+
+- **Prioridad (Baja):** Es una ayuda comercial práctica para el mostrador, pero el taller puede recibir vehículos y abrir órdenes con normalidad sin ella.
+- **Tamaño (Pequeño):** Se limita a una consulta filtrada sobre el histórico ya disponible y a un panel de apoyo visual en recepción.
 ---
 
 ## 4. Trazabilidad de Numeración, Tareas Internas e Historias Descartadas / Absorbidas

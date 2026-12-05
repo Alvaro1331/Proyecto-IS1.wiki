@@ -21,7 +21,7 @@ A lo largo de los cinco sprints de 2 semanas hemos ido documentando la planifica
 * **[Sprint 4](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Sprint-4)** — Notificaciones (`HU #3`), suite inicial TDD/RBAC, rediseño azul con modo claro/oscuro y despliegue en Microsoft Azure.
 * **[Sprint 5](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Sprint-5)** — Operativa avanzada, CRUDs, seguridad BCrypt/tokens (`HU #64, #65, #66`), 86 pruebas unitarias y cierre de las 4 RRTTFF (16 HU cerradas).
 
-## 2. Índice Rápido de Historias de Usuario (41 HU Ejecutables en `Done` + 2 Épicas Divididas)
+## 2. Índice Rápido de Historias de Usuario (46 HU Ejecutables en `Done` + 2 Épicas Divididas)
 
 | ID | Título | Rol Principal | Prioridad | Tamaño | Estado | Issue |
 | :---: | :--- | :--- | :---: | :---: | :---: | :---: |
@@ -69,6 +69,11 @@ A lo largo de los cinco sprints de 2 semanas hemos ido documentando la planifica
 | **HU #65** | Autenticación y control de accesos en el servidor | Todos los Roles | **ALTA** | GRANDE | **Done** | [#65](https://github.com/Alvaro1331/Proyecto-IS1/issues/65) |
 | **HU #66** | Almacenamiento permanente de fotos de incidencias en despliegue | Mecánico / Recepción / Cliente | **MEDIA** | MEDIA | **Done** | [#66](https://github.com/Alvaro1331/Proyecto-IS1/issues/66) |
 | **HU #67** | Edición del perfil personal, contraseña y datos fiscales desde el área de cliente | Cliente | **MEDIA** | PEQUEÑO | **Done** | [#67](https://github.com/Alvaro1331/Proyecto-IS1/issues/67) |
+| **HU #71** | Configuración de calendario de apertura, festivos y cierres del taller | Administrador | **MEDIA** | PEQUEÑO | **Done** | [#71](https://github.com/Alvaro1331/Proyecto-IS1/issues/71) |
+| **HU #72** | Selector de tema claro y oscuro en la interfaz web | Todos los Roles | **BAJA** | PEQUEÑO | **Done** | [#72](https://github.com/Alvaro1331/Proyecto-IS1/issues/72) |
+| **HU #73** | Configuración económica global del taller | Administrador | **MEDIA** | PEQUEÑO | **Done** | [#73](https://github.com/Alvaro1331/Proyecto-IS1/issues/73) |
+| **HU #74** | Control de tesorería, historial de movimientos y reversión de gastos | Administrador | **MEDIA** | MEDIA | **Done** | [#74](https://github.com/Alvaro1331/Proyecto-IS1/issues/74) |
+| **HU #75** | Buscador de historial de precios de reparaciones similares | Recepcionista / Admin | **BAJA** | PEQUEÑO | **Done** | [#75](https://github.com/Alvaro1331/Proyecto-IS1/issues/75) |
 ---
 ## 3. Funcionamiento del Software (MotorFlow)
 
@@ -83,7 +88,7 @@ A lo largo de los cinco sprints de 2 semanas hemos ido documentando la planifica
 
 **1. Vista como cliente (con o sin cuenta web):**
 * **Consulta rápida sin iniciar sesión (`consulta-estado.html`):** Cualquier cliente puede introducir el código localizador de 8 caracteres de su resguardo para consultar al instante el estado actual de su vehículo, el diagnóstico, los días estimados y las fotografías de incidencias sin necesidad de crear cuenta.
-* **Solicitud de cita previa (`cita-previa.html` y panel del cliente):** Permite reservar día y franja horaria en un calendario inteligente que controla el aforo real del taller (máximo 8 vehículos diarios y 2 por hora) y bloquea fines de semana y festivos nacionales, funcionando tanto para usuarios registrados como para clientes sin sesión (indicando un correo de contacto).
+* **Solicitud de cita previa (`cita-previa.html` y panel del cliente):** Permite reservar día y franja horaria en un calendario inteligente que controla el aforo real del taller (máximo 8 vehículos diarios y 2 por hora) y bloquea automáticamente los días cerrados según el calendario configurado del taller (días semanales no laborables, festivos nacionales si aplica o cierres puntuales), funcionando tanto para usuarios registrados como para clientes sin sesión (indicando un correo de contacto).
 * **Panel privado del cliente (`dashboard-cliente.html`):** Al registrarse o iniciar sesión (con auto-vinculación automática de las reparaciones asociadas a su teléfono y recuperación de contraseña mediante código de 6 dígitos), el cliente dispone de:
   * Seguimiento en tiempo real con línea temporal interactiva y galería de pruebas gráficas subidas por el mecánico.
   * Consulta del **presupuesto desglosado** (piezas y mano de obra) con opción de **aceptarlo o rechazarlo online** confirmando con su contraseña, o **cancelar la reparación** tras haber rechazado el presupuesto.
