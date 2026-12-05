@@ -19,7 +19,7 @@ A lo largo de los cinco sprints de 2 semanas hemos ido documentando la planifica
 * **[Sprint 2](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Sprint-2)** — Primer incremento funcional (14 HU cerradas: acceso por roles, ciclo de vehículos/reparaciones e inventario).
 * **[Sprint 3](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Sprint-3)** — Migración a MySQL, calendario de citas, presupuestos, facturas, tesorería e incidencias (10 HU cerradas).
 * **[Sprint 4](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Sprint-4)** — Notificaciones (`HU #3`), suite inicial TDD/RBAC, rediseño azul con modo claro/oscuro y despliegue en Microsoft Azure.
-* **[Sprint 5](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Sprint-5)** — Operativa avanzada, CRUDs, seguridad BCrypt/tokens (`HU #64, #65, #66`), 84 pruebas unitarias y cierre de las 4 RRTTFF (16 HU cerradas).
+* **[Sprint 5](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Sprint-5)** — Operativa avanzada, CRUDs, seguridad BCrypt/tokens (`HU #64, #65, #66`), 86 pruebas unitarias y cierre de las 4 RRTTFF (16 HU cerradas).
 
 ## 2. Índice Rápido de Historias de Usuario (41 HU Ejecutables en `Done` + 2 Épicas Divididas)
 
@@ -120,7 +120,7 @@ A lo largo de los cinco sprints de 2 semanas hemos ido documentando la planifica
 * **Backend:** Java 17 (LTS) con **Spring Boot 3** (Spring Web, Spring Data JPA, Jakarta Validation).
 * **Base de Datos:** **MySQL 8** (`tallerdb`) en producción/desarrollo local y **Azure Database for MySQL** en el entorno desplegado (con soporte H2 en memoria para pruebas rápidas).
 * **Frontend:** **HTML5, CSS3 y JavaScript nativo (Vanilla JS)** con color principal azul y soporte de tema claro y oscuro, servido estáticamente por Spring Boot e integrado mediante API REST JSON.
-* **Calidad y Pruebas:** **JUnit 5 + Mockito** (84 pruebas unitarias y de seguridad RBAC/BCrypt/tokens en total aislamiento).
+* **Calidad y Pruebas:** **JUnit 5 + Mockito** (86 pruebas unitarias y de seguridad RBAC/BCrypt/tokens en total aislamiento).
 * **Control de Versiones y Despliegue:** **Git + GitHub** y despliegue continuo (**CI/CD con GitHub Actions**) hacia **Microsoft Azure App Service**.
 
 ### Cuentas de Demostración para Pruebas

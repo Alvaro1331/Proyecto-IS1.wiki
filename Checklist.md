@@ -11,7 +11,7 @@ Su objetivo es servir tanto de **lista de comprobación interna del equipo** (*D
 | **1. Historias de Usuario (INVEST)** | **CUMPLE** | **41 HU ejecutables en `Done`** (0 pendientes) + **2 Épicas divididas (`#14`, `#36`)** y `#30` unificada en `#2` tras RTF | [Ver HU](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Historias-de-Usuario) · [Tablero](https://github.com/users/Alvaro1331/projects/2) |
 | **2. Arquitectura y Código (DoD)** | **CUMPLE** | Backend **Java 17 + Spring Boot 3**, BD **MySQL 8** y Frontend **HTML/CSS/JS** sincronizados | [Ver Repositorio](https://github.com/Alvaro1331/Proyecto-IS1) |
 | **3. Seguridad y Roles (RBAC / BCrypt)** | **CUMPLE** | RBAC, tokens de sesión (`HU #65`), localizador de 8 caracteres y cifrado BCrypt (`HU #64`) verificados | [Ver Pruebas](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Pruebas-Unitarias) |
-| **4. Pruebas Unitarias y TDD** | **CUMPLE** | **84/84 pruebas unitarias en verde** (0 fallos, 0 errores) con JUnit 5, Mockito y patrón AAA | [Ver Pruebas](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Pruebas-Unitarias) |
+| **4. Pruebas Unitarias y TDD** | **CUMPLE** | **86/86 pruebas unitarias en verde** (0 fallos, 0 errores) con JUnit 5, Mockito y patrón AAA | [Ver Pruebas](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Pruebas-Unitarias) |
 | **5. Plan de Gestión de Riesgos** | **CUMPLE** | **60 riesgos** identificados y **12 riesgos relevantes (20,0 % — Pareto 80/20, corte $\ge 12$)** con indicadores medibles | [Ver Riesgos](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Plan-de-Gestión-de-Riesgos) |
 | **6. Seguimiento Scrum y Despliegue** | **CUMPLE** | Actas y métricas de **Sprints 1–5** (cadencia de 2 semanas), 4 RRTTFF cerradas y CI/CD en **Microsoft Azure** | [Ver Home](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Home) · [App Azure](https://motorflow-app-haagege7guh4fva4.swedencentral-01.azurewebsites.net) |
 
@@ -113,13 +113,13 @@ Lista de control del aseguramiento de calidad automatizado del proyecto (documen
 - [x] **Aislamiento 100% en memoria con Mockito:** Los repositorios JPA (`ReparacionRepository`, `UsuarioRepository`, `ClienteRepository`, `MaterialRepository`, `VehiculoRepository`, `CitaPreviaRepository`, etc.) se simulan con `mock(...)` y `when(...).thenReturn(...)`, inyectándose con `ReflectionTestUtils` para que la suite se ejecute en ~1,8 segundos sin requerir conexión a MySQL.
 - [x] **Ejecución al 100% de éxito verificada con Maven:**
   - Comando: `.\backend\apache-maven-3.9.6\bin\mvn.cmd -f .\backend\pom.xml test -Dtest=PruebasUnitariasTest`
-  - Resultado verificado: **`Tests run: 84, Failures: 0, Errors: 0, Skipped: 0 — BUILD SUCCESS`**.
-- [x] **Cobertura completa del sistema (84 pruebas unitarias ordenadas por Historia de Usuario):**
+  - Resultado verificado: **`Tests run: 86, Failures: 0, Errors: 0, Skipped: 0 — BUILD SUCCESS`**.
+- [x] **Cobertura completa del sistema (86 pruebas unitarias ordenadas por Historia de Usuario):**
   - [x] Cálculos contables, presupuestos, vigencia, facturas, márgenes e IVA (`Pruebas 1–15` y ampliaciones por HU).
   - [x] Seguridad, cifrado BCrypt (`HU #64`), tokens de sesión e interceptor `@RequiereRol` (`HU #65`) y auditoría RBAC por rol.
   - [x] Notificaciones a clientes, URLs dinámicas de despliegue y configuración CORS/WebConfig.
   - [x] Validaciones de vehículos, calendario de citas, almacén de piezas, máquina de estados, temporizador de mecánicos (`HU #19`), supervisión (`HU #20`), historial técnico (`HU #21`), CRUDs (`HU #58–#63`, `#67`) y persistencia binaria de fotografías en nube (`HU #66` con TDD).
-- [x] **Documentación y respaldo sincronizados:** Archivos [`Pruebas_unitarias/DOCUMENTO_CAMBIOS_Y_PRUEBAS.pdf`](https://raw.githubusercontent.com/Alvaro1331/Proyecto-IS1/main/Pruebas_unitarias/DOCUMENTO_CAMBIOS_Y_PRUEBAS.pdf), `DOCUMENTO_CAMBIOS_Y_PRUEBAS.html`, `CODIGO_PRUEBAS_UNITARIAS.txt` y página de la Wiki actualizados con las **84 pruebas**.
+- [x] **Documentación y respaldo sincronizados:** Archivos [`Pruebas_unitarias/DOCUMENTO_CAMBIOS_Y_PRUEBAS.pdf`](https://raw.githubusercontent.com/Alvaro1331/Proyecto-IS1/main/Pruebas_unitarias/DOCUMENTO_CAMBIOS_Y_PRUEBAS.pdf), `DOCUMENTO_CAMBIOS_Y_PRUEBAS.html`, `CODIGO_PRUEBAS_UNITARIAS.txt` y página de la Wiki actualizados con las **86 pruebas**.
 
 ---
 
