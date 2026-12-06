@@ -20,6 +20,7 @@ A lo largo de los cinco sprints de 2 semanas hemos ido documentando la planifica
 * **[Sprint 3](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Sprint-3)** — Migración a MySQL, calendario de citas, presupuestos, facturas, tesorería e incidencias (10 HU cerradas).
 * **[Sprint 4](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Sprint-4)** — Notificaciones (`HU #3`), suite inicial TDD/RBAC, rediseño azul con modo claro/oscuro y despliegue en Microsoft Azure.
 * **[Sprint 5](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Sprint-5)** — Operativa avanzada, CRUDs, seguridad BCrypt/tokens (`HU #64, #65, #66`), 86 pruebas unitarias y cierre de las 4 RRTTFF (16 HU cerradas).
+* **[Sprint 6](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Sprint-6)** — Cierre del proyecto (limpieza del repositorio, seguridad del servidor, documentación, subsanar acuerdos RRTTFF) y entrega (Memoria Final y Release definitiva).
 
 ## 2. Índice Rápido de Historias de Usuario (46 HU Ejecutables en `Done` + 2 Épicas Divididas)
 
