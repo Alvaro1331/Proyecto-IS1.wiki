@@ -13,7 +13,8 @@
 - [Sprint 2](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Sprint-2) <br>
 - [Sprint 3](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Sprint-3) <br>
 - [Sprint 4](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Sprint-4) <br>
-- [Sprint 5](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Sprint-5)
+- [Sprint 5](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Sprint-5) <br>
+- [Sprint 6](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Sprint-6)
 </details>
 
 
