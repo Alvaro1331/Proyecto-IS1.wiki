@@ -2,7 +2,7 @@
 
 > **Seguimiento de estimación y velocidad (`1 tarde ≈ 3–4 h`):** Sprint de consolidación, calidad y cierre del proyecto. Además de completar todos los bloques técnicos y documentales previstos (limpieza del repositorio, activación de tests y JaCoCo en CI/CD, blindaje definitivo de seguridad `HU #65`, cierre de acuerdos de las RRTTFF, ajuste Pareto 80/20 de la Gestión de Riesgos y redacción de la Memoria Final), el equipo incorporó 5 Historias de Usuario de cierre (`HU #71`–`#75`, logrando **46/46 HU en `Done`**) y amplió la batería automatizada con pruebas de **Caja Negra** y **Caja Blanca** hasta alcanzar **142 pruebas en verde**.
 
-|| Métrica del Sprint 6 | Planificado inicial | Ampliación en Sprint | Coste Real Total | Velocidad Entregada |
+| Métrica del Sprint 6 | Planificado inicial | Ampliación en Sprint | Coste Real Total | Velocidad Entregada |
 | :--- | :---: | :---: | :---: | :---: |
 | **Bloques técnicos, documentales y HUs de cierre** | Limpieza repo, JaCoCo, seguridad `HU #65`, acuerdos RRTTFF, Riesgos, Memoria Final y Release | +5 HU (`#71`–`#75`) + 58 tests nuevos (`+2` unitarias, `32` caja negra, `24` caja blanca) | **100 % completado (46/46 HU `Done`)** | **5 HU + 142 tests + Memoria Final y Release** |
 | **Esfuerzo en tardes (~3–4 h/tarde)** | **26 tardes-persona** | **+10 tardes-persona** | **36 tardes-persona** | **36 tardes (~7,2 tardes/miembro en 2 semanas)** |
