@@ -13,7 +13,7 @@ Nos encontramos en un Sprint especial, pues es el último antes de la entrega fi
 
 Nuestros objetivos en este Sprint son: cumplir con el trabajo que nos comprometimos a realizar en la retrospectiva del Sprint anterior, añadiendo, tanto a nuestro repositorio en `Revisiones/Revisados/` como a la Wiki, las actas de las RRTTFF en las que fuimos revisados, así como realizando las mejoras o correcciones acordadas en las mismas (eliminar el Riesgo 32, reescribir las justificaciones INVEST de algunas HUs para no aludir a detalles internos de código, especificar las medidas de tiempo en los tamaños de las HUs,...); llevar a cabo la limpieza del repositorio (eliminando archivos residuales como `backend/.idea/`, `github/workflows/blanck.yml` y `Revisiones/Revisados/.gitkeep`, retirando `-DskipTest`del workflow de Azure para ejecutar todos los test automáticamente antes del despliegue y añadiendo JaCoCo para medir la cobertura por capas), así como el blindaje de seguridad en los endpoints del servidor (HU #65); completar la documentación (revisar la consideración y análisis de los posibles riesgos para ajustar el Pareto 80/20 y añadir un seguimiento histórico de la Gestión de Riesgos) y actualizarla, corrigiendo de esta manera las inconsistencias existentes; y, finalmente, realizar la entrega final, publicando la Release definitiva de GitHub tras previamente haber elaborado, redactado y adjuntado la Memoria Final en documento PDF.
 
-
+---
 
 ## Sprint:
 
