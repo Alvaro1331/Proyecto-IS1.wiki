@@ -23,9 +23,13 @@ En el plano técnico, realizamos la limpieza definitiva del repositorio eliminan
 Durante la segunda mitad del sprint volcamos el esfuerzo principal en la redacción colaborativa de la **Memoria Final** (`MemoriaFinal/IS1Memoria (1).docx` y `Resumen_Sprints_MotorFlow.docx`).
 Por último, en la recta final dimos un salto importante en aseguramiento de calidad ampliando la batería automatizada con dos nuevas suites: **32 pruebas funcionales de Caja Negra** (`PruebasCajaNegraTest.java`: Análisis de Valores Límite, Partición de Equivalencia, Tablas de Decisión HTTP/RBAC con `Spring MockMvc` y Transición de Estados) y **24 pruebas estructurales de Caja Blanca** (`PruebasCajaBlancaTest.java`: cobertura de sentencias/ramas, condiciones MC/DC, caminos independientes y bucles), alcanzando un total de **142 pruebas en verde**. Durante el diseño de las pruebas de caja negra detectamos y corregimos un fallo real en `ReparacionService.validarTransicionEstado()`, impidiendo saltos ilegales directos desde `PENDIENTE` a `FINALIZADA`, `CONFIRMADA` o `ENTREGADA`. Finalmente, renombramos `Pruebas_unitarias/` a `Pruebas/`, unificamos toda la documentación en `DOCUMENTO_CAMBIOS_Y_PRUEBAS.html/.pdf`, generamos los respaldos en texto plano (`CODIGO_PRUEBAS_CAJA_NEGRA.txt` y `CODIGO_PRUEBAS_CAJA_BLANCA.txt`) y sincronizamos `README.md`, Memoria Final, Gestión de Riesgos y Wiki para dejar el proyecto listo para la entrega y la Release definitiva.
 ---
+
 ## Sprint Review:
+
 En este sexto y último sprint hemos cumplido el 100 % de los objetivos de consolidación, calidad y cierre del proyecto, entregando un producto final coherente, seguro, probado y completamente documentado:
+
 - **Cierre de acuerdos de las RRTTFF y Product Backlog al 100 % (`46/46 HU en Done`):**
+
   - Incorporación definitiva de las actas recibidas en `Revisiones/Revisados/` y actualización del catálogo de Historias de Usuario (`DOCUMENTO_HISTORIAS_DE_USUARIO.html/.pdf` y Wiki) subsanando todas las observaciones de ambos grupos revisores.
   - Implementación de la configuración dinámica de días de apertura, festivos nacionales y cierres puntuales del taller (**HU #71**) y cierre formal de las historias de detalle (**HU #72**–**#75**).
 - **Limpieza del repositorio, CI/CD estricto con JaCoCo y blindaje de seguridad (`HU #65`):**
