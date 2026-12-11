@@ -1,16 +1,21 @@
-Esta es la página dedicada a la documentación, diseño, catálogo y ejecución de las **Pruebas Unitarias y de Seguridad** de nuestro proyecto **MotorFlow**.
+Esta es la página dedicada a la documentación, diseño, catálogo y ejecución de toda la **Suite de Pruebas Automatizadas (Unitarias, de Seguridad, Caja Negra y Caja Blanca)** de nuestro proyecto **MotorFlow**.
 <br>
 
 ## 1. Metodología y Arquitectura de Pruebas
 
-Para garantizar la fiabilidad de la lógica de negocio, los cálculos contables y la seguridad de los distintos roles del taller, hemos implementado una suite completa de **86 pruebas unitarias automatizadas** ubicadas en:
-* **Código ejecutable (Maven / JUnit 5):** `backend/src/test/java/com/taller/PruebasUnitariasTest.java`
-* **Documentación y código de respaldo en el repositorio:** Carpeta [`Pruebas_unitarias/`](https://github.com/Alvaro1331/Proyecto-IS1/tree/main/Pruebas_unitarias) (`DOCUMENTO_CAMBIOS_Y_PRUEBAS.pdf` y `CODIGO_PRUEBAS_UNITARIAS.txt`).
+Para garantizar la fiabilidad de la lógica de negocio, los cálculos contables, la seguridad de los distintos roles del taller y el cumplimiento de condiciones límite y estructurales, hemos implementado una suite completa de **142 pruebas automatizadas** (**86 unitarias**, **32 de caja negra** y **24 de caja blanca**) ubicadas en:
+* **Código ejecutable (Maven / JUnit 5):**
+  * `backend/src/test/java/com/taller/PruebasUnitariasTest.java` (**86 pruebas unitarias y de seguridad RBAC/BCrypt/tokens**)
+  * `backend/src/test/java/com/taller/PruebasCajaNegraTest.java` (**32 pruebas funcionales de caja negra**: `CN-01` a `CN-32`)
+  * `backend/src/test/java/com/taller/PruebasCajaBlancaTest.java` (**24 pruebas estructurales de caja blanca**: `CB-01` a `CB-24`)
+* **Documentación y código de respaldo en el repositorio:** Carpeta [`Pruebas/`](https://github.com/Alvaro1331/Proyecto-IS1/tree/main/Pruebas) (`DOCUMENTO_CAMBIOS_Y_PRUEBAS.pdf`, `DOCUMENTO_CAMBIOS_Y_PRUEBAS.html`, `CODIGO_PRUEBAS_UNITARIAS.txt`, `CODIGO_PRUEBAS_CAJA_NEGRA.txt` y `CODIGO_PRUEBAS_CAJA_BLANCA.txt`).
 
-### 1.1. Herramientas y Aislamiento (JUnit 5 + Mockito)
-* **JUnit 5 (Jupiter API):** Framework principal para la estructuración y ejecución de los casos de prueba (`@Test`, `@DisplayName`) y verificación de resultados mediante aserciones.
-* **Mockito (`mock`, `when`, `verify`):** Empleado para crear **dobles de prueba (Mocks)** de los repositorios JPA (`UsuarioRepository`, `ClienteRepository`, `ReparacionRepository`, `MaterialRepository`, `VehiculoRepository`, `NotificacionClienteRepository`) y componentes de configuración web (`CorsRegistry`, `ViewControllerRegistry`, `ResourceHandlerRegistry`). Esto permite evaluar cada servicio de forma **100% aislada en memoria RAM**, sin depender de que el servidor MySQL esté encendido ni alterar los datos reales del taller.
-* **`ReflectionTestUtils` (Spring Test):** Utilizado para inyectar limpiamente los repositorios simulados en los servicios durante la fase de preparación de cada test.
+### 1.1. Herramientas y Aislamiento (JUnit 5 + Mockito + Spring MockMvc + JaCoCo)
+* **JUnit 5 (Jupiter API):** Framework principal para la estructuración y ejecución de los casos de prueba (`@Test`, `@Nested`, `@DisplayName`) y verificación de resultados mediante aserciones.
+* **Mockito (`mock`, `when`, `verify`):** Empleado para crear **dobles de prueba (Mocks)** de los repositorios JPA (`UsuarioRepository`, `ClienteRepository`, `ReparacionRepository`, `MaterialRepository`, `VehiculoRepository`, `NotificacionClienteRepository`, etc.), envío de correo (`JavaMailSender`) y componentes de configuración web (`CorsRegistry`, `ViewControllerRegistry`, `ResourceHandlerRegistry`). Esto permite evaluar cada servicio de forma **100% aislada en memoria RAM**, sin depender de que el servidor MySQL esté encendido ni alterar los datos reales del taller.
+* **Spring `MockMvc` (`standaloneSetup`):** Utilizado en las pruebas de caja negra HTTP/RBAC (`CN-23` a `CN-28`) para validar el comportamiento extremo a extremo del controlador `ConfiguracionTallerController` junto con el interceptor `AuthSecurityInterceptor` (respuestas `401 Unauthorized`, `403 Forbidden`, `400 Bad Request` y `200 OK`) sin levantar Tomcat ni MySQL.
+* **`ReflectionTestUtils` (Spring Test):** Utilizado para inyectar limpiamente los repositorios y dependencias simuladas en los servicios durante la fase de preparación de cada test.
+* **JaCoCo (`jacoco-maven-plugin:0.8.14`):** Utilizado para medir de forma objetiva la cobertura estructural real de instrucciones, ramas y líneas de las 55 clases del backend durante la ejecución de la suite completa de 142 pruebas.
 
 ### 1.2. El Patrón AAA (*Arrange - Act - Assert*)
 Todas las pruebas del proyecto siguen de forma estricta el patrón estándar **AAA**:
@@ -131,35 +136,176 @@ Actualmente la suite cuenta con **86 pruebas unitarias implementadas** (ordenada
 | **85** | `ConfiguracionTallerService``actualizarConfiguracionCompleta()` | **(HU #71) CALENDARIO CONFIGURABLE DE APERTURA Y CIERRES DEL TALLER:** Verifica que `ConfiguracionTallerService` normaliza y ordena los días de apertura semanal (ej. incluir sábados), elimina duplicados y ordena cronológicamente las fechas de cierre puntual (`diasCerradosEspeciales`), actualiza `cerrarFestivosNacionales`, y rechaza listas vacías, nombres de día inválidos o fechas con formato incorrecto. | `assertEquals("LUNES,MIERCOLES,SABADO", ...)``assertEquals("2027-08-15,2027-08-20", ...)``assertThrows(IllegalArgumentException.class, ...)` |
 | **86** | `CitaPreviaService``esDiaLaborable()``obtenerDisponibilidadDia()` | **(HU #71) INTEGRACIÓN DE CITAS PREVIAS CON DÍAS DE APERTURA Y CIERRES PUNTUALES:** Comprueba que `CitaPreviaService` respeta la configuración dinámica del taller: permite agendar en sábado si se habilita en `diasApertura`, bloquea un día entre semana desactivado (miércoles), bloquea fechas en `diasCerradosEspeciales` marcando `esCerradoEspecial=true` y permite abrir en festivos nacionales cuando `cerrarFestivosNacionales=false`. | `assertTrue(esDiaLaborable(sabado))``assertFalse(esDiaLaborable(miercoles))``assertFalse(esDiaLaborable(cierrePuntual))``assertEquals(true, dispCierre.get("esCerradoEspecial"))` |
 
+<br>
+
 ---
 
-## 3. Cómo Ejecutar las Pruebas Unitarias
+## 2B. Catálogo Completo de las 32 Pruebas de Caja Negra (`PruebasCajaNegraTest.java` — `CN-01` a `CN-32`)
+
+Las pruebas funcionales de **Caja Negra** verifican los contratos de entrada-salida, las validaciones de fronteras, los códigos HTTP con seguridad RBAC real (`MockMvc` + `AuthSecurityInterceptor`) y la máquina de estados de las reparaciones sin depender de detalles internos de implementación:
+
+* **Análisis de Valores Límite (AVL):** `CN-01` a `CN-16`
+* **Partición de Equivalencia (PE):** `CN-17` a `CN-22`
+* **Tabla de Decisión RBAC HTTP (`MockMvc` sobre `/api/configuracion`):** `CN-23` a `CN-28`
+* **Transición de Estados de Reparación:** `CN-29` a `CN-31`
+* **Verificación Funcional Entrada-Salida (`Factura`):** `CN-32`
+
+| ID | Clase / Endpoint | Entradas y Condición de Caja Negra | Salida Esperada y Verificación |
+| :---: | :--- | :--- | :--- |
+| **CN-01** | `PasswordSecurityService`<br>`validarFortaleza()` | **[AVL]** Contraseña de 7 caracteres alfanuméricos (`"Abc1234"`, límite inferior - 1). | `assertThrows(IllegalArgumentException.class)` |
+| **CN-02** | `PasswordSecurityService`<br>`validarFortaleza()` | **[AVL]** Contraseña de exactamente 8 caracteres con letra y dígito (`"Abc12345"`). | `assertDoesNotThrow(...)` |
+| **CN-03** | `PasswordSecurityService`<br>`validarFortaleza()` | **[AVL]** Contraseña de 9 caracteres (`"Abc123456"`, límite inferior + 1). | `assertDoesNotThrow(...)` |
+| **CN-04** | `CitaPreviaService`<br>`crearCita()` | **[AVL]** 1ª cita (0 previas) y 2ª cita (1 previa) en la franja `"09:00"` de un lunes laborable. | `assertEquals("09:00", franja)`<br>`assertNotNull(codigoCita)` |
+| **CN-05** | `CitaPreviaService`<br>`crearCita()` | **[AVL]** 3ª cita en la franja `"09:00"` existiendo ya 2 citas activas (límite por franja + 1). | `assertThrows(IllegalStateException.class)` |
+| **CN-06** | `CitaPreviaService`<br>`crearCita()` | **[AVL]** 8ª cita del día (7 previas repartidas en otras franjas, nueva en `"13:00"`). | `assertEquals("13:00", franja)`<br>`assertNotNull(codigoCita)` |
+| **CN-07** | `CitaPreviaService`<br>`crearCita()` | **[AVL]** 9ª cita del día con 8 citas activas previas (límite diario + 1). | `assertThrows(IllegalStateException.class)` |
+| **CN-08** | `MaterialService`<br>`actualizarStock()` | **[AVL]** Actualizar stock disponible a `-1` (límite inferior - 1). | `assertThrows(IllegalArgumentException.class)` |
+| **CN-09** | `MaterialService`<br>`actualizarStock()` | **[AVL]** Actualizar stock disponible a `0` (límite inferior válido). | `assertEquals(0, resp.getStockDisponible())` |
+| **CN-10** | `MaterialService`<br>`usarMaterialEnReparacion()` | **[AVL]** Consumir exactamente 5 unidades cuando el stock disponible es 5 y el presupuesto está aceptado. | `assertEquals(0, resp.getStockDisponible())` |
+| **CN-11** | `MaterialService`<br>`usarMaterialEnReparacion()` | **[AVL]** Solicitar 6 unidades (`stock + 1`) con 5 unidades disponibles. | `assertThrows(IllegalArgumentException.class)` |
+| **CN-12** | `MaterialService`<br>`actualizarMaterial()` | **[AVL]** Precio unitario `0.00 €` (inválido) frente a `0.01 €` (mínimo válido). | `assertThrows(IllegalArgumentException.class)`<br>`assertEquals(0.01, precioUnitario)` |
+| **CN-13** | `ConfiguracionTallerService`<br>`actualizarConfiguracion()` | **[AVL]** Margen comercial fuera del intervalo permitido: `-0.01%` y `500.01%`. | `assertThrows(IllegalArgumentException.class)` |
+| **CN-14** | `ConfiguracionTallerService`<br>`actualizarConfiguracion()` | **[AVL]** Margen comercial en ambos límites exactos: `0.0%` y `500.0%`. | `assertEquals(0.0, margen)`<br>`assertEquals(500.0, margen)` |
+| **CN-15** | `ConfiguracionTallerService`<br>`actualizarConfiguracion()` | **[AVL]** Tarifa mano de obra (`0.00` vs `0.01 €/h`) y fondo inicial (`-0.01` vs `0.00 €`). | Rechaza `0.00 €/h` y `-0.01 €`; acepta `0.01 €/h` y `0.00 €` |
+| **CN-16** | `VehiculoService`<br>`actualizarVehiculo()` | **[AVL]** Año de fabricación: `1899` y `añoActual + 1` frente a `1900` y `añoActual`. | Rechaza `1899` y `añoActual+1`; acepta `1900` y `añoActual` |
+| **CN-17** | `PasswordSecurityService`<br>`validarFortaleza()` | **[PE]** Clases inválidas de contraseña: `null`, espacios en blanco `"   "`, solo letras (`"abcdefgh"`) y solo dígitos (`"12345678"`). | `assertThrows(IllegalArgumentException.class)` |
+| **CN-18** | `CitaPreviaService`<br>`crearCita()` | **[PE]** Franjas horarias fuera de catálogo: `"08:00"`, `"14:00"` y `null`. | `assertThrows(IllegalArgumentException.class)` |
+| **CN-19** | `CitaPreviaService`<br>`crearCita()` | **[PE]** Particiones de fecha no laborable: fecha pasada (`ayer`) y festivo nacional en día laborable (25 de diciembre futuro). | `assertThrows(IllegalArgumentException.class)` |
+| **CN-20** | `CitaPreviaService`<br>`crearCita()` (pública) | **[PE]** Emails inválidos (`"sin-arroba"`, `"a@b"`, `"a b@c.com"`) frente a `"cliente@motorflow.es"` solicitando estado `CONFIRMADA`. | Inválidos lanzan excepción; válido fuerza estado `PENDIENTE` |
+| **CN-21** | `ReparacionService`<br>`registrarIncidencia()` | **[PE]** Adjuntos con tipo MIME no gráfico (`application/pdf`, `text/plain`) frente a imagen válida `image/png`. | PDF/TXT rechazados; PNG devuelve `rutaFoto` REST |
+| **CN-22** | `ConfiguracionTallerService`<br>`actualizarConfiguracionCompleta()` | **[PE]** Día inválido (`"FUNDINGO"`), lista vacía y fecha `"15/08/2026"` frente a días con tildes `["MIÉRCOLES","SÁBADO"]` y fecha ISO `"2026-08-15"`. | Normaliza a `"MIERCOLES,SABADO"` y `"2026-08-15"` |
+| **CN-23** | `PUT /api/configuracion`<br>(`MockMvc`) | **[RBAC]** Petición HTTP con cuerpo JSON válido pero sin cabecera `Authorization`. | `status().isUnauthorized()` (HTTP `401`) |
+| **CN-24** | `PUT /api/configuracion`<br>(`MockMvc`) | **[RBAC]** Petición HTTP con cabecera `Authorization: Bearer token-invalido`. | `status().isUnauthorized()` (HTTP `401`) |
+| **CN-25** | `PUT /api/configuracion`<br>(`MockMvc`) | **[RBAC]** Petición HTTP autenticada con tokens válidos de roles `CLIENTE`, `MECANICO` y `RECEPCIONISTA`. | `status().isForbidden()` (HTTP `403`) en los tres |
+| **CN-26** | `PUT /api/configuracion`<br>(`MockMvc`) | **[RBAC]** Token `ADMIN` con JSON válido (`margenBeneficioPorcentaje: 18.0`, `precioHoraManoObra: 40.0`). | `status().isOk()` (HTTP `200`) y JSON con valores |
+| **CN-27** | `PUT /api/configuracion`<br>(`MockMvc`) | **[RBAC]** Token `ADMIN` con cuerpo JSON con valor no numérico (`"no-es-numero"`). | `status().isBadRequest()` (HTTP `400`) con campo `error` |
+| **CN-28** | `GET /api/configuracion`<br>(`MockMvc`) | **[RBAC]** Consulta HTTP con tokens válidos de `ADMIN`, `RECEPCIONISTA`, `MECANICO` y `CLIENTE`. | HTTP `200` para los 3 empleados; HTTP `403` para `CLIENTE` |
+| **CN-29** | `ReparacionService`<br>`actualizarEstado()` | **[Estados]** Secuencia completa válida `PENDIENTE → EN_PROCESO → FINALIZADA → CONFIRMADA → ENTREGADA` y camino alternativo `PENDIENTE → CANCELADA`. | Actualización correcta en cada paso del ciclo de vida |
+| **CN-30** | `ReparacionService`<br>`actualizarEstado()` | **[Estados]** Saltos ilegales (`PENDIENTE → FINALIZADA/CONFIRMADA/ENTREGADA`, `EN_PROCESO → CONFIRMADA/ENTREGADA`, `FINALIZADA → ENTREGADA/CANCELADA`) y retrocesos (`FINALIZADA → EN_PROCESO`, `ENTREGADA → PENDIENTE`, `CANCELADA → EN_PROCESO`). | `assertThrows(IllegalArgumentException.class)` en todos los casos |
+| **CN-31** | `ReparacionService`<br>`actualizarEstado()` | **[Estados]** Transición hacia un nombre de estado inexistente (`"DESCONOCIDO"`). | `assertThrows(IllegalArgumentException.class)` |
+| **CN-32** | `Factura`<br>`recalcularImportes()` | **[Funcional]** Cálculo entrada-salida en límite cero `(0, 0, 35, 15, 21)` y caso estándar `(100 € piezas, 2 h × 35 €/h, 15%, 21%)`. | Cero da `0.00 €`; estándar da base `195.50 €`, IVA `41.06 €`, total `236.56 €` |
+
+### 2B.1. Tabla de Decisión HTTP sobre `/api/configuracion` (`CN-23` a `CN-28`)
+
+| Condición / Rol de Sesión | `GET /api/configuracion` | `PUT /api/configuracion` (JSON válido) | `PUT /api/configuracion` (no numérico) | Casos |
+| :--- | :---: | :---: | :---: | :---: |
+| **Sin cabecera `Authorization`** | `401 Unauthorized` | `401 Unauthorized` | `401 Unauthorized` | CN-23 |
+| **Token Bearer inválido / expirado** | `401 Unauthorized` | `401 Unauthorized` | `401 Unauthorized` | CN-24 |
+| **Rol `CLIENTE`** | `403 Forbidden` | `403 Forbidden` | `403 Forbidden` | CN-25, CN-28 |
+| **Rol `MECANICO`** | `200 OK` | `403 Forbidden` | `403 Forbidden` | CN-25, CN-28 |
+| **Rol `RECEPCIONISTA`** | `200 OK` | `403 Forbidden` | `403 Forbidden` | CN-25, CN-28 |
+| **Rol `ADMIN`** | `200 OK` | `200 OK` | `400 Bad Request` | CN-26, CN-27, CN-28 |
+
+<br>
+
+---
+
+## 2C. Catálogo Completo de las 24 Pruebas de Caja Blanca (`PruebasCajaBlancaTest.java` — `CB-01` a `CB-24`) y Cobertura JaCoCo
+
+Las pruebas estructurales de **Caja Blanca** ejercitan explícitamente ramas `if/else` y `switch`, combinaciones booleanas **MC/DC**, caminos independientes y bucles iterativos del código fuente del backend:
+
+* **Cobertura de Sentencias y Ramas:** `CB-01` a `CB-08`
+* **Cobertura de Condiciones y MC/DC:** `CB-09` a `CB-14`
+* **Cobertura de Caminos Independientes:** `CB-15` a `CB-20`
+* **Cobertura de Bucles (0, 1 y N iteraciones):** `CB-21` a `CB-24`
+
+| ID | Clase y Método Auditado | Caminos, Ramas o Condiciones Cubiertas | Aserciones y Cobertura Verificada |
+| :---: | :--- | :--- | :--- |
+| **CB-01** | `PasswordSecurityService`<br>`hashear()` / `coincide()` | **[Ramas]** `null`, cadena vacía, texto plano vs ya hasheada (evita doble BCrypt), hash BCrypt y texto plano heredado. | `assertEquals(hash, hashear(hash))`<br>`assertTrue(coincide(...))` (100% ramas) |
+| **CB-02** | `TokenSessionService`<br>`crear/obtener/cerrar()` | **[Ramas]** Rol `null`, token nulo/blanco/inexistente, sesión expirada (limpieza del mapa) y `cerrarSesion(null)`. | `assertNull(obtenerSesion(caducado))`<br>`assertFalse(sesiones.containsKey(...))` |
+| **CB-03** | `AuthSecurityInterceptor`<br>`preHandle()` | **[Ramas]** Handler no-`HandlerMethod`, `@RequiereRol` a nivel de clase, cabecera `Basic` (sin Bearer), rol `403` y `ADMIN` válido. | `assertEquals(401, ...)` / `403`<br>`assertTrue(preHandle(...))` |
+| **CB-04** | `ConfiguracionTallerService`<br>`obtenerConfiguracion()` | **[Ramas]** Creación inicial cuando `findAll()` está vacío, fallback L-V ante días inválidos, cadena vacía e ignorado de fecha corrupta. | `verify(repo).save(...)`<br>`assertEquals(Set.of(2026-08-15), ...)` |
+| **CB-05** | `Factura`<br>`recalcularImportes()` | **[Ramas]** Invocación con los 5 parámetros a `null` para recorrer todas las ramas ternarias por defecto (`0 / 35 / 15 / 21`). | `assertEquals(35.0, precioHora)`<br>`assertEquals(0.0, totalFactura)` |
+| **CB-06** | `NotificacionService`<br>`crearYProcesarNotificacion()` | **[Ramas]** Guarda `cliente == null` (retorna `null`), cliente sin email (solo SMS) y cliente con email completo. | `verifyNoInteractions(repo)`<br>`verify(repo, times(2)).save(...)` |
+| **CB-07** | `NotificacionService`<br>`notificarCambioEstadoCita()` | **[Ramas]** Guardas `cita == null`, estado igual al previo, rama `default` (`PENDIENTE`) y 3 casos del `switch` (`CONFIRMADA`, `RECEPCIONADA`, `CANCELADA` con/sin motivo). | `verify(repo, times(4)).save(...)` |
+| **CB-08** | `ReparacionService`<br>`actualizarEstado()` | **[Ramas]** Rama de parada automática del temporizador cuando pasa a `FINALIZADA` con estado `EN_MARCHA`. | `assertEquals("DETENIDO", ...)`<br>`assertTrue(horasTrabajo >= 0.5)` |
+| **CB-09** | `PresupuestoReparacion`<br>`estaCaducado()` | **[MC/DC]** Evaluación independiente de `fechaValidez != null`, `isAfter(fechaValidez)` y estado `PENDIENTE_ACEPTACION`. | 3 casos falsos + 1 verdadero (`assertTrue` / `assertFalse`) |
+| **CB-10** | `CitaPreviaService`<br>`esDiaLaborable()` | **[MC/DC]** Las 4 combinaciones de `esDiaSemanaAbierto && !esFestivoAplicable && !esDiaCerradoEspecial`. | 1 día válido (`true`) y 3 bloqueos individuales (`false`) |
+| **CB-11** | `CitaPreviaService`<br>`esFestivoAplicable()` | **[MC/DC]** `configuracionTallerService == null`, flag `cerrarFestivosNacionales = false` y flag `true` en festivo/laborable. | `assertTrue` / `assertFalse` en las 4 ramas |
+| **CB-12** | `CitaPreviaService`<br>`calcularNivelColor()` | **[MC/DC]** Tres niveles internos de ocupación: `4/8` (50% → `VERDE`), `5/8` (62.5% → `AMARILLO`) y `8/8` (100% → `ROJO`). | `assertEquals("VERDE" / "AMARILLO" / "ROJO", ...)` |
+| **CB-13** | `RecuperacionPasswordService`<br>`solicitarCodigo()` (SMTP) | **[MC/DC]** Modo consola local, SMTP con `mailUsername`, SMTP sin remitente y excepción SMTP controlada. | `verify(mailSender, times(2)).send(...)`<br>`assertThrows(IllegalStateException.class)` |
+| **CB-14** | `ReparacionService`<br>`actualizarEstado()` | **[MC/DC]** Guardas previas antes de pasar a `EN_PROCESO`: sin mecánico, sin presupuesto en BD y presupuesto pendiente de aceptación. | `assertThrows(IllegalArgumentException.class)` |
+| **CB-15** | `RecuperacionPasswordService`<br>`solicitarCodigo()` | **[Caminos]** Email nulo/blanco, email inexistente, cliente presencial sin cuenta (`!tieneCuenta()`) y solicitud normalizada válida. | 3 caminos de error + 1 camino válido |
+| **CB-16** | `RecuperacionPasswordService`<br>`verificar/restablecer()` | **[Caminos]** Vacíos, sin solicitud, código erróneo, código expirado (borrado automático del mapa), confirmación distinta y cambio BCrypt exitoso. | `assertFalse(mapa.containsKey(...))`<br>`assertTrue(estaHasheada(...))` |
+| **CB-17** | `CitaPreviaService`<br>`obtenerDisponibilidadDia()` | **[Caminos]** Los 6 caminos de `motivoBloqueo`: fecha pasada, cierre especial, día cerrado, festivo, día lleno (excluyendo `CANCELADA`) y libre. | Verifica `habilitado`, `ocupadasDia` y `motivoBloqueo` |
+| **CB-18** | `CitaPreviaService`<br>`cambiarEstadoCita()` | **[Caminos]** ID inexistente, estado vacío/inválido, reactivación desde `CANCELADA` con día lleno vs libre y notificación de confirmación. | `assertThrows(IllegalStateException.class)`<br>`verify(notifService).notificarCambioEstadoCita(...)` |
+| **CB-19** | `CitaPreviaService`<br>`crearCita()` | **[Caminos]** `vehiculoId` inexistente, sin matrícula ni ID, alta nueva sin cliente, alta automática de cliente/vehículo y cita duplicada en franja. | `verify(clienteRepo).save(...)`<br>`verify(vehiculoRepo).save(...)` |
+| **CB-20** | `ReparacionService`<br>`validarTransicionEstado()` | **[Caminos]** Todos los caminos de decisión: desde `ENTREGADA/CANCELADA`, hacia `CANCELADA`, retroceso, saltos desde `PENDIENTE/EN_PROCESO/FINALIZADA` y paso válido. | `assertThrows(IllegalArgumentException.class)` y `assertEquals("EN_PROCESO", ...)` |
+| **CB-21** | `PresupuestoReparacion`<br>`recalcularTotales()` | **[Bucles]** Iteración sobre `lineas` con `0` elementos (0.00 €), `1` línea `PIEZA` y `3` líneas mixtas (`PIEZA` + `MANO_OBRA`). | `assertEquals(69.58, ...)`<br>`assertEquals(236.56, ...)` |
+| **CB-22** | `CitaPreviaService`<br>`obtenerCalendarioTaller()` | **[Bucles]** Bucle `while (!cursor.isAfter(fin))` con `1` día exacto, `3` días filtrando `CONFIRMADA` y mes completo por defecto (`null`). | `assertEquals(1 / 3 / diasMes, resumen.size())` |
+| **CB-23** | `ConfiguracionTallerService`<br>`actualizarConfiguracionCompleta()` | **[Bucles]** Bucles sobre listas con `0` cierres, `1` día de apertura y `N` valores con blancos, duplicados y orden invertido. | `assertEquals("LUNES,MARTES,VIERNES", ...)`<br>`assertEquals("2026-08-01,2026-12-31", ...)` |
+| **CB-24** | `PasswordSecurityService`<br>`validarFortaleza()` | **[Bucles]** Recorrido carácter a carácter con letra+dígito al inicio, al final, combinados con símbolos y solo símbolos (`0` coincidencias). | `assertDoesNotThrow` en válidos y `assertThrows` en solo símbolos |
+
+### 2C.1. Cobertura Estructural Medida con JaCoCo (Suite Completa de 142 Pruebas)
+
+Resultados reales de `jacoco-maven-plugin:0.8.14` al ejecutar conjuntamente las **86 pruebas unitarias**, las **32 de caja negra** y las **24 de caja blanca** (**55 clases analizadas**):
+
+| Clase Auditada | Instrucciones Cubiertas | Ramas Cubiertas | Líneas Cubiertas |
+| :--- | :---: | :---: | :---: |
+| `PasswordSecurityService` | `128 / 128` (**100,0%**) | `34 / 34` (**100,0%**) | `31 / 31` (**100,0%**) |
+| `TokenSessionService` | `84 / 84` (**100,0%**) | `12 / 12` (**100,0%**) | `22 / 22` (**100,0%**) |
+| `AuthSecurityInterceptor` | `116 / 116` (**100,0%**) | `19 / 20` (**95,0%**) | `29 / 29` (**100,0%**) |
+| `RecuperacionPasswordService` | `258 / 263` (**98,1%**) | `27 / 32` (**84,4%**) | `57 / 57` (**100,0%**) |
+| `CitaPreviaService` | `1789 / 2002` (**89,4%**) | `242 / 344` (**70,3%**) | `318 / 344` (**92,4%**) |
+| `PresupuestoReparacion` | `370 / 431` (**85,8%**) | `17 / 24` (**70,8%**) | `79 / 92` (**85,9%**) |
+| `ConfiguracionTallerService` | `393 / 461` (**85,2%**) | `51 / 66` (**77,3%**) | `83 / 92` (**90,2%**) |
+| `Factura` | `302 / 358` (**84,4%**) | `10 / 10` (**100,0%**) | `62 / 76` (**81,6%**) |
+| `NotificacionService` | `510 / 706` (**72,2%**) | `76 / 138` (**55,1%**) | `110 / 146` (**75,3%**) |
+| `ReparacionService` | `4670 / 8041` (**58,1%**) | `428 / 1021` (**41,9%**) | `883 / 1390` (**63,5%**) |
+
+---
+
+## 3. Cómo Ejecutar las Pruebas (Suite Completa de 142 Pruebas)
 
 ### Opción A: Desde IntelliJ IDEA
 1. En el árbol lateral del proyecto, desplegar la ruta: `backend > src > test > java > com.taller`.
-2. Hacer clic derecho sobre el archivo **`PruebasUnitariasTest.java`**.
-3. Seleccionar **Run 'PruebasUnitariasTest'** (o pulsar `Mayús + F10`).
-4. En el panel inferior aparecerán las **86 pruebas en verde** (100% pasadas).
+2. Hacer clic derecho sobre **`PruebasUnitariasTest.java`** (86), **`PruebasCajaNegraTest.java`** (32), **`PruebasCajaBlancaTest.java`** (24) o sobre todo el paquete **`com.taller`** para ejecutar la suite completa.
+3. Seleccionar **Run** (o pulsar `Mayús + F10`).
+4. En el panel inferior aparecerán las **142 pruebas en verde** (100% pasadas).
 
 ### Opción B: Por consola con Maven
-Situándose en la carpeta `backend/`, ejecutar el siguiente comando en PowerShell:
+Situándose en la carpeta `backend/` (o desde la raíz añadiendo `-f backend\pom.xml`), ejecutar en PowerShell:
 
 ```powershell
-.\apache-maven-3.9.6\bin\mvn.cmd test -Dtest=PruebasUnitariasTest
+.\apache-maven-3.9.6\bin\mvn.cmd test
+# O ejecutar una suite concreta:
+# .\apache-maven-3.9.6\bin\mvn.cmd test -Dtest=PruebasUnitariasTest
+# .\apache-maven-3.9.6\bin\mvn.cmd test -Dtest=PruebasCajaNegraTest
+# .\apache-maven-3.9.6\bin\mvn.cmd test -Dtest=PruebasCajaBlancaTest
 ```
 
-Resultado esperado de la ejecución:
+Resultado real verificado de la ejecución (142 pruebas + informe JaCoCo):
 ```text
 [INFO] -------------------------------------------------------
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
+[INFO] Running com.taller.PruebasCajaBlancaTest$CoberturaBucles
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0 -- Time elapsed: 2.441 s
+[INFO] Running com.taller.PruebasCajaBlancaTest$CoberturaCaminosIndependientes
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0 -- Time elapsed: 1.274 s
+[INFO] Running com.taller.PruebasCajaBlancaTest$CoberturaCondicionesMCDC
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0 -- Time elapsed: 0.138 s
+[INFO] Running com.taller.PruebasCajaBlancaTest$CoberturaSentenciasYRamas
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0 -- Time elapsed: 0.748 s
+[INFO] Running com.taller.PruebasCajaNegraTest$VerificacionFuncionalFacturacion
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0 -- Time elapsed: 0.003 s
+[INFO] Running com.taller.PruebasCajaNegraTest$TransicionEstadosReparacion
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0 -- Time elapsed: 0.052 s
+[INFO] Running com.taller.PruebasCajaNegraTest$TablaDecisionRbacApi
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0 -- Time elapsed: 2.629 s
+[INFO] Running com.taller.PruebasCajaNegraTest$ParticionEquivalencia
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0 -- Time elapsed: 0.029 s
+[INFO] Running com.taller.PruebasCajaNegraTest$AnalisisValoresLimite
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0 -- Time elapsed: 0.293 s
 [INFO] Running com.taller.PruebasUnitariasTest
-[INFO] Tests run: 86, Failures: 0, Errors: 0, Skipped: 0 -- in com.taller.PruebasUnitariasTest
-[INFO] 
+[INFO] Tests run: 86, Failures: 0, Errors: 0, Skipped: 0 -- Time elapsed: 4.777 s
+[INFO]
 [INFO] Results:
-[INFO] 
-[INFO] Tests run: 86, Failures: 0, Errors: 0, Skipped: 0
-[INFO] 
+[INFO]
+[INFO] Tests run: 142, Failures: 0, Errors: 0, Skipped: 0
+[INFO]
+[INFO] --- jacoco:0.8.14:report (report) @ backend ---
+[INFO] Analyzed bundle 'backend' with 55 classes
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESS
 [INFO] ------------------------------------------------------------------------
@@ -3074,3 +3220,13 @@ public class PruebasUnitariasTest {
 ```
 
 </details>
+
+<br>
+
+## 5. Código Fuente y Respaldo en Texto Plano de Caja Negra y Caja Blanca
+
+Además de los archivos ejecutables JUnit 5 y del informe unificado [`DOCUMENTO_CAMBIOS_Y_PRUEBAS.pdf`](https://github.com/Alvaro1331/Proyecto-IS1/blob/main/Pruebas/DOCUMENTO_CAMBIOS_Y_PRUEBAS.pdf), el código íntegro de las tres suites se conserva como respaldo en texto plano dentro de [`Pruebas/`](https://github.com/Alvaro1331/Proyecto-IS1/tree/main/Pruebas):
+
+* **Suite Unitaria (86 pruebas):** [`PruebasUnitariasTest.java`](https://github.com/Alvaro1331/Proyecto-IS1/blob/main/backend/src/test/java/com/taller/PruebasUnitariasTest.java) · Respaldo: [`CODIGO_PRUEBAS_UNITARIAS.txt`](https://github.com/Alvaro1331/Proyecto-IS1/blob/main/Pruebas/CODIGO_PRUEBAS_UNITARIAS.txt)
+* **Suite de Caja Negra (32 pruebas, `CN-01`–`CN-32`):** [`PruebasCajaNegraTest.java`](https://github.com/Alvaro1331/Proyecto-IS1/blob/main/backend/src/test/java/com/taller/PruebasCajaNegraTest.java) · Respaldo: [`CODIGO_PRUEBAS_CAJA_NEGRA.txt`](https://github.com/Alvaro1331/Proyecto-IS1/blob/main/Pruebas/CODIGO_PRUEBAS_CAJA_NEGRA.txt)
+* **Suite de Caja Blanca (24 pruebas, `CB-01`–`CB-24`):** [`PruebasCajaBlancaTest.java`](https://github.com/Alvaro1331/Proyecto-IS1/blob/main/backend/src/test/java/com/taller/PruebasCajaBlancaTest.java) · Respaldo: [`CODIGO_PRUEBAS_CAJA_BLANCA.txt`](https://github.com/Alvaro1331/Proyecto-IS1/blob/main/Pruebas/CODIGO_PRUEBAS_CAJA_BLANCA.txt)

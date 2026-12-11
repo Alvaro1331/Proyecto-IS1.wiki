@@ -11,7 +11,7 @@ Su objetivo es servir tanto de **lista de comprobación interna del equipo** (*D
 | **1. Historias de Usuario (INVEST)** | **CUMPLE** | **46 HU ejecutables en `Done`** (0 pendientes) + **2 Épicas divididas (`#14`, `#36`)** y `#30` unificada en `#2` tras RTF | [Ver HU](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Historias-de-Usuario) · [Tablero](https://github.com/users/Alvaro1331/projects/2) |
 | **2. Arquitectura y Código (DoD)** | **CUMPLE** | Backend **Java 17 + Spring Boot 3**, BD **MySQL 8** y Frontend **HTML/CSS/JS** sincronizados | [Ver Repositorio](https://github.com/Alvaro1331/Proyecto-IS1) |
 | **3. Seguridad y Roles (RBAC / BCrypt)** | **CUMPLE** | RBAC, tokens de sesión (`HU #65`), localizador de 8 caracteres y cifrado BCrypt (`HU #64`) verificados | [Ver Pruebas](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Pruebas-Unitarias) |
-| **4. Pruebas Unitarias y TDD** | **CUMPLE** | **86/86 pruebas unitarias en verde** (0 fallos, 0 errores) con JUnit 5, Mockito y patrón AAA | [Ver Pruebas](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Pruebas-Unitarias) |
+| **4. Pruebas Automatizadas (Unitarias, Caja Negra y Blanca)** | **CUMPLE** | **142/142 pruebas en verde** (86 unitarias + 32 caja negra + 24 caja blanca) con JUnit 5, Mockito, MockMvc y JaCoCo | [Ver Pruebas](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Pruebas-Unitarias) |
 | **5. Plan de Gestión de Riesgos** | **CUMPLE** | **60 riesgos** identificados y **12 riesgos relevantes (20,0 % — Pareto 80/20, corte $\ge 12$)** con indicadores medibles | [Ver Riesgos](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Plan-de-Gestión-de-Riesgos) |
 | **6. Seguimiento Scrum y Despliegue** | **CUMPLE** | Actas y métricas de **Sprints 1–5** (cadencia de 2 semanas), 4 RRTTFF cerradas y CI/CD en **Microsoft Azure** | [Ver Home](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Home) · [App Azure](https://motorflow-app-haagege7guh4fva4.swedencentral-01.azurewebsites.net) |
 
@@ -105,21 +105,20 @@ Comprobaciones de seguridad aplicadas bajo el principio de *Security by Design*:
 
 ---
 
-## 4. Checklist de Pruebas Unitarias y Metodología TDD
+## 4. Checklist de Pruebas Automatizadas (Unitarias, Caja Negra, Caja Blanca y TDD)
 
-Lista de control del aseguramiento de calidad automatizado del proyecto (documentado en [Pruebas Unitarias y de Seguridad](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Pruebas-Unitarias)):
+Lista de control del aseguramiento de calidad automatizado del proyecto (documentado en [Pruebas (Unitarias, Caja Negra y Blanca)](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Pruebas-Unitarias)):
 
 - [x] **Aplicación de las 3 reglas de TDD y Patrón AAA:** Todas las pruebas están estructuradas claramente en las fases **1. Arrange (Preparar)**, **2. Act (Actuar)** y **3. Assert (Verificar)**.
 - [x] **Aislamiento 100% en memoria con Mockito:** Los repositorios JPA (`ReparacionRepository`, `UsuarioRepository`, `ClienteRepository`, `MaterialRepository`, `VehiculoRepository`, `CitaPreviaRepository`, etc.) se simulan con `mock(...)` y `when(...).thenReturn(...)`, inyectándose con `ReflectionTestUtils` para que la suite se ejecute en ~1,8 segundos sin requerir conexión a MySQL.
 - [x] **Ejecución al 100% de éxito verificada con Maven:**
-  - Comando: `.\backend\apache-maven-3.9.6\bin\mvn.cmd -f .\backend\pom.xml test -Dtest=PruebasUnitariasTest`
-  - Resultado verificado: **`Tests run: 86, Failures: 0, Errors: 0, Skipped: 0 — BUILD SUCCESS`**.
-- [x] **Cobertura completa del sistema (86 pruebas unitarias ordenadas por Historia de Usuario):**
-  - [x] Cálculos contables, presupuestos, vigencia, facturas, márgenes e IVA (`Pruebas 1–15` y ampliaciones por HU).
-  - [x] Seguridad, cifrado BCrypt (`HU #64`), tokens de sesión e interceptor `@RequiereRol` (`HU #65`) y auditoría RBAC por rol.
-  - [x] Notificaciones a clientes, URLs dinámicas de despliegue y configuración CORS/WebConfig.
-  - [x] Validaciones de vehículos, calendario de citas, almacén de piezas, máquina de estados, temporizador de mecánicos (`HU #19`), supervisión (`HU #20`), historial técnico (`HU #21`), CRUDs (`HU #58–#63`, `#67`) y persistencia binaria de fotografías en nube (`HU #66` con TDD).
-- [x] **Documentación y respaldo sincronizados:** Archivos [`Pruebas_unitarias/DOCUMENTO_CAMBIOS_Y_PRUEBAS.pdf`](https://raw.githubusercontent.com/Alvaro1331/Proyecto-IS1/main/Pruebas_unitarias/DOCUMENTO_CAMBIOS_Y_PRUEBAS.pdf), `DOCUMENTO_CAMBIOS_Y_PRUEBAS.html`, `CODIGO_PRUEBAS_UNITARIAS.txt` y página de la Wiki actualizados con las **86 pruebas**.
+  - Comando: `.\backend\apache-maven-3.9.6\bin\mvn.cmd -f .\backend\pom.xml test`
+  - Resultado verificado: **`Tests run: 142, Failures: 0, Errors: 0, Skipped: 0 — BUILD SUCCESS`** (**55 clases analizadas con JaCoCo**).
+- [x] **Cobertura completa del sistema (142 pruebas automatizadas en tres suites):**
+  - [x] **86 pruebas unitarias (`PruebasUnitariasTest.java`):** Cálculos contables, presupuestos, vigencia, facturas, márgenes e IVA (`Pruebas 1–15` y ampliaciones por HU), seguridad RBAC/BCrypt/tokens (`HU #64–#65`), notificaciones, CORS, citas, almacén, temporizador (`HU #19`), supervisión (`HU #20`), historial técnico (`HU #21`), CRUDs (`HU #58–#63`, `#67`) y persistencia binaria de fotografías (`HU #66` con TDD).
+  - [x] **32 pruebas de caja negra (`PruebasCajaNegraTest.java`, `CN-01`–`CN-32`):** Análisis de Valores Límite (AVL), Partición de Equivalencia (PE), Tablas de Decisión HTTP/RBAC con `Spring MockMvc` (`401`/`403`/`400`/`200`), Transición de Estados de reparación y verificación funcional de facturación.
+  - [x] **24 pruebas de caja blanca (`PruebasCajaBlancaTest.java`, `CB-01`–`CB-24`) y cobertura JaCoCo:** Sentencias y ramas, condiciones MC/DC, caminos independientes y bucles (`0`, `1`, `N`), con **100% de cobertura en seguridad y sesiones** y **85%–98%** en servicios clave.
+- [x] **Documentación y respaldo sincronizados:** Archivos [`Pruebas/DOCUMENTO_CAMBIOS_Y_PRUEBAS.pdf`](https://raw.githubusercontent.com/Alvaro1331/Proyecto-IS1/main/Pruebas/DOCUMENTO_CAMBIOS_Y_PRUEBAS.pdf), `DOCUMENTO_CAMBIOS_Y_PRUEBAS.html`, `CODIGO_PRUEBAS_UNITARIAS.txt`, `CODIGO_PRUEBAS_CAJA_NEGRA.txt`, `CODIGO_PRUEBAS_CAJA_BLANCA.txt` y página de la Wiki actualizados con las **142 pruebas**.
 
 ---
 
@@ -150,7 +149,7 @@ Comprobaciones de configuración, trazabilidad y entrega continua antes de cada 
   - [x] Archivo `.gitignore` configurado para evitar subir carpetas locales de compilación o entorno (`target/`, `.idea/`, archivos temporales).
   - [x] Repositorio principal (`origin/main`) y repositorio de la Wiki (`origin/master`) limpios (`working tree clean`) y sincronizados.
 - [x] **Coherencia documental completa:**
-  - [x] [`README.md`](https://github.com/Alvaro1331/Proyecto-IS1/blob/main/README.md) actualizado con enlace a Azure, guía de instalación en 3 pasos, explicación de arquitectura, suite de 86 pruebas unitarias y tabla de cuentas de demostración.
+  - [x] [`README.md`](https://github.com/Alvaro1331/Proyecto-IS1/blob/main/README.md) actualizado con enlace a Azure, guía de instalación en 3 pasos, explicación de arquitectura, suite de 142 pruebas automatizadas (86 unitarias, 32 de caja negra y 24 de caja blanca) y tabla de cuentas de demostración.
   - [x] Portada de la Wiki ([`Home`](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Home)) y menú lateral (`_Sidebar.md`) con enlaces directos a todas las secciones y PDFs para las RRTTFF.
   - [x] Diarios de [`Sprint 1`](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Sprint-1), [`Sprint 2`](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Sprint-2), [`Sprint 3`](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Sprint-3), [`Sprint 4`](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Sprint-4), [`Sprint 5`](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Sprint-5) y [`Sprint 6`](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Sprint-6) organizados en páginas individuales con sus 4 ceremonias (*Sprint Planning*, *Sprint*, *Sprint Review* y *Sprint Retrospective*).
 - [x] **Despliegue en producción (CI/CD en Microsoft Azure):**

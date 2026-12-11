@@ -126,7 +126,7 @@ A lo largo de los cinco sprints de 2 semanas hemos ido documentando la planifica
 * **Backend:** Java 17 (LTS) con **Spring Boot 3** (Spring Web, Spring Data JPA, Jakarta Validation).
 * **Base de Datos:** **MySQL 8** (`tallerdb`) en producción/desarrollo local y **Azure Database for MySQL** en el entorno desplegado (con soporte H2 en memoria para pruebas rápidas).
 * **Frontend:** **HTML5, CSS3 y JavaScript nativo (Vanilla JS)** con color principal azul y soporte de tema claro y oscuro, servido estáticamente por Spring Boot e integrado mediante API REST JSON.
-* **Calidad y Pruebas:** **JUnit 5 + Mockito** (86 pruebas unitarias y de seguridad RBAC/BCrypt/tokens en total aislamiento).
+* **Calidad y Pruebas:** **JUnit 5 + Mockito + Spring MockMvc + JaCoCo** (**142 pruebas automatizadas**: 86 pruebas unitarias y de seguridad RBAC/BCrypt/tokens + 32 pruebas funcionales de caja negra + 24 pruebas estructurales de caja blanca).
 * **Control de Versiones y Despliegue:** **Git + GitHub** y despliegue continuo (**CI/CD con GitHub Actions**) hacia **Microsoft Azure App Service**.
 
 ### Cuentas de Demostración para Pruebas

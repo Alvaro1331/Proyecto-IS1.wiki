@@ -99,7 +99,7 @@ A continuación se detalla el plan proactivo de **Reducción**, **Supervisión (
 
 ### Riesgo 5: Delegar demasiado en la IA (dependencia excesiva y código generado que no funciona correctamente o no se comprende).
 * **Justificación de valoración:** Repercusión Crítica (4) porque introducir código que falla o no se entiende degrada la calidad, genera vulnerabilidades y deuda técnica que compromete la estabilidad del sistema y rompe flujos del taller; Probabilidad Frecuente (5) por el acceso constante y uso intensivo de IA generativa durante el desarrollo.
-* **Reducción:** Revisión cruzada entre compañeros, compilación y ejecución local obligatoria de las 86 pruebas unitarias, prohibiendo subir a main código generado por IA que falle o que su autor no sepa explicar línea a línea.
+* **Reducción:** Revisión cruzada entre compañeros, compilación y ejecución local obligatoria de las 142 pruebas automatizadas (86 unitarias, 32 de caja negra y 24 de caja blanca), prohibiendo subir a main código generado por IA que falle o que su autor no sepa explicar línea a línea.
 * **Supervisión:** Ejecución de la suite JUnit 5 (en local y CI) antes de cada push y muestreo en reunión semanal donde cada autor explica sus commits (indicador objetivo: > 0 tests fallidos o >= 1 bloque de código cuya lógica el autor no sepa justificar).
 * **Gestión:** Detener la subida del cambio afectado y realizar una sesión inmediata en pareja para depurar, simplificar o reescribir manualmente la lógica hasta comprenderla por completo y dejar todos los tests en verde.
 
@@ -112,7 +112,7 @@ A continuación se detalla el plan proactivo de **Reducción**, **Supervisión (
 ### Riesgo 7: Fallos en la validación o sanitización de entradas en formularios permitiendo persistir datos malformados.
 * **Justificación de valoración:** Repercusión Seria (3) porque almacenar datos incompletos o malformados (matrículas, fechas, importes o correos) degrada la integridad del taller y genera errores en facturación o citas; Probabilidad Probable (4) al convivir formularios en JavaScript nativo sin tipado estricto con varios endpoints que reciben mapas genéricos (Map<String, Object>) validados manualmente.
 * **Reducción:** Aplicar validación en doble capa: restricciones HTML5/JS en el frontend y anotaciones Jakarta Validation (@Valid) junto con reglas estrictas de negocio en los servicios del backend para rechazar valores nulos, negativos o con formato incorrecto.
-* **Supervisión:** Ejecución sistemática de la suite de 86 pruebas unitarias (que incluye casos negativos de entrada inválida) y comprobación de respuestas HTTP 400 en pruebas manuales de formularios (indicador objetivo: >= 1 dato malformado persistido en MySQL o >= 1 prueba de validación fallida).
+* **Supervisión:** Ejecución sistemática de la suite de 142 pruebas automatizadas (que incluye casos negativos, particiones de equivalencia y valores límite de entrada inválida) y comprobación de respuestas HTTP 400 en pruebas manuales de formularios (indicador objetivo: >= 1 dato malformado persistido en MySQL o >= 1 prueba de validación fallida).
 * **Gestión:** Añadir de inmediato la regla de validación faltante y su test unitario de regresión, limpiar los registros defectuosos en la base de datos y desplegar el parche en Azure.
 
 ### Riesgo 9: Falta de comunicación entre los miembros del equipo.
@@ -129,7 +129,7 @@ A continuación se detalla el plan proactivo de **Reducción**, **Supervisión (
 
 ### Riesgo 17: Subida de código defectuoso o sin probar por parte de un compañero que impida el funcionamiento del proyecto (incompatibilidades, regresiones o bloqueos).
 * **Justificación de valoración:** Repercusión Crítica (4) porque subir código sin compilar o sin pasar tests rompe main para los cinco miembros; Probabilidad Ocasional (3) en entregas rápidas previas a cierre de sprint.
-* **Reducción:** Prohibir terminantemente subir cambios a main sin haber verificado antes en local que el backend compila (mvn test) y mantener activa la ejecución automática de los 86 tests en el pipeline de GitHub Actions antes del despliegue a Azure.
+* **Reducción:** Prohibir terminantemente subir cambios a main sin haber verificado antes en local que el backend compila (mvn test) y mantener activa la ejecución automática de los 142 tests (86 unitarios, 32 de caja negra y 24 de caja blanca) en el pipeline de GitHub Actions antes del despliegue a Azure.
 * **Supervisión:** Comprobación del estado de compilación y pruebas en local y en el workflow .github/workflows/main_motorflow-app.yml tras cada push (indicador objetivo: >= 1 build roto en main o >= 1 test unitario fallido en CI).
 * **Gestión:** Revertir de inmediato el commit defectuoso mediante git revert para restaurar la estabilidad de main y corregir el fallo en local junto al autor antes de volver a publicar.
 
@@ -174,10 +174,10 @@ A continuación se detalla el plan proactivo de **Reducción**, **Supervisión (
 | **3** | Modificar en local sin git pull previo u olvidar git push | Obligatorio avisar, ejecutar git pull antes de editar y git push al finalizar | Inicio / Cierre sesión | Equipo |
 | **5** | Delegar demasiado en IA (código que falla o no se entiende) | Tests en verde y comprensión obligatoria antes de push | Revisión semanal / Push | Equipo |
 | **6** | Error de conexión e integración Back-Front | Contratos API REST y DTOs pactados de antemano | Integración continua | Equipo |
-| **7** | Fallos de validación o sanitización en formularios | Doble validación (frontend + @Valid/servicios + 86 tests) | Cada push / CI | Equipo |
+| **7** | Fallos de validación o sanitización en formularios | Doble validación (frontend + @Valid/servicios + 142 tests) | Cada push / CI | Equipo |
 | **9** | Falta de comunicación interna | Canal único y actualización continua de GitHub Projects | Seguimiento cada 48 h | Scrum Master / Equipo |
 | **14** | Agotamiento prematuro de tokens IA (IT) | Prompts acotados y contratación de tarifa de pago si se agotan | Semanal | Equipo |
-| **17** | Subida de código defectuoso o sin probar | Compilación/tests locales obligatorios + CI automático (86 tests) | Cada push / CI | Equipo |
+| **17** | Subida de código defectuoso o sin probar | Compilación/tests locales obligatorios + CI automático (142 tests) | Cada push / CI | Equipo |
 | **23** | Desconocimiento de Scrum y estimación | Calibración de velocidad en tardes/horas y tutoría interna | Sprint Planning / Review | Scrum Master / Equipo |
 | **26** | Desviaciones del cronograma por estimación | Escala tardes/horas, Splitting y control de velocidad | Sprint Planning / Review | Scrum Master / Equipo |
 | **27** | Código de IA desajustado a nuestra concepción | Prompts alineados a HU y validación de Criterios antes de push | Pre-push en main | Equipo |
