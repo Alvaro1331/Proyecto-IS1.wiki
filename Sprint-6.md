@@ -1,12 +1,11 @@
 # Sprint 6 (Semanas 11–12 · Duración estándar: 2 semanas)
 
-> **Seguimiento de estimación y velocidad (`1 tarde ≈ 3–4 h`):** 
+> **Seguimiento de estimación y velocidad (`1 tarde ≈ 3–4 h`):** Sprint de consolidación, calidad y cierre del proyecto. Además de completar todos los bloques técnicos y documentales previstos (limpieza del repositorio, activación de tests y JaCoCo en CI/CD, blindaje definitivo de seguridad `HU #65`, cierre de acuerdos de las RRTTFF, ajuste Pareto 80/20 de la Gestión de Riesgos y redacción de la Memoria Final), el equipo incorporó 5 Historias de Usuario de cierre (`HU #71`–`#75`, logrando **46/46 HU en `Done`**) y amplió la batería automatizada con pruebas de **Caja Negra** y **Caja Blanca** hasta alcanzar **142 pruebas en verde**.
 
-| Métrica del Sprint 6 | Planificado inicial | Ampliación en Sprint | Coste Real Total | Velocidad Entregada |
+|| Métrica del Sprint 6 | Planificado inicial | Ampliación en Sprint | Coste Real Total | Velocidad Entregada |
 | :--- | :---: | :---: | :---: | :---: |
-| **Bloques técnicos y documentales completados + Entrega** | **Limpieza del repositorio, seguridad del servidor, documentación, subsanar acuerdos RRTTFF + Memoria Final y Release definitiva** |  |  |  |
-| **Esfuerzo en tardes (~3–4 h/tarde)** | **tardes-persona** | **+ tardes-persona** | **tardes-persona** | **tardes (~ tardes/miembro en 2 semanas)** |
-
+| **Bloques técnicos, documentales y HUs de cierre** | Limpieza repo, JaCoCo, seguridad `HU #65`, acuerdos RRTTFF, Riesgos, Memoria Final y Release | +5 HU (`#71`–`#75`) + 58 tests nuevos (`+2` unitarias, `32` caja negra, `24` caja blanca) | **100 % completado (46/46 HU `Done`)** | **5 HU + 142 tests + Memoria Final y Release** |
+| **Esfuerzo en tardes (~3–4 h/tarde)** | **26 tardes-persona** | **+10 tardes-persona** | **36 tardes-persona** | **36 tardes (~7,2 tardes/miembro en 2 semanas)** |
 ---
 
 ## Sprint Planning:
@@ -18,11 +17,40 @@ Nuestros objetivos en este Sprint son: cumplir con el trabajo que nos comprometi
 
 ## Sprint:
 
-
-
+Durante los primeros días del sprint nos centramos en cerrar los compromisos adquiridos tras las Revisiones Técnicas Formales (RRTTFF). Incorporamos las actas recibidas (`Acta_RTF.pdf` y `Revisión del grupo 2.pdf`) en `Revisiones/Revisados/` (eliminando el `.gitkeep` residual) y aplicamos sistemáticamente todos los acuerdos de mejora sobre el catálogo de Historias de Usuario: unificamos la antigua `HU #30` dentro de `HU #2`, ajustamos los contadores para no contabilizar épicas divididas como historias ejecutables independientes, explicitamos la escala de estimación en tardes (~3–4 h), reescribimos las justificaciones INVEST evitando aludir a detalles internos de implementación, fijamos el límite de 10 MB en `HU #18` y homogenizamos el formato de `HU #62`, `HU #63` y `HU #66` tanto en HTML/PDF como en la Wiki.
+En paralelo, revisamos y ampliamos en profundidad la **Gestión de Riesgos**: consolidamos una matriz de **60 riesgos** aplicando de forma exacta el criterio de **Pareto 80/20** (identificando los **12 riesgos relevantes** con corte $\ge 12$ puntos), redactamos la justificación individual de valoración y estado actual de todos los riesgos del catálogo e incorporamos un seguimiento histórico de los riesgos mitigados, sincronizando `ANALISIS_DE_RIESGOS.xlsx`, `GESTION_DE_RIESGOS_RELEVANTES.docx`, su PDF y la página correspondiente de la Wiki.
+En el plano técnico, realizamos la limpieza definitiva del repositorio eliminando los archivos locales `backend/.idea/*` y el workflow vacío `.github/workflows/blank.yml`, retiramos `-DskipTests` del pipeline `.github/workflows/main_motorflow-app.yml` para que cada despliegue a Azure exija el paso previo de toda la batería de tests e integramos el plugin **`jacoco-maven-plugin` (`0.8.14`)** en `backend/pom.xml`. Asimismo, completamos el blindaje de seguridad de la **`HU #65`** revisando y reforzando el control de acceso por roles (`@RequiereRol`) en los controladores REST del backend y ajustando el flujo de inicio de sesión. Aprovechando la buena velocidad del equipo, cerramos además 5 Historias de Usuario de detalle para completar el Product Backlog (**46/46 HU en `Done`**), destacando la implementación completa de la **`HU #71`** (*Configuración de calendario de apertura, festivos y cierres puntuales del taller* en backend, panel de administrador y 2 nuevas pruebas unitarias, pasando de 84 a 86) y la documentación formal de **`HU #72`–`#75`** (selector claro/oscuro, configuración económica global, tesorería con reversión de gastos y buscador de historial de precios).
+Durante la segunda mitad del sprint volcamos el esfuerzo principal en la redacción colaborativa de la **Memoria Final** (`MemoriaFinal/IS1Memoria (1).docx` y `Resumen_Sprints_MotorFlow.docx`).
+Por último, en la recta final dimos un salto importante en aseguramiento de calidad ampliando la batería automatizada con dos nuevas suites: **32 pruebas funcionales de Caja Negra** (`PruebasCajaNegraTest.java`: Análisis de Valores Límite, Partición de Equivalencia, Tablas de Decisión HTTP/RBAC con `Spring MockMvc` y Transición de Estados) y **24 pruebas estructurales de Caja Blanca** (`PruebasCajaBlancaTest.java`: cobertura de sentencias/ramas, condiciones MC/DC, caminos independientes y bucles), alcanzando un total de **142 pruebas en verde**. Durante el diseño de las pruebas de caja negra detectamos y corregimos un fallo real en `ReparacionService.validarTransicionEstado()`, impidiendo saltos ilegales directos desde `PENDIENTE` a `FINALIZADA`, `CONFIRMADA` o `ENTREGADA`. Finalmente, renombramos `Pruebas_unitarias/` a `Pruebas/`, unificamos toda la documentación en `DOCUMENTO_CAMBIOS_Y_PRUEBAS.html/.pdf`, generamos los respaldos en texto plano (`CODIGO_PRUEBAS_CAJA_NEGRA.txt` y `CODIGO_PRUEBAS_CAJA_BLANCA.txt`) y sincronizamos `README.md`, Memoria Final, Gestión de Riesgos y Wiki para dejar el proyecto listo para la entrega y la Release definitiva.
+---
 ## Sprint Review:
-
-
-
-
+En este sexto y último sprint hemos cumplido el 100 % de los objetivos de consolidación, calidad y cierre del proyecto, entregando un producto final coherente, seguro, probado y completamente documentado:
+- **Cierre de acuerdos de las RRTTFF y Product Backlog al 100 % (`46/46 HU en Done`):**
+  - Incorporación definitiva de las actas recibidas en `Revisiones/Revisados/` y actualización del catálogo de Historias de Usuario (`DOCUMENTO_HISTORIAS_DE_USUARIO.html/.pdf` y Wiki) subsanando todas las observaciones de ambos grupos revisores.
+  - Implementación de la configuración dinámica de días de apertura, festivos nacionales y cierres puntuales del taller (**HU #71**) y cierre formal de las historias de detalle (**HU #72**–**#75**).
+- **Limpieza del repositorio, CI/CD estricto con JaCoCo y blindaje de seguridad (`HU #65`):**
+  - Eliminación de archivos residuales (`backend/.idea/`, `.github/workflows/blank.yml` y `.gitkeep`).
+  - Activación obligatoria de todos los tests en `.github/workflows/main_motorflow-app.yml` antes del despliegue en Microsoft Azure e integración de **JaCoCo (`0.8.14`)** en `backend/pom.xml`.
+  - Refuerzo de `@RequiereRol` y protección de endpoints en los controladores REST del servidor (`HU #65`).
+- **Ampliación de la suite automatizada a 142 pruebas (Unitarias, Caja Negra y Caja Blanca):**
+  - **86 pruebas unitarias** (`PruebasUnitariasTest.java`), **32 pruebas de caja negra** (`PruebasCajaNegraTest.java`, `CN-01`–`CN-32`) y **24 pruebas de caja blanca** (`PruebasCajaBlancaTest.java`, `CB-01`–`CB-24`), todas en verde (`142/142 — BUILD SUCCESS`).
+  - Corrección del control de transiciones de estado en `ReparacionService` gracias a las pruebas de caja negra.
+  - Cobertura estructural real medida con JaCoCo sobre 55 clases: **100 %** en seguridad y sesiones (`PasswordSecurityService`, `TokenSessionService`, `AuthSecurityInterceptor`) y **85 %–98 %** en servicios clave auditados (`RecuperacionPasswordService`, `CitaPreviaService`, `ConfiguracionTallerService`, `PresupuestoReparacion`, `Factura`).
+  - Carpeta renombrada a `Pruebas/` con informe unificado (`DOCUMENTO_CAMBIOS_Y_PRUEBAS.html/.pdf`) y respaldos `.txt` de las tres suites.
+- **Gestión de Riesgos consolidada (Pareto 80/20):**
+  - Matriz ampliada a **60 riesgos** con los **12 riesgos relevantes** de Pareto, justificación individual de valoración y seguimiento histórico de riesgos mitigados sincronizado en Excel, Word, PDF y Wiki.
+- **Memoria Final y sincronización documental completa:**
+  - Redacción y revisión integral de `MemoriaFinal/IS1Memoria (1).docx` y actualización total de `README.md`, `Checklist`, `Home`, `Plan-de-Gestión-de-Riesgos` y `Pruebas-Unitarias` en la Wiki, dejando todo preparado para la publicación de la Release definitiva `v1.0.0`.
+---
 ## Sprint Retrospective:
+Al tratarse del sprint de cierre, realizamos una retrospectiva tanto de esta última iteración como del recorrido global del proyecto:
+### Lo que ha salido bien (Qué mantener)
+- **Coordinación fluida en la recta final:** repartir claramente bloques independientes (RRTTFF/Riesgos, limpieza técnica/seguridad, Memoria Final y ampliación de pruebas de caja negra/blanca) nos permitió avanzar en paralelo sin pisarnos el trabajo.
+- **Valor real de las pruebas de Caja Negra y Caja Blanca:** incorporar pruebas funcionales con `MockMvc` y análisis estructural con `JaCoCo` no fue solo un requisito documental, sino que nos permitió detectar y corregir un fallo real en la máquina de estados de `ReparacionService` y verificar objetivamente la cobertura de seguridad al 100 %.
+- **Madurez en el uso de GitHub y Scrum:** el equipo cerró el proyecto con las 46 Historias de Usuario trazables en `Done`, despliegue continuo verificado en Azure y toda la documentación sincronizada entre repositorio y Wiki.
+### Problemas encontrados (Qué mejorar)
+- **Límites externos en el pipeline de CI/CD (`429 Too Many Requests`):** en algunos lanzamientos de GitHub Actions, Maven Central devolvió errores temporales `429` al descargar dependencias desde cero en los runners compartidos, lo que obligó a relanzar jobs manualmente; en futuros proyectos conviene activar desde el inicio la caché de Maven (`cache: 'maven'`) en `actions/setup-java`.
+- **Esfuerzo de sincronización multiformato:** mantener al día la misma información en documentos Word/PDF, HTML, Excel, `README.md` y varias páginas de la Wiki exige disciplina en cada cambio; consolidar las pruebas en un único documento unificado (`DOCUMENTO_CAMBIOS_Y_PRUEBAS.html/.pdf`) redujo mucho ese riesgo en el tramo final.
+### Balance final y lecciones aprendidas del proyecto
+- A lo largo de los seis sprints pasamos de una idea inicial sin arquitectura en red a una aplicación web multiusuario completa desplegada en la nube (**MotorFlow**), respaldada por **142 pruebas automatizadas**, control de acceso RBAC, cifrado BCrypt, gestión proactiva de riesgos y trazabilidad completa en GitHub.
+- La principal lección aprendida es que combinar metodología ágil (Scrum con estimaciones calibradas y revisiones formales), control de versiones riguroso y pruebas automatizadas desde fases tempranas permite incorporar cambios y corregir incidencias con rapidez sin comprometer la estabilidad de la entrega final.
