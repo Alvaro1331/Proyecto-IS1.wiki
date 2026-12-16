@@ -1,8 +1,8 @@
 Esta es la página recopilatoria oficial con **todas las Historias de Usuario** de **MotorFlow**, preparada para facilitar su localización y revisión durante las **Revisiones Técnicas Formales (RRTTFF)**.
 
 > ### 📄 Documento PDF Recopilatorio (Listo para RRTTFF)
-> - **[📄 Abrir / Ver PDF de Historias de Usuario en GitHub](https://raw.githubusercontent.com/Alvaro1331/Proyecto-IS1/main/Historias_de_usuario/DOCUMENTO_HISTORIAS_DE_USUARIO.pdf)**
-> - **[📥 Descargar PDF directamente desde la Wiki](https://github.com/Alvaro1331/Proyecto-IS1/wiki/DOCUMENTO_HISTORIAS_DE_USUARIO.pdf)**
+> - **[📄 Abrir / Ver PDF de Historias de Usuario en GitHub](https://github.com/Alvaro1331/Proyecto-IS1/tree/main/Historias_de_usuario/DOCUMENTO_HISTORIAS_DE_USUARIO.pdf)**
+> - **[📥 Descargar PDF directamente desde la Wiki](https://raw.githubusercontent.com/Alvaro1331/Proyecto-IS1/main/Historias_de_usuario/DOCUMENTO_HISTORIAS_DE_USUARIO.pdf)**
 > - **[📂 Ver carpeta Historias_de_usuario/ en el repositorio](https://github.com/Alvaro1331/Proyecto-IS1/tree/main/Historias_de_usuario)**
 
 ---
