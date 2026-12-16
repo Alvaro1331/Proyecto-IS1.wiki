@@ -1,7 +1,7 @@
 Esta es la página recopilatoria oficial con **todo el Plan de Gestión de Riesgos** de nuestro proyecto **MotorFlow**, sincronizada al 100 % con los archivos oficiales del repositorio (`ANALISIS_DE_RIESGOS.xlsx`, `Catalogo_Seguimiento_Riesgos.docx`, `Catalogo_Seguimiento_Riesgos.pdf`, `GESTION_DE_RIESGOS_RELEVANTES.docx`, `GESTION_DE_RIESGOS_RELEVANTES.pdf` y `Catalogo_Seguimiento_Riesgos.pdf`).
 
 > - **[📂 Ver carpeta `Gestión_de_riesgos/` en el repositorio](https://github.com/Alvaro1331/Proyecto-IS1/tree/main/Gesti%C3%B3n_de_riesgos)**
-> - **[📊 Ver matriz completa `ANALISIS_DE_RIESGOS.xlsx`](https://github.com/Alvaro1331/Proyecto-IS1/blob/main/Gesti%C3%B3n_de_riesgos/ANALISIS_DE_RIESGOS.xlsx)**
+> - **[📊 Descargar matriz completa `ANALISIS_DE_RIESGOS.xlsx`](https://raw.githubusercontent.com/Alvaro1331/Proyecto-IS1/blob/main/Gesti%C3%B3n_de_riesgos/ANALISIS_DE_RIESGOS.xlsx)**
 > - **[📄 Abrir PDF `Catalogo_Seguimiento_Riesgos.pdf`](https://github.com/Alvaro1331/Proyecto-IS1/blob/main/Gesti%C3%B3n_de_riesgos/Catalogo_Seguimiento_Riesgos.pdf)**
 > - **[📄 Abrir PDF `GESTION_DE_RIESGOS_RELEVANTES.pdf`](https://github.com/Alvaro1331/Proyecto-IS1/blob/main/Gesti%C3%B3n_de_riesgos/GESTION_DE_RIESGOS_RELEVANTES.pdf)**
 
