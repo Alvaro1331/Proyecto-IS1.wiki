@@ -7,11 +7,11 @@ Esta es la página recopilatoria oficial con **todo el Plan de Gestión de Riesg
 
 ## Índice de la página sobre Gestión de Riesgos
 
-- [1. Marco Metodológico y Priorización de Riesgos (Pareto 80/20: 12 de 60 riesgos — 20,0 %)](#1-marco-metodológico-y-priorización-de-riesgos-pareto-8020-12-de-60-riesgos--200-)
-- [2. Reducción, Supervisión y Gestión del Riesgo (RSGR — 12 Riesgos Relevantes)](#2-reducción-supervisión-y-gestión-del-riesgo-rsgr--12-riesgos-relevantes)
-- [3. Resumen Ejecutivo y Planificación Temporal](#3-resumen-ejecutivo-y-planificación-temporal)
-- [4. Catálogo Completo de Justificaciones y Contingencias (Resto de Riesgos: R1–R61)](#4-catálogo-completo-de-justificaciones-y-contingencias-resto-de-riesgos-r1r61)
-- [5. Seguimiento Histórico: Riesgos Mitigados y Cerrados (Sprints 1–6)](#5-seguimiento-histórico-riesgos-mitigados-y-cerrados-sprints-16)
+- [Marco Metodológico y Priorización de Riesgos (Pareto 80/20: 12 de 60 riesgos — 20,0 %)](#1-marco-metodológico-y-priorización-de-riesgos-pareto-8020-12-de-60-riesgos--200-)
+- [Reducción, Supervisión y Gestión del Riesgo (RSGR — 12 Riesgos Relevantes)](#2-reducción-supervisión-y-gestión-del-riesgo-rsgr--12-riesgos-relevantes)
+- [Resumen Ejecutivo y Planificación Temporal](#3-resumen-ejecutivo-y-planificación-temporal)
+- [Catálogo Completo de Justificaciones y Contingencias (Resto de Riesgos: R1–R61)](#4-catálogo-completo-de-justificaciones-y-contingencias-resto-de-riesgos-r1r61)
+- [Seguimiento Histórico: Riesgos Mitigados y Cerrados (Sprints 1–6)](#5-seguimiento-histórico-riesgos-mitigados-y-cerrados-sprints-16)
 
 ---
 
