@@ -5,6 +5,14 @@ Esta es la página recopilatoria oficial con **todo el Plan de Gestión de Riesg
 > - **[📄 Abrir PDF `Catalogo_Seguimiento_Riesgos.pdf`](https://github.com/Alvaro1331/Proyecto-IS1/blob/main/Gesti%C3%B3n_de_riesgos/Catalogo_Seguimiento_Riesgos.pdf)**
 > - **[📄 Abrir PDF `GESTION_DE_RIESGOS_RELEVANTES.pdf`](https://github.com/Alvaro1331/Proyecto-IS1/blob/main/Gesti%C3%B3n_de_riesgos/GESTION_DE_RIESGOS_RELEVANTES.pdf)**
 
+## Índice de la página sobre Gestión de Riesgos
+
+- [1. Marco Metodológico y Priorización de Riesgos (Pareto 80/20: 12 de 60 riesgos — 20,0 %)](#1-marco-metodológico-y-priorización-de-riesgos-pareto-8020-12-de-60-riesgos--200-)
+- [2. Reducción, Supervisión y Gestión del Riesgo (RSGR — 12 Riesgos Relevantes)](#2-reducción-supervisión-y-gestión-del-riesgo-rsgr--12-riesgos-relevantes)
+- [3. Resumen Ejecutivo y Planificación Temporal](#3-resumen-ejecutivo-y-planificación-temporal)
+- [4. Catálogo Completo de Justificaciones y Contingencias (Resto de Riesgos: R1–R61)](#4-catálogo-completo-de-justificaciones-y-contingencias-resto-de-riesgos-r1r61)
+- [5. Seguimiento Histórico: Riesgos Mitigados y Cerrados (Sprints 1–6)](#5-seguimiento-histórico-riesgos-mitigados-y-cerrados-sprints-16)
+
 ---
 
 ## 1. Marco Metodológico y Priorización de Riesgos (Pareto 80/20: 12 de 60 riesgos — 20,0 %)
@@ -212,7 +220,7 @@ A continuación se detalla el plan proactivo de **Reducción**, **Supervisión (
 
 ---
 
-## 3. Catálogo Completo de Justificaciones y Contingencias (Resto de Riesgos: R1–R61)
+## 4. Catálogo Completo de Justificaciones y Contingencias (Resto de Riesgos: R1–R61)
 
 Para garantizar la trazabilidad completa del catálogo de **60 riesgos**, se incluye a continuación para los **48 riesgos restantes** con importancias Media, Baja o Tolerable (puntuación $< 12$ puntos) la justificación de valoración y, únicamente para los riesgos que además no están cerrados (todos los restantes menos R1, R4 y R21), el plan de contingencia:
 
