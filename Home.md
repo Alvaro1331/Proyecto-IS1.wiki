@@ -7,7 +7,25 @@ En esta wiki documentamos todo el proceso de desarrollo de **MotorFlow**, la inf
 **Repositorio principal en GitHub:** **[Alvaro1331/Proyecto-IS1](https://github.com/Alvaro1331/Proyecto-IS1)**
 
 **Equipo de desarrollo:** 
-Marta Barbero Fuentes · Nicolás Rodríguez Torrevejano · Marcos Arévalo Garrido · Marcos Martín Clemente · Álvaro Sánchez Camacho
+| Nombre | Usuario | Rol |
+| :--- | :--- | :--- |
+| Marta Barbero Fuentes | [`@martabarfue`](https://github.com/martabarfue) | Desarrolladora |
+| Nicolás Rodríguez Torrevejano | [`@nicrod01`](https://github.com/nicrod01) | Desarrollador |
+| Marcos Arévalo Garrido | [`@marcarev`](https://github.com/marcarev) | Scrum Master y desarrollador |
+| Marcos Martín Clemente | [`@marcosmart-1`](https://github.com/marcosmart-1) | Desarrollador |
+| Álvaro Sánchez Camacho | [`@Alvaro1331`](https://github.com/Alvaro1331) | Desarrollador |
+
+## Índice de la información recogida en Home
+
+- [Proceso de Desarrollo](#1-proceso-de-desarrollo-seguimiento-por-sprints)
+- [Índice de HUs](#2-índice-rápido-de-historias-de-usuario-46-hu-ejecutables-en-done--2-épicas-divididas)
+- [Funcionamiento del Software](#3-funcionamiento-del-software-motorflow)
+  - [Descripción General y Flujo de Trabajo](#descripción-general-y-flujo-de-trabajo)
+  - [Vistas y Funcionalidades según Rol](#vistas-y-funcionalidades-según-rol)
+- [Arquitectura Tecnológica y Cuentas de Prueba](#4-arquitectura-tecnológica-y-cuentas-de-prueba)
+  - [Tecnologías empleadas](#tecnologías-empleadas)
+  - [Cuentas de Demostración para Pruebas](#cuentas-de-demostración-para-pruebas)
+
 
 ---
 
