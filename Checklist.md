@@ -13,7 +13,7 @@ Su objetivo es servir tanto de **lista de comprobación interna del equipo** (*D
 | **3. Seguridad y Roles (RBAC / BCrypt)** | **CUMPLE** | RBAC, tokens de sesión (`HU #65`), localizador de 8 caracteres y cifrado BCrypt (`HU #64`) verificados | [Ver Pruebas](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Pruebas-Unitarias) |
 | **4. Pruebas Automatizadas (Unitarias, Caja Negra y Blanca)** | **CUMPLE** | **142/142 pruebas en verde** (86 unitarias + 32 caja negra + 24 caja blanca) con JUnit 5, Mockito, MockMvc y JaCoCo | [Ver Pruebas](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Pruebas-Unitarias) |
 | **5. Plan de Gestión de Riesgos** | **CUMPLE** | **60 riesgos** identificados y **12 riesgos relevantes (20,0 % — Pareto 80/20, corte $\ge 12$)** con indicadores medibles | [Ver Riesgos](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Plan-de-Gestión-de-Riesgos) |
-| **6. Seguimiento Scrum y Despliegue** | **CUMPLE** | Actas y métricas de **Sprints 1–5** (cadencia de 2 semanas), 4 RRTTFF cerradas y CI/CD en **Microsoft Azure** | [Ver Home](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Home) · [App Azure](https://motorflow-app-haagege7guh4fva4.swedencentral-01.azurewebsites.net) |
+| **6. Seguimiento Scrum y Despliegue** | **CUMPLE** | Actas y métricas de **Sprints 1–6** (cadencia de 2 semanas), 4 RRTTFF cerradas y CI/CD en **Microsoft Azure** | [Ver Home](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Home) · [App Azure](https://motorflow-app-haagege7guh4fva4.swedencentral-01.azurewebsites.net) |
 
 ---
 
@@ -82,7 +82,7 @@ Para que una Historia de Usuario pueda moverse a la columna **`Done`**, el equip
 ### 2.3. Frontend y Sincronización de Archivos Estáticos
 - [x] **Interfaz adaptada por rol:** Pantallas independientes y coherentes para portada (`index.html`), consulta pública (`consulta-estado.html`), citas (`cita-previa.html`), acceso (`login.html`), cliente (`dashboard-cliente.html`), recepcionista (`dashboard-recepcionista.html`), mecánico (`dashboard-mecanico.html`) y administrador (`dashboard-admin.html`).
 - [x] **Usabilidad y diseño visual:** Identidad visual unificada (con color principal azul), soporte completo de **modo claro y modo oscuro**, modales de confirmación en acciones críticas y actualización dinámica sin recargar toda la página.
-- [x] **Sincronización obligatoria `frontend/` ➔ `static/`:** Todo cambio realizado en `frontend/` se copia y sincroniza en `backend/src/main/resources/static/` para que el servidor Spring Boot y el despliegue en Azure sirvan siempre la última versión.
+- [x] **Empaquetado automático de `frontend/` vía Maven:** Al compilar el backend (`backend/pom.xml`), los recursos de `frontend/` se empaquetan automáticamente como contenido estático dentro del JAR para que Spring Boot y el despliegue en Azure sirvan siempre la última versión sin copias manuales intermedias.
 
 ---
 
@@ -129,15 +129,15 @@ Comprobación del proceso de gestión proactiva de riesgos (documentado en [Plan
 - [x] **Identificación amplia de riesgos:** Se han identificado y listado **60 riesgos potenciales** (`R1` a `R61`, habiéndose eliminado `R32` tras acuerdo en las RRTTFF) que abarcan problemas técnicos (espacio en RAM con H2, integración frontend-backend, uso excesivo o desajustado de IA, errores en código subido o falta de `git pull`, seguridad en Azure y confidencialidad de datos personales en la nube, dependencias externas como GitHub/Azure), de gestión/Scrum (estimaciones, velocidad, planificación) y externos/personales.
 - [x] **Matriz de evaluación cuantitativa (Tabla 1 y Tabla 2):**
   - Escala de **Repercusión** (1 *Insignificante* a 5 *Catastrófica*) y **Probabilidad** (1 *Improbable* a 5 *Frecuente*).
-  - Cálculo riguroso del nivel de exposición: $\text{Puntos de Importancia} = \text{Repercusión} \times \text{Probabilidad}$, con total consistencia entre Excel, Word, PDF y Wiki (p. ej. `R6` clasificado uniformemente como `Alta (15)`).
+  - Cálculo riguroso del nivel de exposición: $\text{Puntos de Importancia} = \text{Repercusión} \times \text{Probabilidad}$, con total consistencia entre Excel, Word, PDF y Wiki (p. ej. `R6` clasificado uniformemente como `Alta (12)` y `R3` como `Intolerable (15)`).
 - [x] **Priorización mediante Pareto 80/20:**
   - Línea de corte fijada en una **exposición $\ge 12$ puntos**.
-  - Selección de los **12 riesgos más relevantes (20,0 % exacto sobre 60 riesgos)**: **R3, R5, R6, R9, R14, R17, R23, R24, R27, R35, R36 y R47**.
+  - Selección de los **12 riesgos más relevantes (20,0 % exacto sobre 60 riesgos)**: **R3, R5, R6, R7, R9, R14, R17, R23, R26, R27, R47 y R57**.
 - [x] **Fichas detalladas de tratamiento (RSGR) para cada uno de los 12 riesgos relevantes:**
-  - [x] Formulación explícita de causa, evento y consecuencia (incluyendo el desglose acordado entre `R3` [modificar sin `pull`] y `R17` [subir código defectuoso], las consecuencias de `R23` en Scrum, la revaloración de `R24` en Azure, el nuevo `R47` de datos personales en la nube, la separación entre `R5` y `R27` y la eliminación del redundante `R32`).
+  - [x] Formulación explícita de causa, evento y consecuencia (incluyendo el desglose acordado entre `R3` [modificar sin `pull`] y `R17` [subir código defectuoso], las consecuencias de `R23` en Scrum, la revaloración de `R24` en Azure y su mitigación posterior a `Media (8)`, el nuevo `R47` de datos personales en la nube, la separación entre `R5` y `R27` y la eliminación del redundante `R32`).
   - [x] Medidas de **Reducción** e **indicadores objetivos y medibles de Supervisión** adaptados al flujo real en `main` (sin menciones ficticias a Pull Requests).
   - [x] **Plan de Gestión / Contingencia** actualizado (incluyendo la contratación temporal de tarifas de pago en `R14` ante agotamiento de tokens) y cobertura de plataformas externas (`R41` contemplado en la matriz inicial fuera de Pareto).
-- [x] **Respaldo documental en el repositorio:** Archivos fuente disponibles y sincronizados en [`Gestión_de_riesgos/`](https://github.com/Alvaro1331/Proyecto-IS1/tree/main/Gesti%C3%B3n_de_riesgos) (`GESTION_DE_RIESGOS_RELEVANTES.docx`, `GESTION_DE_RIESGOS_RELEVANTES.pdf` y `ANALISIS_DE_RIESGOS.xlsx`).
+- [x] **Respaldo documental en el repositorio:** Archivos fuente disponibles y sincronizados en [`Gestión_de_riesgos/`](https://github.com/Alvaro1331/Proyecto-IS1/tree/main/Gesti%C3%B3n_de_riesgos) (`ANALISIS_DE_RIESGOS.xlsx`, `Catalogo_Seguimiento_Riesgos.docx`, `Catalogo_Seguimiento_Riesgos.pdf`, `GESTION_DE_RIESGOS_RELEVANTES.docx` y `GESTION_DE_RIESGOS_RELEVANTES.pdf`).
 
 ---
 

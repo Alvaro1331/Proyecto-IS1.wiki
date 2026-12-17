@@ -1,10 +1,10 @@
 # Sprint 2 (Semanas 3–4 · Duración estándar: 2 semanas)
 
-> **Revisión de carga y velocidad con la escala calibrada (`1 día = 1 tarde de trabajo ≈ 3–4 h`):** Con 5 integrantes durante 2 semanas el equipo dispuso de **~38–40 tardes-persona efectivas** (unas 7,5–8 tardes por miembro). El compromiso inicial sumó **27 tardes-persona** (11 HU ejecutables tras unificar la antigua `HU #30` dentro de `HU #2` y sin contar por duplicado las Épicas `#14` y `#36`), y al avanzar más rápido de lo previsto se incorporaron 3 HU de inventario (+6 tardes), cerrando el Sprint con **14 HU ejecutables en `Done` (~33 tardes reales invertidas)**.
+> **Revisión de carga y velocidad con la escala calibrada (`1 día = 1 tarde de trabajo ≈ 3–4 h`):** Con 5 integrantes durante 2 semanas el equipo dispuso de **~38–40 tardes-persona efectivas** (unas 7,5–8 tardes por miembro). El compromiso inicial sumó **27 tardes-persona** (13 HU ejecutables —contando `#2` como hija de `#14` tras unificar `#30` y las 4 hijas `#4, #68–#70` de `#36` sin duplicar las Épicas `#14` y `#36`—), y al avanzar más rápido de lo previsto se incorporaron 3 HU de inventario (`#27, #32, #34`, absorbiendo `#31` entre `#29` y `#32`, +6 tardes), cerrando el Sprint con **16 HU ejecutables en `Done` (~33 tardes reales invertidas)**.
 
 | Métrica del Sprint 2 | Planificado inicial | Ampliación en Sprint | Coste Real Total | Velocidad Entregada |
 | :--- | :---: | :---: | :---: | :---: |
-| **Historias Ejecutables (`Done`)** *(sin contar Épicas `#14` y `#36`)* | 11 HU | +3 HU (`#27, #32, #34` + base `#31`) | **14 HU cerradas** | **14 HU / Sprint** |
+| **Historias Ejecutables (`Done`)** *(sin contar Épicas `#14` y `#36`)* | 13 HU | +3 HU (`#27, #32, #34`, absorbiendo `#31`) | **16 HU cerradas** | **16 HU / Sprint** |
 | **Esfuerzo en tardes (~3–4 h/tarde)** | **27 tardes-persona** | **+6 tardes-persona** | **33 tardes-persona** | **33 tardes (~6,6 tardes/miembro en 2 semanas)** |
 
 ---
@@ -16,8 +16,8 @@ En este sprint nos vamos a centrar en la creación de los entornos de trabajo y 
 
 
 **Relativo al funcionamiento de la aplicación con el cliente:**<br>
-<br>HU #2: Vista del cliente
 <br>HU #13: Registro de clientes
+*(Además de HU #2: Vista del cliente, detallada en el desglose de la Épica HU #14 más abajo)*
 <br>
 <br>**Relativo al funcionamiento de la aplicación durante el proceso de gestión y reparación de vehículos**<br>
 <br>HU #5: Registro de vehículos
@@ -55,7 +55,6 @@ HU #36: Log-In *(Épica dividida, no computa como Done independiente)*. Cuyas hi
 
 A partir de esta base, hemos desarrollado la lógica y las pantallas para gestionar todo el ciclo del vehículo, desde que la recepcionista registra al cliente y su coche, hasta que el mecánico actualiza el estado de la avería y el cliente consulta su progreso. Además, al ver que íbamos bien de tiempo, hemos añadido también la parte del inventario, permitiendo registrar las piezas del taller y descontar del stock los materiales que se van gastando en cada reparación. Para ello, hemos implementado las siguientes historias de usuario: 
 
-HU #2: Vista del cliente
 <br>HU #13: Registro de clientes
 <br>HU #5: Registro de vehículos
 <br>HU #6: Informe de los vehículos

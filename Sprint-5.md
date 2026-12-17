@@ -1,10 +1,10 @@
 # Sprint 5 (Semanas 9–10 · Duración estándar: 2 semanas)
 
-> **Seguimiento de estimación y velocidad (`1 tarde ≈ 3–4 h`):** Cierre completo de las **16 Historias de Usuario ejecutables restantes** (operativa avanzada `#7, #8, #19, #20, #21`, CRUD y cancelaciones `#58–#63, #67` y ciberseguridad/persistencia cloud `#64, #65, #66`), ampliación de la batería automatizada hasta **84 pruebas unitarias** y ejecución de las **4 sesiones de RRTTFF** (2 realizadas y 2 recibidas con aplicación de sus acuerdos).
+> **Seguimiento de estimación y velocidad (`1 tarde ≈ 3–4 h`):** Cierre completo de las **15 Historias de Usuario ejecutables pendientes hasta ese momento** (operativa avanzada `#7, #8, #19, #20, #21`, CRUD y cancelaciones `#58–#63, #67` y ciberseguridad/persistencia cloud `#64, #65, #66`), ampliación de la batería automatizada hasta **84 pruebas unitarias** y celebración de las **4 sesiones de RRTTFF** (2 realizadas como revisadores y 2 recibidas como revisados).
 
 | Métrica del Sprint 5 | Planificado inicial | Ampliación en Sprint | Coste Real Total | Velocidad Entregada |
 | :--- | :---: | :---: | :---: | :---: |
-| **Historias Ejecutables (`Done`) + RRTTFF** | 11 HU + 4 RRTTFF | +5 HU (`#58–#61, #67`) + 84 tests | **16 HU cerradas (41/41 acumuladas)** | **16 HU / Sprint + 84 tests** |
+| **Historias Ejecutables (`Done`) + RRTTFF** | 10 HU + 4 RRTTFF | +5 HU (`#58–#61, #67`) + 84 tests | **15 HU cerradas (41/41 acumuladas)** | **15 HU / Sprint + 84 tests** |
 | **Esfuerzo en tardes (~3–4 h/tarde)** | **30 tardes-persona** | **+8 tardes-persona** | **38 tardes-persona** | **38 tardes (~7,6 tardes/miembro en 2 semanas)** |
 
 ---
@@ -24,7 +24,7 @@ En la segunda mitad del sprint nos centramos en pulir la arquitectura, el despli
 
 Durante esta fase técnica tuvimos un pequeño problema con los endpoints al apoyarnos en la IA, pero no hubo apenas dificultad en resolverlo gracias al correcto funcionamiento de GitHub como control de versiones, que nos permitió revisar los cambios entre commits, localizar exactamente qué faltaba y dejar el build, el despliegue y las pruebas funcionando sin complicaciones.
 
-Por último, de cara a la recta final del sprint dedicada a las Revisiones Técnicas Formales, dejamos preparada la carpeta Revisiones dividida en Revisadores y Revisados incoporando las actas de las revisiones tanto las recibidas como revisados y las dadas como revisadores, asi como nuestra checklist y documentos de valor.
+Por último, de cara a la recta final del sprint dedicada a las Revisiones Técnicas Formales, dejamos preparada la carpeta `Revisiones` dividida en `Revisadores` y `Revisados`, incorporando las actas emitidas como revisadores y preparando la recepción e integración de las actas como revisados, así como nuestra checklist y documentos de valor.
 
 
 ## Sprint Review:
@@ -60,7 +60,7 @@ Durante la revisión del incremento hemos verificado las siguientes entregas:
   - Ampliación y reordenación de la suite automatizada en `PruebasUnitariasTest.java` siguiendo TDD hasta alcanzar **84 pruebas unitarias** ordenadas por Historia de Usuario, con su documentación HTML y PDF actualizada.
 - **Documentación, Wiki y Revisiones Técnicas Formales (RRTTFF):**
   - Actualización del catálogo de Historias de Usuario bajo criterios INVEST (reflejando el paso a `Done` de todas las historias implementadas), del Plan de Gestión de Riesgos, de la Checklist y creación del nuevo apartado **Revisiones** en la Wiki y la carpeta `Revisiones/` en el repositorio.
-  - Realización de las **dos revisiones como equipo revisor** (Proyecto *Better* y Proyecto *RENFE*), cuyas actas PDF están publicadas tanto en `Revisiones/Revisadores/` como en la Wiki, y realización e incorporación de las **dos revisiones recibidas como equipo revisado** (`Acta_RTF.pdf` y `Revisión del grupo 2.pdf`) en `Revisiones/Revisados/` y en la página `Revisiones`, aplicando todos los acuerdos comprometidos.
+  - Realización de las **dos revisiones como equipo revisor** (Proyecto *Better* y Proyecto *RENFE*), cuyas actas PDF están publicadas tanto en `Revisiones/Revisadores/` como en la Wiki, y celebración de las **dos sesiones de revisión recibida como equipo revisado**, dejando pendiente para el Sprint 6 la recepción formal de ambas actas (`Acta_RTF.pdf` y `Revisión del grupo 2.pdf`), su incorporación a `Revisiones/Revisados/` y la ejecución documental completa de sus acuerdos.
 
 ---
 

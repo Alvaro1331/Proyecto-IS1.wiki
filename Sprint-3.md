@@ -1,10 +1,10 @@
 # Sprint 3 (Semanas 5–6 · Duración estándar: 2 semanas)
 
-> **Seguimiento de estimación y velocidad (`1 tarde ≈ 3–4 h`):** En este sprint el equipo completó las 5 HU de citas, presupuestos y facturas comprometidas inicialmente y además cerró el módulo contable de tesorería, incidencias con fotografías, historial de clientes y migración real de H2 a MySQL (**10 HU ejecutables en `Done`**, sumando **31 tardes-persona** frente a las **28 tardes** estimadas en el Planning).
+> **Seguimiento de estimación y velocidad (`1 tarde ≈ 3–4 h`):** En este sprint el equipo completó las 5 HU de citas, presupuestos y facturas comprometidas inicialmente y además cerró el módulo base de tesorería (formalizado como `HU #74` en Sprint 6), incidencias con fotografías, ordenación por estado, gasto diario de piezas, historial de clientes y migración real de H2 a MySQL (**9 HU ejecutables en `Done`**, sumando **31 tardes-persona** frente a las **24 tardes** estimadas en el Planning).
 
 | Métrica del Sprint 3 | Planificado inicial | Ampliación / Ajustes | Coste Real Total | Velocidad Entregada |
 | :--- | :---: | :---: | :---: | :---: |
-| **Historias Ejecutables (`Done`) + Migración MySQL** | 5 HU + Migración BD | +5 HU (`#10, #12, #18, #22` y Tesorería) | **10 HU + MySQL** | **10 HU / Sprint** |
+| **Historias Ejecutables (`Done`) + Migración MySQL** | 5 HU + Migración BD | +4 HU (`#10, #12, #18, #22`) + base de Tesorería (`#74` en S6) | **9 HU + MySQL** | **9 HU / Sprint** |
 | **Esfuerzo en tardes (~3–4 h/tarde)** | **24 tardes-persona** | **+7 tardes-persona** | **31 tardes-persona** | **31 tardes (~6,2 tardes/miembro en 2 semanas)** |
 
 ---
@@ -39,7 +39,7 @@ Siguiendo con la reorganización del gitHub, hemos unificado los tres proyectos 
 
 - **Relativo al desarrollo de código de la aplicación.**
 
-Antes de continuar con el desarrollo de la aplicación previsto en el Spring Planning, encontramos algunos fallos con lo desarrollado en el anterior Sprint.
+Antes de continuar con el desarrollo de la aplicación previsto en el Sprint Planning, encontramos algunos fallos con lo desarrollado en el anterior Sprint.
 
 Primero, nos dimos cuenta de que no había una sincronización entre las diferentes vistas según el rol en el taller, es decir, no cuadraba la información que les aparecía a usuarios con diferentes roles (Por ejemplo, había coches que aparecían como que estaban siendo reparados sin que ningún mecánico los tuviese asignados, o vehículos ya entregados que seguían apareciendo como que estaban en el taller). Por tanto, arreglamos estas desincronizaciones, a lo que le sumamos una mejora de cada perspectiva y la creación de una identidad  visual común para todos.
 

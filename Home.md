@@ -31,14 +31,14 @@ En esta wiki documentamos todo el proceso de desarrollo de **MotorFlow**, la inf
 
 ## 1. Proceso de Desarrollo (Seguimiento por Sprints)
 
-A lo largo de los cinco sprints de 2 semanas hemos ido documentando la planificación (*Sprint Planning*), el seguimiento del trabajo y métricas de velocidad (en tardes efectivas de ~3–4 h), las revisiones (*Sprint Review*) y las retrospectivas (*Sprint Retrospective*) aplicando la metodología Scrum:
+A lo largo de los seis sprints de 2 semanas hemos ido documentando la planificación (*Sprint Planning*), el seguimiento del trabajo y métricas de velocidad (en tardes efectivas de ~3–4 h), las revisiones (*Sprint Review*) y las retrospectivas (*Sprint Retrospective*) aplicando la metodología Scrum:
 
 * **[Sprint 1](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Sprint-1)** — Concepción del producto en red, Backlog inicial y entorno GitHub.
-* **[Sprint 2](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Sprint-2)** — Primer incremento funcional (14 HU cerradas: acceso por roles, ciclo de vehículos/reparaciones e inventario).
-* **[Sprint 3](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Sprint-3)** — Migración a MySQL, calendario de citas, presupuestos, facturas, tesorería e incidencias (10 HU cerradas).
+* **[Sprint 2](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Sprint-2)** — Primer incremento funcional (16 HU cerradas: acceso por roles, ciclo de vehículos/reparaciones e inventario).
+* **[Sprint 3](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Sprint-3)** — Migración a MySQL, calendario de citas, presupuestos, facturas, tesorería e incidencias (9 HU cerradas).
 * **[Sprint 4](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Sprint-4)** — Notificaciones (`HU #3`), suite inicial TDD/RBAC, rediseño azul con modo claro/oscuro y despliegue en Microsoft Azure.
-* **[Sprint 5](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Sprint-5)** — Operativa avanzada, CRUDs, seguridad BCrypt/tokens (`HU #64, #65, #66`), 86 pruebas unitarias y cierre de las 4 RRTTFF (16 HU cerradas).
-* **[Sprint 6](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Sprint-6)** — Cierre del proyecto (limpieza del repositorio, seguridad del servidor, documentación, subsanar acuerdos RRTTFF) y entrega (Memoria Final y Release definitiva).
+* **[Sprint 5](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Sprint-5)** — Operativa avanzada, CRUDs, seguridad BCrypt/tokens (`HU #64, #65, #66`), 84 pruebas unitarias y celebración de las 4 RRTTFF (15 HU cerradas).
+* **[Sprint 6](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Sprint-6)** — Cierre del proyecto (+5 HU `#71`–`#75` hasta completar 46/46 HU en `Done`, limpieza del repositorio, refuerzo RBAC, 142 pruebas [86 unitarias, 32 caja negra y 24 caja blanca], subsanación de acuerdos RRTTFF, documentación, Memoria Final y Release definitiva).
 
 ## 2. Índice Rápido de Historias de Usuario (46 HU Ejecutables en `Done` + 2 Épicas Divididas)
 
@@ -82,11 +82,11 @@ A lo largo de los cinco sprints de 2 semanas hemos ido documentando la planifica
 | **HU #59** | Edición de datos, cambio de rol y baja de empleados del taller | Administrador | **MEDIA** | PEQUEÑO | **Done** | [#59](https://github.com/Alvaro1331/Proyecto-IS1/issues/59) |
 | **HU #60** | Edición de datos comerciales y baja de materiales en el inventario del almacén | Administrador | **MEDIA** | PEQUEÑO | **Done** | [#60](https://github.com/Alvaro1331/Proyecto-IS1/issues/60) |
 | **HU #61** | Edición de datos y baja de fichas de clientes y vehículos registrados | Recepcionista | **MEDIA** | MEDIA | **Done** | [#61](https://github.com/Alvaro1331/Proyecto-IS1/issues/61) |
-| **HU #62** | Cancelación de reparación tras rechazo de presupuesto y retirada del vehículo | Cliente / Recepción | **ALTA** | MEDIA | **Done** | [#62](https://github.com/Alvaro1331/Proyecto-IS1/issues/62) |
-| **HU #63** | Gestión presencial o telefónica de presupuestos para clientes sin cuenta | Recepción / Admin | **ALTA** | PEQUEÑO | **Done** | [#63](https://github.com/Alvaro1331/Proyecto-IS1/issues/63) |
+| **HU #62** | Cancelación de reparación tras rechazo de presupuesto y retirada del vehículo | Cliente / Recepcionista | **ALTA** | MEDIA | **Done** | [#62](https://github.com/Alvaro1331/Proyecto-IS1/issues/62) |
+| **HU #63** | Gestión presencial o telefónica de presupuestos para clientes sin cuenta | Recepcionista / Admin | **ALTA** | PEQUEÑO | **Done** | [#63](https://github.com/Alvaro1331/Proyecto-IS1/issues/63) |
 | **HU #64** | Seguridad en contraseñas | Todos los Roles | **ALTA** | MEDIA | **Done** | [#64](https://github.com/Alvaro1331/Proyecto-IS1/issues/64) |
 | **HU #65** | Autenticación y control de accesos en el servidor | Todos los Roles | **ALTA** | GRANDE | **Done** | [#65](https://github.com/Alvaro1331/Proyecto-IS1/issues/65) |
-| **HU #66** | Almacenamiento permanente de fotos de incidencias en despliegue | Mecánico / Recepción / Cliente | **MEDIA** | MEDIA | **Done** | [#66](https://github.com/Alvaro1331/Proyecto-IS1/issues/66) |
+| **HU #66** | Almacenamiento permanente de fotos de incidencias en despliegue | Mecánico / Recepcionista | **MEDIA** | MEDIA | **Done** | [#66](https://github.com/Alvaro1331/Proyecto-IS1/issues/66) |
 | **HU #67** | Edición del perfil personal, contraseña y datos fiscales desde el área de cliente | Cliente | **MEDIA** | PEQUEÑO | **Done** | [#67](https://github.com/Alvaro1331/Proyecto-IS1/issues/67) |
 | **HU #71** | Configuración de calendario de apertura, festivos y cierres del taller | Administrador | **MEDIA** | PEQUEÑO | **Done** | [#71](https://github.com/Alvaro1331/Proyecto-IS1/issues/71) |
 | **HU #72** | Selector de tema claro y oscuro en la interfaz web | Todos los Roles | **BAJA** | PEQUEÑO | **Done** | [#72](https://github.com/Alvaro1331/Proyecto-IS1/issues/72) |

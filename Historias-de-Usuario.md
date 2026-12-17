@@ -1,7 +1,7 @@
 Esta es la página recopilatoria oficial con **todas las Historias de Usuario** de **MotorFlow**, preparada para facilitar su localización y revisión durante las **Revisiones Técnicas Formales (RRTTFF)**.
 
 > ### 📄 Documento PDF Recopilatorio (Listo para RRTTFF)
-> - **[📄 Abrir / Ver PDF de Historias de Usuario en GitHub](https://github.com/Alvaro1331/Proyecto-IS1/tree/main/Historias_de_usuario/DOCUMENTO_HISTORIAS_DE_USUARIO.pdf)**
+> - **[📄 Abrir / Ver PDF de Historias de Usuario en GitHub](https://github.com/Alvaro1331/Proyecto-IS1/blob/main/Historias_de_usuario/DOCUMENTO_HISTORIAS_DE_USUARIO.pdf)**
 > - **[📥 Descargar PDF directamente desde la Wiki](https://raw.githubusercontent.com/Alvaro1331/Proyecto-IS1/main/Historias_de_usuario/DOCUMENTO_HISTORIAS_DE_USUARIO.pdf)**
 > - **[📂 Ver carpeta Historias_de_usuario/ en el repositorio](https://github.com/Alvaro1331/Proyecto-IS1/tree/main/Historias_de_usuario)**
 
@@ -58,11 +58,11 @@ Esta es la página recopilatoria oficial con **todas las Historias de Usuario** 
 | **HU #59** | Edición de datos, cambio de rol y baja de empleados del taller | Administrador | **MEDIA** | PEQUEÑO | **Done** | [#59](https://github.com/Alvaro1331/Proyecto-IS1/issues/59) |
 | **HU #60** | Edición de datos comerciales y baja de materiales en el inventario del almacén | Administrador | **MEDIA** | PEQUEÑO | **Done** | [#60](https://github.com/Alvaro1331/Proyecto-IS1/issues/60) |
 | **HU #61** | Edición de datos y baja de fichas de clientes y vehículos registrados | Recepcionista | **MEDIA** | MEDIA | **Done** | [#61](https://github.com/Alvaro1331/Proyecto-IS1/issues/61) |
-| **HU #62** | Cancelación de reparación tras rechazo de presupuesto y retirada del vehículo | Cliente / Recepción | **ALTA** | MEDIA | **Done** | [#62](https://github.com/Alvaro1331/Proyecto-IS1/issues/62) |
-| **HU #63** | Gestión presencial o telefónica de presupuestos para clientes sin cuenta | Recepción / Admin | **ALTA** | PEQUEÑO | **Done** | [#63](https://github.com/Alvaro1331/Proyecto-IS1/issues/63) |
+| **HU #62** | Cancelación de reparación tras rechazo de presupuesto y retirada del vehículo | Cliente / Recepcionista | **ALTA** | MEDIA | **Done** | [#62](https://github.com/Alvaro1331/Proyecto-IS1/issues/62) |
+| **HU #63** | Gestión presencial o telefónica de presupuestos para clientes sin cuenta | Recepcionista / Admin | **ALTA** | PEQUEÑO | **Done** | [#63](https://github.com/Alvaro1331/Proyecto-IS1/issues/63) |
 | **HU #64** | Seguridad en contraseñas | Todos los Roles | **ALTA** | MEDIA | **Done** | [#64](https://github.com/Alvaro1331/Proyecto-IS1/issues/64) |
 | **HU #65** | Autenticación y control de accesos en el servidor | Todos los Roles | **ALTA** | GRANDE | **Done** | [#65](https://github.com/Alvaro1331/Proyecto-IS1/issues/65) |
-| **HU #66** | Almacenamiento permanente de fotos de incidencias en despliegue | Mecánico / Recepción | **MEDIA** | MEDIA | **Done** | [#66](https://github.com/Alvaro1331/Proyecto-IS1/issues/66) |
+| **HU #66** | Almacenamiento permanente de fotos de incidencias en despliegue | Mecánico / Recepcionista | **MEDIA** | MEDIA | **Done** | [#66](https://github.com/Alvaro1331/Proyecto-IS1/issues/66) |
 | **HU #67** | Edición del perfil personal, contraseña y datos fiscales desde el área de cliente | Cliente | **MEDIA** | PEQUEÑO | **Done** | [#67](https://github.com/Alvaro1331/Proyecto-IS1/issues/67) |
 | **HU #71** | Configuración de calendario de apertura, festivos y cierres del taller | Administrador | **MEDIA** | PEQUEÑO | **Done** | [#71](https://github.com/Alvaro1331/Proyecto-IS1/issues/71) |
 | **HU #72** | Selector de tema claro y oscuro en la interfaz web | Todos los Roles | **BAJA** | PEQUEÑO | **Done** | [#72](https://github.com/Alvaro1331/Proyecto-IS1/issues/72) |
@@ -150,7 +150,7 @@ Esta historia de usuario cumple íntegramente con el criterio INVEST:
 7. Si me registro como nuevo cliente indicando el mismo número de teléfono con el que el taller ya me había dado de alta en mostrador, entonces el sistema vincula automáticamente a mi cuenta todos mis vehículos y reparaciones previas existentes sin necesidad de introducir manualmente sus códigos localizadores.
 
 - **Prioridad (Alta):** Es un pilar fundamental para la seguridad y privacidad del cliente, además de ser imprescindible para asociar de manera única a cada propietario con sus vehículos, citas, presupuestos y facturas.
-- **Tamaño (Grande):** Dentro del Sprint supone una tarea de envergadura alta (3-4 días) porque abarca el alta de cuenta de cliente, el inicio de sesión, el flujo de recuperación de contraseña por correo con código temporal y la protección de acceso a sus datos privados. Constituye la historia hija de rol Cliente dentro de las 4 historias en las que se divide la Épica `HU #36`.
+- **Tamaño (Grande):** Dentro del Sprint supone una tarea de envergadura alta (4–5 tardes) porque abarca el alta de cuenta de cliente, el inicio de sesión, el flujo de recuperación de contraseña por correo con código temporal y la protección de acceso a sus datos privados. Constituye la historia hija de rol Cliente dentro de las 4 historias en las que se divide la Épica `HU #36`.
 
 ---
 
@@ -185,7 +185,7 @@ Esta historia de usuario cumple íntegramente con el criterio INVEST:
 > Como recepcionista del taller, quiero registrar las observaciones y detalles específicos reportados por el cliente en la orden del vehículo, para transmitir de forma clara los síntomas o peticiones a los mecánicos encargados de la reparación.
 
 #### Justificación como Historia de Usuario
-Esta historia de usuario cumple íntegramente con el criterio INVEST: es Independiente (I) porque actúa como un módulo complementario al registro del vehículo sin bloquear el flujo principal de entrada; Negociable (N) al permitir acordar el formato de captura (ej. campo de texto libre con etiquetas o lista de comprobación inicial); Valiosa (V) ya que evita la pérdida o mala interpretación de la información clave entregada por el cliente, mejorando la precisión en el diagnóstico técnico; Estimable (E) y Testeable (T) mediante la verificación del guardado y correcta visualización de las notas en la ficha de la orden; y Pequeña (S) porque se limita a la edición e incorporación de una descripcion dentro de la orden existente.
+Esta historia de usuario cumple íntegramente con el criterio INVEST: es Independiente (I) porque actúa como un módulo complementario al registro del vehículo sin bloquear el flujo principal de entrada; Negociable (N) al permitir acordar el formato de captura (ej. campo de texto libre con etiquetas o lista de comprobación inicial); Valiosa (V) ya que evita la pérdida o mala interpretación de la información clave entregada por el cliente, mejorando la precisión en el diagnóstico técnico; Estimable (E) y Testeable (T) mediante la verificación del guardado y correcta visualización de las notas en la ficha de la orden; y Pequeña (S) porque se limita a la edición e incorporación de una descripción dentro de la orden existente.
 
 #### Criterios de Aceptación
 1. Si abro una orden de trabajo activa e introduzco notas o detalles (ej. síntomas, ruidos, peticiones especiales), entonces el sistema guarda la información asociada a esa orden y muestra la fecha, hora y autor del apunte.
@@ -238,7 +238,7 @@ Esta historia de usuario cumple íntegramente con el criterio INVEST: es Indepen
 4. Si ingresa un nuevo vehículo en recepción, entonces se añade automáticamente al final del registro cronológico respetando su hora de llegada.
 
 - **Prioridad (Media):** Ayuda a mantener un flujo de trabajo ordenado y a evitar descuidos con reparaciones antiguas, aunque la operativa básica del taller puede funcionar temporalmente con listas estándar.
-- **Tamaño (Pequeño):** Utiliza la marca de tiempo (timestamp) que se guarda al registrar el vehículo en la recepción y solo requiere calcular el tiempo de estancia y mostrarlo de forma ordenada en pantalla
+- **Tamaño (Pequeño):** Utiliza la marca de tiempo (timestamp) que se guarda al registrar el vehículo en la recepción y solo requiere calcular el tiempo de estancia y mostrarlo de forma ordenada en pantalla.
 
 ---
 
@@ -543,7 +543,7 @@ Esta historia cumple el criterio INVEST de forma clara y adaptada a la arquitect
 5. Si intento consultar las reparaciones o facturas de un vehículo que no pertenece a mi cuenta de cliente, entonces el sistema bloquea el acceso para proteger la privacidad de los demás clientes.
 
 - **Prioridad (Media):** Aporta un gran valor percibido al cliente y moderniza el servicio del taller, pero el circuito operativo de arreglar y cobrar vehículos puede probarse antes de dejar lista la plantilla de impresión de la factura.
-- **Tamaño (Medio):** Involucra diseñar la sección del historial en el panel del cliente con el diseño negro y naranja, maquetar la plantilla HTML/CSS de la factura con sus reglas de impresión y programar la función en JavaScript para volcar los datos desglosados y disparar la generación del PDF.
+- **Tamaño (Medio):** Involucra diseñar la sección del historial en el panel del cliente con el diseño corporativo azul (modo claro/oscuro), maquetar la plantilla HTML/CSS de la factura con sus reglas de impresión y programar la función en JavaScript para volcar los datos desglosados y disparar la generación del PDF.
 
 ---
 
@@ -702,7 +702,7 @@ Esta historia cumple con el criterio INVEST de forma clara y adaptada a nuestro 
 4. Si un mecánico anota que ha utilizado piezas del almacén en un arreglo (por ejemplo, dos filtros de aceite), entonces el número de piezas disponibles se descuenta automáticamente para que todo el equipo vea el inventario real sin tener que contarlo a mano.
 
 - **Prioridad (Alta):** Es imprescindible para el funcionamiento interno del taller; sin estas pantallas de trabajo el personal no sabría qué tareas realizar, qué coches faltan por arreglar ni qué materiales quedan en el almacén.
-- **Tamaño (Grande):** Aunque entra dentro de un único sprint de dos semanas (cumpliendo el criterio S tras haberse dividido de la épica original HU #14), tiene una envergadura grande dentro del sprint (3-4 días) porque abarca el diseño y conexión con el servidor de los tres paneles internos de trabajo (`dashboard-recepcionista.html`, `dashboard-mecanico.html` y `dashboard-admin.html`).
+- **Tamaño (Grande):** Aunque entra dentro de un único sprint de dos semanas (cumpliendo el criterio S tras haberse dividido de la épica original HU #14), tiene una envergadura grande dentro del sprint (4–5 tardes) porque abarca el diseño y conexión con el servidor de los tres paneles internos de trabajo (`dashboard-recepcionista.html`, `dashboard-mecanico.html` y `dashboard-admin.html`).
 
 ---
 
@@ -790,7 +790,7 @@ Esta historia cumple el criterio INVEST de forma clara y adaptada a nuestro proy
 4. Si intento asignar o cambiar de mecánico una reparación que ya se encuentra en estado "FINALIZADA", "CONFIRMADA" o "ENTREGADA", entonces el sistema mantiene el selector bloqueado o muestra un aviso impidiendo modificar los datos de un trabajo ya concluido.
 
 - **Prioridad (Media):** Es fundamental para coordinar el trabajo del equipo, pero el sistema puede seguir recibiendo coches y registrando datos básicos mientras se programa este selector.
-- **Tamaño (Pequeño):** Consiste en añadir el desplegable de mecánicos en la pantalla del administrador con el diseño negro y naranja, consultar los empleados con rol de mecánico y enviar la asignación al servidor para actualizar la avería.
+- **Tamaño (Pequeño):** Consiste en añadir el desplegable de mecánicos en la pantalla del administrador con el diseño corporativo azul (modo claro/oscuro), consultar los empleados con rol de mecánico y enviar la asignación al servidor para actualizar la avería.
 
 ---
 

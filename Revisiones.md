@@ -3,6 +3,7 @@ Esta es la página recopilatoria oficial de las **Revisiones Técnicas Formales 
 > ### 📂 Carpetas de Actas en el Repositorio (`Code`)
 > - **[📂 Ver carpeta general `Revisiones/`](https://github.com/Alvaro1331/Proyecto-IS1/tree/main/Revisiones)**
 > - **[📂 Revisiones hechas — `Revisiones/Revisadores/`](https://github.com/Alvaro1331/Proyecto-IS1/tree/main/Revisiones/Revisadores)**
+>   - **[📋 Rúbrica y Wishlist de Revisión Técnica de Repositorio GitHub](https://github.com/Alvaro1331/Proyecto-IS1/blob/main/Revisiones/Revisadores/R%C3%BAbrica%20y%20Wishlist%20de%20Revisi%C3%B3n%20T%C3%A9cnica%20de%20Repositorio%20GitHub.pdf)**
 > - **[📂 Revisiones recibidas — `Revisiones/Revisados/`](https://github.com/Alvaro1331/Proyecto-IS1/tree/main/Revisiones/Revisados)**
 
 ---
@@ -11,8 +12,8 @@ Esta es la página recopilatoria oficial de las **Revisiones Técnicas Formales 
 
 | Tipo de Revisión | Rol de Nuestro Equipo | Carpeta en `Code` | Estado Actual | Actas PDF Disponibles |
 | :--- | :--- | :--- | :---: | :---: |
-| **Revisiones hechas** | Equipo revisor (`Revisadores`) | [`Revisiones/Revisadores/`](https://github.com/Alvaro1331/Proyecto-IS1/tree/main/Revisiones/Revisadores) | **Completadas** | **2 PDFs** (`Better` y `RENFE`) |
-| **Revisiones recibidas** | Equipo revisado (`Revisados`) | [`Revisiones/Revisados/`](https://github.com/Alvaro1331/Proyecto-IS1/tree/main/Revisiones/Revisados) | **Completadas** | **2 PDFs** (`Equipo Sofía, Laura y Javier` y `Grupo 2`) |
+| **Revisiones hechas** | Equipo revisor (`Revisadores`) | [`Revisiones/Revisadores/`](https://github.com/Alvaro1331/Proyecto-IS1/tree/main/Revisiones/Revisadores) | **Completadas** | **2 actas PDF** (`Better` y `RENFE`) + **1 rúbrica/plantilla PDF** |
+| **Revisiones recibidas** | Equipo revisado (`Revisados`) | [`Revisiones/Revisados/`](https://github.com/Alvaro1331/Proyecto-IS1/tree/main/Revisiones/Revisados) | **Completadas** | **2 PDFs** (`Equipo Sofía, Laura y Javier` y `Grupo 2 — Shelfie`) |
 
 ---
 
@@ -84,7 +85,7 @@ En este apartado se recopilan las actas de las **Revisiones Técnicas Formales (
 | Sesión | Equipo Revisor | Fecha | Dictamen | Documento PDF |
 | :---: | :--- | :---: | :--- | :--- |
 | **RTF Recibida #1** | **Equipo Sofía Puebla, Laura Ávila y Javier Monfort** | 27/11/2026 *(10:00)* | **Aceptado con cambios** *(ref.: 33 problemas — 7 graves, 24 moderados y 2 leves; `HU-01` retirado y `EM-08` excluido)* | [📄 Ver en GitHub](https://github.com/Alvaro1331/Proyecto-IS1/blob/main/Revisiones/Revisados/Acta_RTF.pdf) · [📥 Descargar desde Wiki](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Acta_RTF.pdf) |
-| **RTF Recibida #2** | **Grupo 2** *(Alba Rodríguez, Beatriz de Arriba y Álvaro Mota)* | 29/11/2026 *(online)* | **Concluida con acuerdos** *(8 aceptados, 1 solución alternativa, 1 parcial)* | [📄 Ver en GitHub](https://github.com/Alvaro1331/Proyecto-IS1/blob/main/Revisiones/Revisados/Revisi%C3%B3n%20del%20grupo%202.pdf) · [📥 Descargar desde Wiki](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Revision_del_grupo_2.pdf) |
+| **RTF Recibida #2** | **Grupo 2 — Shelfie** *(Alba Rodríguez, Beatriz de Arriba y Álvaro Mota)* | 29/11/2026 *(online)* | **Aprobado con modificaciones** *(8 aceptados, 1 solución alternativa, 1 parcial)* | [📄 Ver en GitHub](https://github.com/Alvaro1331/Proyecto-IS1/blob/main/Revisiones/Revisados/Revisi%C3%B3n%20del%20grupo%202.pdf) · [📥 Descargar desde Wiki](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Revision_del_grupo_2.pdf) |
 
 ---
 
@@ -118,27 +119,27 @@ En este apartado se recopilan las actas de las **Revisiones Técnicas Formales (
 | Área | Compromiso acordado | Estado / Acción correctiva aplicada |
 | :--- | :--- | :--- |
 | **Historias de Usuario** | Unificar las `HU #2` y `#30` en una sola (o retirar una) actualizando Product Backlog, Checklist y Sprint 2, y explicar en la Wiki la diferencia entre `#4` y `#36`. | **Completado** — `HU #30` queda absorbida dentro de `HU #2` (*Vista y consulta de seguimiento del cliente*) en `DOCUMENTO_HISTORIAS_DE_USUARIO.html/.pdf`, `Historias-de-Usuario`, `Home`, `Checklist` y `Sprint-2`; explicada la diferencia entre la Épica paraguas `#36` y la historia específica de cliente `#4`. |
-| **Identificadores y contadores** | Añadir la épica `#14` al Checklist y cuadrar los totales (historias, estados, prioridades y tamaños) con la página de Historias de Usuario, sin contar la épica como historia `Done`. | **Completado** — Las Épicas `#14` y `#36` figuran como `Dividida en HUs` sin sumar en `Done`; contadores unificados al 100 % en **41 HU ejecutables en `Done`** (`13 Alta · 23 Media · 5 Baja` y `4 Grande · 19 Media · 18 Pequeño`). |
-| **Gestión de riesgos** | Incorporar la `HU #65` en el sprint con responsable y fecha, revalorar `R24` considerando el despliegue en Azure y añadir un riesgo sobre datos personales en la nube. | **Completado** — `HU #65` implementada y probada en el Sprint 5; `R24` revalorado a `Alta (12)` en relevantes y añadido `R47` (*Exposición de datos personales y fiscales en Azure MySQL*, `Alta [12]`) en Excel, Word, PDF y Wiki. |
-| **Estimación y métricas** | Indicar en la escala de tallas que un «día» equivale a una tarde de trabajo y su equivalencia aproximada en horas, y registrar lo planificado frente al coste real por sprint para calcular la velocidad. | **Completado** — Escala definida en tardes efectivas (`1 tarde ≈ 3–4 h`: Pequeño ~1 tarde, Medio 2–3 tardes, Grande 4–5 tardes [12–18 h máx.]) y añadidas tablas de *Planificado vs. Coste Real y Velocidad* en `Sprint-1` a `Sprint-5`. |
-| **Planificación** | Rehacer el plan del Sprint 4 con un Sprint Backlog enlazado a historias e issues y un objetivo medible, revisar la carga del Sprint 2 con la nueva unidad y mantener igual duración para todos los sprints. | **Completado** — `Sprint-4` reconstruido con *Sprint Goal* medible y tabla de *Sprint Backlog* enlazada a Issues/código; carga de `Sprint-2` verificada en tardes-persona (33 tardes entre 5 miembros en 2 semanas) y cadencia homogénea de 2 semanas en los 5 sprints. |
+| **Identificadores y contadores** | Añadir la épica `#14` al Checklist y cuadrar los totales (historias, estados, prioridades y tamaños) con la página de Historias de Usuario, sin contar la épica como historia `Done`. | **Completado** — Las Épicas `#14` y `#36` figuran como `Dividida en HUs` sin sumar en `Done`; contadores unificados al 100 % en **41 HU ejecutables en `Done`** al cierre del Sprint 5 (`13 Alta · 23 Media · 5 Baja` y `4 Grande · 19 Media · 18 Pequeño`), ampliados en el Sprint 6 hasta **46 HU ejecutables en `Done`** (`13 Alta · 26 Media · 7 Baja` y `4 Grande · 20 Media · 22 Pequeño`, incorporando `HU #71`–`#75`). |
+| **Gestión de riesgos** | Incorporar la `HU #65` en el sprint con responsable y fecha, revalorar `R24` considerando el despliegue en Azure y añadir un riesgo sobre datos personales en la nube. | **Completado** — `HU #65` implementada y probada en el Sprint 5; `R24` revalorado a `Alta (12)` en relevantes tras la RTF (y mitigado posteriormente a `Media (8)` al implantar BCrypt y `@RequiereRol`) y añadido `R47` (*Exposición de datos personales y fiscales en Azure MySQL*, `Alta [12]`) en Excel, Word, PDF y Wiki. |
+| **Estimación y métricas** | Indicar en la escala de tallas que un «día» equivale a una tarde de trabajo y su equivalencia aproximada en horas, y registrar lo planificado frente al coste real por sprint para calcular la velocidad. | **Completado** — Escala definida en tardes efectivas (`1 tarde ≈ 3–4 h`: Pequeño ~1 tarde, Medio 2–3 tardes, Grande 4–5 tardes [12–18 h máx.]) y añadidas tablas de *Planificado vs. Coste Real y Velocidad* en `Sprint-1` a `Sprint-6`. |
+| **Planificación** | Rehacer el plan del Sprint 4 con un Sprint Backlog enlazado a historias e issues y un objetivo medible, revisar la carga del Sprint 2 con la nueva unidad y mantener igual duración para todos los sprints. | **Completado** — `Sprint-4` reconstruido con *Sprint Goal* medible y tabla de *Sprint Backlog* enlazada a Issues/código; carga de `Sprint-2` verificada en tardes-persona (33 tardes entre 5 miembros en 2 semanas) y cadencia homogénea de 2 semanas en los 6 sprints. |
 
 * **Conformidad:** Acta validada por ambos equipos (equipo revisado Grupo Taller y equipo revisor) a `27/11/2026`.
 
 ---
 
-### 2.2. Acta de RTF Recibida — Grupo 2
+### 2.2. Acta de RTF Recibida — Grupo 2 (Shelfie)
 
 > **Documentos PDF:**
 > - **[📄 Ver PDF en GitHub (`Revisión del grupo 2.pdf`)](https://github.com/Alvaro1331/Proyecto-IS1/blob/main/Revisiones/Revisados/Revisi%C3%B3n%20del%20grupo%202.pdf)**
 > - **[🔗 Abrir PDF directo (`raw`) desde el repositorio](https://raw.githubusercontent.com/Alvaro1331/Proyecto-IS1/main/Revisiones/Revisados/Revisi%C3%B3n%20del%20grupo%202.pdf)**
 > - **[📥 Descargar PDF directamente desde la Wiki](https://github.com/Alvaro1331/Proyecto-IS1/wiki/Revision_del_grupo_2.pdf)**
 
-* **Proyecto / Repositorio revisado:** MotorFlow (Grupo 3) — [`https://github.com/Alvaro1331/Proyecto-IS1`](https://github.com/Alvaro1331/Proyecto-IS1) *(historias de usuario y gestión de riesgos)*.
+* **Proyecto / Repositorio revisado:** MotorFlow (Grupo Taller) — [`https://github.com/Alvaro1331/Proyecto-IS1`](https://github.com/Alvaro1331/Proyecto-IS1) *(historias de usuario y gestión de riesgos)*.
 * **Fecha y modalidad de la sesión:** 29/11/2026 · modalidad online.
-* **Dictamen:** **Revisión concluida con acuerdos** *(8 puntos aceptados, 1 solución alternativa aceptada y 1 acuerdo parcial)*.
-* **Equipo revisor (Grupo 2):** Alba Rodríguez de Frutos, Beatriz de Arriba Jaro y Álvaro Mota Martín.
-* **Equipo revisado (Grupo 3 — MotorFlow):** Nicolás Rodríguez Torrevejano, Marcos Arévalo Garrido y Marta Barbero Fuentes.
+* **Dictamen:** **Aprobado con modificaciones** *(8 puntos aceptados, 1 solución alternativa aceptada y 1 acuerdo parcial)*.
+* **Equipo revisor (Grupo 2 — Shelfie):** Alba Rodríguez de Frutos, Beatriz de Arriba Jaro y Álvaro Mota Martín.
+* **Equipo revisado (Grupo Taller — MotorFlow):** Marta Barbero Fuentes, Nicolás Rodríguez Torrevejano, Marcos Arévalo Garrido, Marcos Martín Clemente y Álvaro Sánchez Camacho.
 * **Objeto de la reunión:** Presentar la revisión del repositorio (historias de usuario y gestión de riesgos) y acordar qué cambios se aceptan, cuáles se adaptan y cuáles no.
 * **Resumen del acta y acuerdos alcanzados:**
   * **1. Historias de usuario:**
@@ -155,4 +156,4 @@ En este apartado se recopilan las actas de las **Revisiones Técnicas Formales (
     * **Contingencia del `Riesgo 14` (*presupuesto de tokens de IA*):** *Aceptado* — sustituir la rotación de cuentas por pagar las tarifas de las compañías de IA para obtener más tokens en caso de agotarlos.
 * **Compromisos y trazabilidad de cierre:** Todos los acuerdos firmados se han ejecutado en el repositorio y en la Wiki:
   * **Historias de Usuario:** `HU #36` dividida en `#68, #69, #70 y #4`; justificaciones INVEST de `#58–#61, #64, #67–#70` y `#3` redactadas sin referencias internas a clases/archivos; enunciados de `#64, #65 y #66` enfocados al valor del usuario con detalles técnicos trasladados a criterios de aceptación (tanto en HTML/PDF como en Wiki).
-  * **Gestión de Riesgos:** Desglose efectivo entre `R17` (subir código defectuoso sin probar, 12 ptos) y `R3` (modificar en local sin `git pull` previo, 12 ptos); consecuencias de Scrum detalladas en `R23` (12 ptos); separación sin solapamiento entre `R5` y `R27` eliminando referencias ficticias a *Pull Requests*; eliminación completa de `R32` en Excel, Word, PDF y Wiki; indicadores cuantitativos y medibles de supervisión en todos los riesgos relevantes; `R41` añadido para dependencias externas; contingencia de tarifas de pago en `R14`; y unificación de `R6` como `Alta (15)` según la rúbrica.
+  * **Gestión de Riesgos:** Desglose efectivo entre `R17` (subir código defectuoso sin probar, 12 ptos) y `R3` (modificar en local sin `git pull` previo, 15 ptos); consecuencias de Scrum detalladas en `R23` (12 ptos); separación sin solapamiento entre `R5` y `R27` eliminando referencias ficticias a *Pull Requests*; eliminación completa de `R32` en Excel, Word, PDF y Wiki; indicadores cuantitativos y medibles de supervisión en todos los riesgos relevantes; `R41` añadido para dependencias externas; contingencia de tarifas de pago en `R14`; y unificación de `R6` como `Alta (12)` según la rúbrica.
